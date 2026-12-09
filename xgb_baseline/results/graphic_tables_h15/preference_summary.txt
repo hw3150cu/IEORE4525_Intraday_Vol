@@ -1,0 +1,25 @@
+Preferred settings by combined validation RMSE
+
+Controlled rows won by each setting (shared minima count for each setting)
+Quote features — Without quotes 3/9, With quotes 6/9
+Ticker IDs in pooled models — ID off 2/6, ID on 4/6
+Feature representation — Raw 2/6, Normalized 2/6, Raw + normalized 2/6
+Training strategy — Pooled 10/12, Per ticker 2/12
+
+Configurations favored by the most frequent settings on each dimension
+Raw · With quotes · Pooled, ID on
+Raw + normalized · With quotes · Pooled, ID on
+Normalized · With quotes · Pooled, ID on
+The overall minimum is outside this group.
+
+Configurations preferred in every controlled comparison they enter
+Raw + normalized · With quotes · Pooled, ID off — RMSE 0.390004661, overall rank 1/18
+Raw · With quotes · Pooled, ID on — RMSE 0.390008152, overall rank 2/18
+The shared settings are Quote features = With quotes, Training strategy = Pooled.
+Raw + normalized · With quotes · Pooled, ID off won 3/4 months head-to-head (including ties).
+Raw · With quotes · Pooled, ID on won 1/4 months head-to-head (including ties).
+The combined RMSE gap is 0.000003491.
+
+The lowest combined RMSE across all 18 configurations is 0.390004661.
+Raw + normalized · With quotes · Pooled, ID off
+The controlled comparisons agree with the overall minimum. Both checks use the same validation scores.

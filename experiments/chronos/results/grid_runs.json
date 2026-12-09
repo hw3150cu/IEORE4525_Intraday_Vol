@@ -1,0 +1,31 @@
+{
+ "model": {
+  "name": "amazon/chronos-3-small",
+  "weights_sha256": "db823149c223b1c164acac77a93ad1878589a5ba95d89d74ca56c6f2e97dd6d4",
+  "package": "chronos-forecasting 3.0.0",
+  "torch": "2.10.0+cu130",
+  "dtype": "bf16"
+ },
+ "dataset_sha256": "6614b62020703c81fd4dfd2933a1270a12866a38405398527fa072cea9b68b0e",
+ "design": {
+  "context": 385,
+  "context_series": "every clock-grid point including the 16:00 close",
+  "mode": "pooled (cross_learning per timestamp)",
+  "covariates": "six (see run_grid.six_covariates)",
+  "point_forecast": "median"
+ },
+ "where": "three Spark workers, one GPU each; sessions split 1/3 each, all three horizons on every worker",
+ "rows": {
+  "mar_jun": {
+   "5": 109648,
+   "15": 35579,
+   "30": 17064
+  },
+  "july_posthoc": {
+   "5": 20405,
+   "15": 6625,
+   "30": 3180
+  }
+ },
+ "history": "Supersedes earlier runs that dropped the 16:00 close from the context series; those numbers are not used anywhere."
+}

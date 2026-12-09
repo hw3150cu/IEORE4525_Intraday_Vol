@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,enumitem,caption,float}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\RV}{\mathrm{RV}}
+
+\title{\vspace{-1.2cm}Historical-Volatility Baseline\\[2pt]\large IEOR 4525 Final Project --- Forecasting Intraday Volatility}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.4cm}
+
+\section{Objective}
+This section establishes the benchmark of PDF \S5.1. The historical-volatility baseline forecasts realized volatility over the next $H\in\{5,15,30\}$ minutes. Its forecast is the realized volatility of the immediately preceding $H$ minutes. Every subsequent model is judged against it, and out-of-sample $R^2$ is defined relative to it. We report its accuracy by horizon, asset, time of day and market-volatility regime. We also report its performance on the secondary high-volatility classification task.
+
+\section{Method}
+\textbf{Data.} We use the team feature dataset (release \texttt{dataset-v3}): 873{,}103 asset-minutes for 17 assets, regular hours 09:30--16:00 ET, January--August 2021. Trade, bid and ask blocks were parsed separately and merged on timestamp.
+
+\textbf{Target and forecast.} With one-minute log returns $r_t=\log(P_t/P_{t-1})$, computed within a session only, and $\epsilon=10^{-5}$:
+\[
+y_{t,H}=\log\!\Big(\sqrt{\textstyle\sum_{j=1}^{H} r_{t+j}^2}+\epsilon\Big),
+\qquad
+\hat y_{t,H}=\log\!\Big(\sqrt{\textstyle\sum_{j=0}^{H-1} r_{t-j}^2}+\epsilon\Big).
+\]
+The forecast uses only information available at time $t$ and has no fitted parameters.
+
+\textbf{Evaluation protocol.} The folds are expanding monthly walk-forward folds with validation months March, April, May and June 2021. Each fold trains on all earlier months, with a 30-minute embargo before each validation month. July 2021 is held out as the final test month and is not used here. We score rows whose forward window lies within one session and for which a backward window exists. That is 542{,}690, 514{,}190 and 471{,}440 rows for $H=5,15,30$. TGP and USX are thinly traded: 22\% and 12\% of their 5-minute forward windows contain no price change, so $y=\log\epsilon\approx-11.5$. We therefore report results both for all 17 assets and for the 15 liquid assets.
+
+\textbf{Metrics.} The metrics are MAE and RMSE on log RV; bias $=\overline{\hat y-y}$; QLIKE $=e^{2d}-2d-1$ with $d=y-\hat y$ (Patton, 2011), reported as mean and median; and Spearman rank correlation. We also run the Mincer--Zarnowitz regression $y=a+b\hat y$, where an unbiased forecast has $b=1$. For classification, the label is $\RV_{t,H}$ at or above its asset's 90th percentile, fitted on each fold's training rows. The score is the backward RV divided by that threshold. We report PR-AUC, recall and precision at a score of 1.
+
+\section{Results}
+
+\begin{table}[H]\centering\small
+\caption{Overall baseline accuracy, validation March--June 2021 (log-RV scale).}
+\begin{tabular}{llrrrrrrr}\toprule
+$H$ & assets & MAE & RMSE & bias & QLIKE med. & QLIKE mean & Spearman & MZ $b$ \\\midrule
+5  & all 17 & 0.617 & 1.128 & $+0.012$ & 0.286 & 1706 & 0.600 & 0.40 \\
+   & liquid 15 & 0.450 & 0.618 & $+0.013$ & 0.251 & 23.0 & 0.666 & 0.63 \\
+15 & all 17 & 0.315 & 0.509 & $+0.034$ & 0.108 & 206 & 0.793 & 0.69 \\
+   & liquid 15 & 0.269 & 0.345 & $+0.034$ & 0.095 & 0.28 & 0.827 & 0.81 \\
+30 & all 17 & 0.250 & 0.340 & $+0.065$ & 0.075 & 13.2 & 0.846 & 0.79 \\
+   & liquid 15 & 0.226 & 0.290 & $+0.065$ & 0.067 & 0.18 & 0.868 & 0.83 \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{minipage}[t]{0.47\textwidth}\centering\small
+\captionof{table}{RMSE by look-back $L$, rescaled by $\sqrt{H/L}$ (liquid 15). Italics: the PDF baseline ($L=H$). Bold: best.}
+\begin{tabular}{lrrrr}\toprule
+$H$ & $L$=5 & $L$=15 & $L$=30 & $L$=60 \\\midrule
+5  & \textit{0.632} & 0.522 & \textbf{0.513} & 0.531 \\
+15 & 0.535 & \textit{0.346} & \textbf{0.318} & 0.331 \\
+30 & 0.530 & 0.317 & \textbf{\textit{0.283}} & 0.294 \\\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering\small
+\captionof{table}{High-volatility classification (all 17).}
+\begin{tabular}{lrrrr}\toprule
+$H$ & base rate & PR-AUC & recall & precision \\\midrule
+5  & 0.062 & 0.399 & 0.454 & 0.406 \\
+15 & 0.048 & 0.539 & 0.634 & 0.455 \\
+30 & 0.038 & 0.581 & 0.725 & 0.408 \\\bottomrule
+\end{tabular}
+\end{minipage}
+
+\medskip
+\begin{minipage}[t]{0.47\textwidth}\centering\small
+\captionof{table}{By market-volatility regime ($H=15$, liquid 15; terciles of cross-asset log RV).}
+\begin{tabular}{lrrr}\toprule
+regime & RMSE & bias & Spearman \\\midrule
+calm & 0.365 & $-0.020$ & 0.739 \\
+normal & 0.344 & $+0.026$ & 0.760 \\
+turbulent & 0.324 & $+0.096$ & 0.830 \\\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering\small
+\captionof{table}{By validation fold ($H=15$, all 17).}
+\begin{tabular}{lrrr}\toprule
+month & RMSE & Spearman & MZ $b$ \\\midrule
+Mar & 0.453 & 0.795 & 0.71 \\
+Apr & 0.497 & 0.757 & 0.66 \\
+May & 0.548 & 0.788 & 0.64 \\
+Jun & 0.534 & 0.751 & 0.63 \\\bottomrule
+\end{tabular}
+\end{minipage}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.98\textwidth]{figures/error_by_time_of_day.pdf}
+\caption{Baseline error by 30-minute bucket (liquid 15). The baseline over-predicts after the open and under-predicts into the close. $H=30$ has no forecast in the first bucket because a full backward window is not yet available.}
+\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.47\textwidth]{figures/forecast_vs_realized_h15.pdf}\hfill
+\includegraphics[width=0.51\textwidth]{figures/rmse_by_asset_h15.pdf}
+\caption{Left: realized against forecast log RV ($H=15$, liquid 15); the fitted slope of $0.81$ is below the $45^\circ$ line. Right: RMSE by asset ($H=15$).}
+\end{figure}
+
+\clearpage
+\section{Discussion}
+\begin{enumerate}
+\item \textbf{Strong ranking power.} Spearman correlation between forecast and realized volatility is 0.67, 0.83 and 0.87 for $H=5,15,30$ (liquid assets). This confirms that intraday volatility is persistent. Accuracy rises with the horizon because longer windows average out the sampling noise in RV.
+\item \textbf{The forecast over-reacts.} The Mincer--Zarnowitz slope is below one at every horizon (0.63, 0.81, 0.83): volatility mean-reverts. High recent volatility is followed by somewhat lower volatility, and low by higher. A linear recalibration toward a longer-run level would already improve on the baseline. This is the first effect we expect the regularized regressions to capture.
+\item \textbf{The look-back window is too short.} A 30-minute window rescaled by $\sqrt{H/L}$ outperforms the same-length window at every horizon. The gain is 19\% in RMSE at $H=5$, where a five-return estimate is dominated by noise. Longer-window volatility features should therefore carry substantial predictive weight.
+\item \textbf{The intraday pattern goes unmodelled.} Bias is $+0.20$ at $H=15$ in the first half hour, when volatility is decaying from the open. It is $-0.10$ at $H=15$ and $-0.15$ at $H=30$ in the last half hour, when volatility rises into the close. Time-of-day features should correct this.
+\item \textbf{Regime dependence.} Ranking is best in turbulent markets ($\rho=0.83$), but there the baseline over-predicts by about 10\% as market-wide spikes decay. Cross-asset volatility features can supply this information.
+\item \textbf{Short horizons are inherently noisy.} Under Gaussian returns the sampling error of log RV from $H$ returns is $\tfrac12\sqrt{\psi'(H/2)}\approx1/\sqrt{2H}$, where $\psi'$ is the trigamma function: 0.35, 0.19 and 0.13 for $H=5,15,30$. Because the forecast and the target are both such estimates, the baseline's RMSE floor is about $\sqrt2$ times larger: 0.49, 0.27 and 0.19, even with perfect knowledge of volatility. The observed values are 0.62, 0.35 and 0.29, and fat tails only raise this floor. Gains from any model at $H=5$ will be limited in absolute terms.
+\item \textbf{Illiquid assets dominate averages.} TGP and USX have RMSE of 1.35 and 0.86 at $H=15$, against 0.30--0.41 for the other assets. They raise mean QLIKE from 0.28 to 206. We therefore report liquid and all-asset results separately and use median QLIKE as the primary QLIKE summary.
+\item \textbf{Classification.} The baseline reaches PR-AUC of 0.40, 0.54 and 0.58, about 6--15 times the base rate. It recovers 45--73\% of top-decile intervals at roughly 41--46\% precision. Thresholds come from training months only, so the base rate moves with market conditions. On the scored rows it is 12--14\% in March, which was more volatile than January--February, and under 5\% in the calmer April--June. The pooled rate is therefore 4--6\%. The baseline produces a ranking rather than a probability, so calibration is assessed only for the learned classifiers.
+\item \textbf{Stability.} Results are consistent across folds (Spearman 0.75--0.80 at $H=15$). RMSE drifts from 0.45 in March to 0.53--0.55 in May and June.
+\end{enumerate}
+
+\section{Limitations}
+The baseline is undefined in the first $H$ minutes of each session, so those minutes are excluded from scoring. Model comparisons must use the same rows. The noise-floor argument assumes Gaussian returns with constant volatility within the window. The volatility regimes are reporting strata computed on the validation rows; they are not predictors.
+
+\end{document}

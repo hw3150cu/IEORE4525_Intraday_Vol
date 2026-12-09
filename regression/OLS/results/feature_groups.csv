@@ -1,0 +1,9 @@
+group,n_features,features
+memory,5,"lrv_5m, lrv_15m, lrv_30m, lrv_60m, day_rate"
+seasonal,10,"tod_sin, tod_cos, tod_sin2, tod_cos2, tod_sin3, tod_cos3, dow_1, dow_2, dow_3, dow_4"
+market,5,"xasset_logrv_mean, xasset_logrv_dispersion, l_xasset_ret_dispersion, l_abs_xasset_ret, xlogrv_x_session"
+daily_lag,6,"lrv5m_lag1d, lrv15m_lag1d, lrv30m_lag1d, l_rv_tod_ratio_5m, l_rv_tod_ratio_15m, l_rv_tod_ratio_30m"
+range,3,"lrange_5m, lrange_15m, lrange_30m"
+activity,11,"l_ticks_5m, l_volume_5m, l_ticks_15m, l_volume_15m, l_ticks_30m, l_volume_30m, l_trade_size_15m, volume_accel_5m, volume_accel_15m, volume_accel_30m, l_volume_tod_ratio"
+liquidity,15,"l_spread, l_spread_mean_5m, l_spread_std_5m, l_spread_mean_15m, l_spread_std_15m, l_spread_mean_30m, l_spread_std_30m, spread_zscore_15m, qa_volume_imbalance_mean_15m, qa_ticks_imbalance_mean_15m, spread_zscore_30m, qa_volume_imbalance_mean_30m, qa_ticks_imbalance_mean_30m, stale_trade, stale_quote"
+return_shape,18,"ret_15m, l_absret_5m, l_absret_15m, l_absret_30m, rskew_15m, rskew_30m, rkurt_15m, rkurt_30m, ret1m_autocorr_15m, ret1m_autocorr_30m, dist_from_high_15m, dist_from_low_15m, dist_from_high_30m, dist_from_low_30m, l_vol_ratio_5_15, l_vol_ratio_5_30, l_vol_ratio_15_30, abs_overnight_gap"

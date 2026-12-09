@@ -1,0 +1,56 @@
+{
+  "months": [
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06"
+  ],
+  "rows": 1206504,
+  "rows_by_horizon": {
+    "5": 402938,
+    "15": 402278,
+    "30": 401288
+  },
+  "assets": 17,
+  "folds": [
+    {
+      "month": "2021-03",
+      "rows": 317626,
+      "sha256": "a28a4cb619276ce4d8318c3d8c8fbba02443bcc018c3a3839be5a56328ae999c",
+      "runner_sha256": "31b8256412d2d6880625cafec8654ed01ca546cf76e9969d7fa0211234cbc993",
+      "dataset_sha256": "6614b62020703c81fd4dfd2933a1270a12866a38405398527fa072cea9b68b0e",
+      "assets": 16,
+      "elapsed_seconds": 114.45855493913405
+    },
+    {
+      "month": "2021-04",
+      "rows": 286657,
+      "sha256": "997b1fee8c84e752a7321e2d00d41f94ceacd4d7fd2d55a9662edb1405c68ff2",
+      "runner_sha256": "31b8256412d2d6880625cafec8654ed01ca546cf76e9969d7fa0211234cbc993",
+      "dataset_sha256": "6614b62020703c81fd4dfd2933a1270a12866a38405398527fa072cea9b68b0e",
+      "assets": 16,
+      "elapsed_seconds": 90.57874507101951
+    },
+    {
+      "month": "2021-05",
+      "rows": 289274,
+      "sha256": "d5e997a06a97fb593126cf7ff1064fa0476753db903422993b916630e9ce3c11",
+      "runner_sha256": "31b8256412d2d6880625cafec8654ed01ca546cf76e9969d7fa0211234cbc993",
+      "dataset_sha256": "6614b62020703c81fd4dfd2933a1270a12866a38405398527fa072cea9b68b0e",
+      "assets": 17,
+      "elapsed_seconds": 263.9526343001053
+    },
+    {
+      "month": "2021-06",
+      "rows": 312947,
+      "sha256": "934d9b8b6623ac0e3121957b4a4bdec76375cea0e42f92298825585842b95d5a",
+      "runner_sha256": "31b8256412d2d6880625cafec8654ed01ca546cf76e9969d7fa0211234cbc993",
+      "dataset_sha256": "6614b62020703c81fd4dfd2933a1270a12866a38405398527fa072cea9b68b0e",
+      "assets": 17,
+      "elapsed_seconds": 308.8817094969563
+    }
+  ],
+  "combined_sha256": "2f771f5d844a238d61e2995d741379d9ba8fb3cef32dfac67335d929ab8bc674",
+  "combined_file": "adaboost_mar_jun.parquet",
+  "lockbox_touched": false
+}

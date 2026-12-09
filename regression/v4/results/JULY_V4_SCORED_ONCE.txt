@@ -1,0 +1,2 @@
+STARTED 2026-12-08 22:39 EST: v4 Lasso July 2021 pass, commit bb43bc3023789b9922ad69588f71f2c14b990ff0ae3c109ed388d2447f3b9943, lambda {5: 0.01, 15: 0.002154434690031882, 30: 0.0031622776601683794} (PROTOCOL_v4.md, addendum). Without a COMPLETED line below, the pass stopped after July may have been read: do not rerun it without a team decision.
+COMPLETED 2026-12-08 22:39 EST: build/linear-v1/ and results/july_v4_metrics.csv written.

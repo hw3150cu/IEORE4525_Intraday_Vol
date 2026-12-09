@@ -1,0 +1,229 @@
+H,list,model,month,r2
+5,A_protocol,lasso,2021-03,0.4393023289051189
+5,A_protocol,lasso,2021-04,0.43935013869522344
+5,A_protocol,lasso,2021-05,0.44956345483505844
+5,A_protocol,lasso,2021-06,0.43932876469772486
+5,A_protocol,ols,2021-03,0.43803947644341656
+5,A_protocol,ols,2021-04,0.4389349917268063
+5,A_protocol,ols,2021-05,0.44833934566775524
+5,A_protocol,ols,2021-06,0.43740808702659084
+5,B_screen,lasso,2021-03,0.4353113132701538
+5,B_screen,lasso,2021-04,0.4346573667351039
+5,B_screen,lasso,2021-05,0.44663341944298607
+5,B_screen,lasso,2021-06,0.4359838210362491
+5,B_screen,ols,2021-03,0.436202328361569
+5,B_screen,ols,2021-04,0.43439371484045874
+5,B_screen,ols,2021-05,0.44585324878114285
+5,B_screen,ols,2021-06,0.43561698552096073
+5,C_refined,lasso,2021-03,0.4422051841305581
+5,C_refined,lasso,2021-04,0.44027313417217295
+5,C_refined,lasso,2021-05,0.4498324861847086
+5,C_refined,lasso,2021-06,0.43865773395286645
+5,C_refined,ols,2021-03,0.44314374528254585
+5,C_refined,ols,2021-04,0.440892066403227
+5,C_refined,ols,2021-05,0.44915465350957806
+5,C_refined,ols,2021-06,0.43705956579161376
+5,C_refined_plus_tod,lasso,2021-03,0.4402312232787642
+5,C_refined_plus_tod,lasso,2021-04,0.43999639615443953
+5,C_refined_plus_tod,lasso,2021-05,0.4495897940026625
+5,C_refined_plus_tod,lasso,2021-06,0.4395590824743215
+5,C_refined_plus_tod,ols,2021-03,0.44136599586733527
+5,C_refined_plus_tod,ols,2021-04,0.44019953265215517
+5,C_refined_plus_tod,ols,2021-05,0.4493583920424612
+5,C_refined_plus_tod,ols,2021-06,0.4381557725963571
+5,B + memory windows (lrv_5m/15m/60m),lasso,2021-03,0.4384764851062404
+5,B + memory windows (lrv_5m/15m/60m),lasso,2021-04,0.4368795818131813
+5,B + memory windows (lrv_5m/15m/60m),lasso,2021-05,0.4488296437803545
+5,B + memory windows (lrv_5m/15m/60m),lasso,2021-06,0.4377415462387495
+5,B + lrv_60m only,lasso,2021-03,0.43735209721553037
+5,B + lrv_60m only,lasso,2021-04,0.43589220013812824
+5,B + lrv_60m only,lasso,2021-05,0.4483709281934659
+5,B + lrv_60m only,lasso,2021-06,0.43695575742797665
+5,B + range windows (15m/30m),lasso,2021-03,0.43645578019388753
+5,B + range windows (15m/30m),lasso,2021-04,0.4348830015561628
+5,B + range windows (15m/30m),lasso,2021-05,0.4473735324673398
+5,B + range windows (15m/30m),lasso,2021-06,0.43698489601351975
+5,B + prior-day lags (5m/15m),lasso,2021-03,0.43537709189682317
+5,B + prior-day lags (5m/15m),lasso,2021-04,0.43458828499933444
+5,B + prior-day lags (5m/15m),lasso,2021-05,0.44672364147263466
+5,B + prior-day lags (5m/15m),lasso,2021-06,0.4364043657147798
+5,B + rv_tod_ratio_15m,lasso,2021-03,0.4351089882264102
+5,B + rv_tod_ratio_15m,lasso,2021-04,0.4346427819476133
+5,B + rv_tod_ratio_15m,lasso,2021-05,0.44668730450534655
+5,B + rv_tod_ratio_15m,lasso,2021-06,0.43598476488413207
+5,"B + spread windows (level, mean 15/30, std 5/30)",lasso,2021-03,0.43538135684080126
+5,"B + spread windows (level, mean 15/30, std 5/30)",lasso,2021-04,0.434906184098508
+5,"B + spread windows (level, mean 15/30, std 5/30)",lasso,2021-05,0.4465961861880601
+5,"B + spread windows (level, mean 15/30, std 5/30)",lasso,2021-06,0.4360301915716833
+5,"B + activity windows (ticks 5/30, volume 5/15/30)",lasso,2021-03,0.43464502560463414
+5,"B + activity windows (ticks 5/30, volume 5/15/30)",lasso,2021-04,0.4350111092622594
+5,"B + activity windows (ticks 5/30, volume 5/15/30)",lasso,2021-05,0.44641605254243033
+5,"B + activity windows (ticks 5/30, volume 5/15/30)",lasso,2021-06,0.4356268536827772
+5,B + dist_from pair partners,lasso,2021-03,0.43711265620736306
+5,B + dist_from pair partners,lasso,2021-04,0.43640485403287754
+5,B + dist_from pair partners,lasso,2021-05,0.44722716194088263
+5,B + dist_from pair partners,lasso,2021-06,0.43675554245167536
+5,B + vol_ratio_5_15,lasso,2021-03,0.4355589710782092
+5,B + vol_ratio_5_15,lasso,2021-04,0.4346573667366165
+5,B + vol_ratio_5_15,lasso,2021-05,0.4466334194832251
+5,B + vol_ratio_5_15,lasso,2021-06,0.4359838210362674
+5,B + quote-imbalance windows,lasso,2021-03,0.43531451532822185
+5,B + quote-imbalance windows,lasso,2021-04,0.43466395348524445
+5,B + quote-imbalance windows,lasso,2021-05,0.44661797367050726
+5,B + quote-imbalance windows,lasso,2021-06,0.43597760072693115
+5,"B + dead / zero-signal (zscores, rskew_15m, weekday)",lasso,2021-03,0.4343299651200836
+5,"B + dead / zero-signal (zscores, rskew_15m, weekday)",lasso,2021-04,0.4347739745904756
+5,"B + dead / zero-signal (zscores, rskew_15m, weekday)",lasso,2021-05,0.4463447854389604
+5,"B + dead / zero-signal (zscores, rskew_15m, weekday)",lasso,2021-06,0.435980883728193
+15,A_protocol,lasso,2021-03,0.3673159989758481
+15,A_protocol,lasso,2021-04,0.38717928527341594
+15,A_protocol,lasso,2021-05,0.40276472500245175
+15,A_protocol,lasso,2021-06,0.38672007557644994
+15,A_protocol,ols,2021-03,0.36711402896995293
+15,A_protocol,ols,2021-04,0.3860850643655488
+15,A_protocol,ols,2021-05,0.402810646543587
+15,A_protocol,ols,2021-06,0.3866053156443733
+15,B_screen,lasso,2021-03,0.35835827530186004
+15,B_screen,lasso,2021-04,0.3725652829836732
+15,B_screen,lasso,2021-05,0.39384507861701834
+15,B_screen,lasso,2021-06,0.3785909711119595
+15,B_screen,ols,2021-03,0.35862877312008046
+15,B_screen,ols,2021-04,0.37258769983779794
+15,B_screen,ols,2021-05,0.39384392056860873
+15,B_screen,ols,2021-06,0.3788186400525102
+15,C_refined,lasso,2021-03,0.37461063574835163
+15,C_refined,lasso,2021-04,0.38224620107371277
+15,C_refined,lasso,2021-05,0.3979598565409693
+15,C_refined,lasso,2021-06,0.3787869605734323
+15,C_refined,ols,2021-03,0.37500867067383103
+15,C_refined,ols,2021-04,0.38240911169574965
+15,C_refined,ols,2021-05,0.3978324657808052
+15,C_refined,ols,2021-06,0.37870901195242335
+15,C_refined_plus_tod,lasso,2021-03,0.36885370404723417
+15,C_refined_plus_tod,lasso,2021-04,0.38190824774157983
+15,C_refined_plus_tod,lasso,2021-05,0.4002968708328345
+15,C_refined_plus_tod,lasso,2021-06,0.38234521950533484
+15,C_refined_plus_tod,ols,2021-03,0.36938408810415047
+15,C_refined_plus_tod,ols,2021-04,0.3822224548408786
+15,C_refined_plus_tod,ols,2021-05,0.4004824565053904
+15,C_refined_plus_tod,ols,2021-06,0.3824816807011897
+15,B + memory windows (lrv_5m/15m/60m),lasso,2021-03,0.3683885908469601
+15,B + memory windows (lrv_5m/15m/60m),lasso,2021-04,0.3795032080303943
+15,B + memory windows (lrv_5m/15m/60m),lasso,2021-05,0.3998752940047946
+15,B + memory windows (lrv_5m/15m/60m),lasso,2021-06,0.3819725763664338
+15,B + lrv_60m only,lasso,2021-03,0.36834239086648124
+15,B + lrv_60m only,lasso,2021-04,0.3793472725711443
+15,B + lrv_60m only,lasso,2021-05,0.39988932996683735
+15,B + lrv_60m only,lasso,2021-06,0.3819248423278244
+15,B + range windows (15m/30m),lasso,2021-03,0.36035723731105906
+15,B + range windows (15m/30m),lasso,2021-04,0.37327548910586184
+15,B + range windows (15m/30m),lasso,2021-05,0.3950892600042528
+15,B + range windows (15m/30m),lasso,2021-06,0.3799288863512882
+15,B + prior-day lags (5m/15m),lasso,2021-03,0.3584282648583863
+15,B + prior-day lags (5m/15m),lasso,2021-04,0.3726621685013345
+15,B + prior-day lags (5m/15m),lasso,2021-05,0.39393650357521026
+15,B + prior-day lags (5m/15m),lasso,2021-06,0.3786477739072728
+15,B + rv_tod_ratio_15m,lasso,2021-03,0.35749388150125494
+15,B + rv_tod_ratio_15m,lasso,2021-04,0.37379537796629003
+15,B + rv_tod_ratio_15m,lasso,2021-05,0.3938622892547816
+15,B + rv_tod_ratio_15m,lasso,2021-06,0.379057828728505
+15,"B + spread windows (level, mean 15/30, std 5/30)",lasso,2021-03,0.3586941165187031
+15,"B + spread windows (level, mean 15/30, std 5/30)",lasso,2021-04,0.37455887864063797
+15,"B + spread windows (level, mean 15/30, std 5/30)",lasso,2021-05,0.3944211882546276
+15,"B + spread windows (level, mean 15/30, std 5/30)",lasso,2021-06,0.38001922919936737
+15,"B + activity windows (ticks 5/30, volume 5/15/30)",lasso,2021-03,0.3579099142136378
+15,"B + activity windows (ticks 5/30, volume 5/15/30)",lasso,2021-04,0.37516890234255684
+15,"B + activity windows (ticks 5/30, volume 5/15/30)",lasso,2021-05,0.3935164567144045
+15,"B + activity windows (ticks 5/30, volume 5/15/30)",lasso,2021-06,0.3785700829457215
+15,B + dist_from pair partners,lasso,2021-03,0.3618263876217679
+15,B + dist_from pair partners,lasso,2021-04,0.37541244682512465
+15,B + dist_from pair partners,lasso,2021-05,0.39540814829638227
+15,B + dist_from pair partners,lasso,2021-06,0.37994320382052627
+15,B + vol_ratio_5_15,lasso,2021-03,0.3587586208269812
+15,B + vol_ratio_5_15,lasso,2021-04,0.37315861209030343
+15,B + vol_ratio_5_15,lasso,2021-05,0.39393382341914795
+15,B + vol_ratio_5_15,lasso,2021-06,0.37872756456337586
+15,B + quote-imbalance windows,lasso,2021-03,0.35834016354377096
+15,B + quote-imbalance windows,lasso,2021-04,0.3728268291335576
+15,B + quote-imbalance windows,lasso,2021-05,0.39380670046862054
+15,B + quote-imbalance windows,lasso,2021-06,0.37860947827439506
+15,"B + dead / zero-signal (zscores, rskew_15m, weekday)",lasso,2021-03,0.354640682062059
+15,"B + dead / zero-signal (zscores, rskew_15m, weekday)",lasso,2021-04,0.37545265635943015
+15,"B + dead / zero-signal (zscores, rskew_15m, weekday)",lasso,2021-05,0.3941864637114444
+15,"B + dead / zero-signal (zscores, rskew_15m, weekday)",lasso,2021-06,0.3809537962473172
+30,A_protocol,lasso,2021-03,0.3445614618290872
+30,A_protocol,lasso,2021-04,0.40630995196918895
+30,A_protocol,lasso,2021-05,0.42943249219413815
+30,A_protocol,lasso,2021-06,0.39939026091210783
+30,A_protocol,ols,2021-03,0.3443297018475353
+30,A_protocol,ols,2021-04,0.40603630753826214
+30,A_protocol,ols,2021-05,0.42941123204917164
+30,A_protocol,ols,2021-06,0.39944276741365004
+30,B_screen,lasso,2021-03,0.32981233153709477
+30,B_screen,lasso,2021-04,0.3870612721178661
+30,B_screen,lasso,2021-05,0.41872494765008095
+30,B_screen,lasso,2021-06,0.3857519140350639
+30,B_screen,ols,2021-03,0.32998237843939004
+30,B_screen,ols,2021-04,0.38723263590616075
+30,B_screen,ols,2021-05,0.41873729195783405
+30,B_screen,ols,2021-06,0.3858127461304971
+30,C_refined,lasso,2021-03,0.36079399529421097
+30,C_refined,lasso,2021-04,0.3958545130585185
+30,C_refined,lasso,2021-05,0.42533308250185387
+30,C_refined,lasso,2021-06,0.38677867782200503
+30,C_refined,ols,2021-03,0.36090980223404334
+30,C_refined,ols,2021-04,0.3959895936156089
+30,C_refined,ols,2021-05,0.42529515580679145
+30,C_refined,ols,2021-06,0.3867809260514594
+30,C_refined_plus_tod,lasso,2021-03,0.34754189216628295
+30,C_refined_plus_tod,lasso,2021-04,0.3958036242032338
+30,C_refined_plus_tod,lasso,2021-05,0.4266114122832274
+30,C_refined_plus_tod,lasso,2021-06,0.39117893637778156
+30,C_refined_plus_tod,ols,2021-03,0.34747285994729393
+30,C_refined_plus_tod,ols,2021-04,0.395936007912263
+30,C_refined_plus_tod,ols,2021-05,0.42662432257711236
+30,C_refined_plus_tod,ols,2021-06,0.3912862719180332
+30,B + memory windows (lrv_5m/15m/60m),lasso,2021-03,0.34718464589641784
+30,B + memory windows (lrv_5m/15m/60m),lasso,2021-04,0.3965212161281735
+30,B + memory windows (lrv_5m/15m/60m),lasso,2021-05,0.4269087817417465
+30,B + memory windows (lrv_5m/15m/60m),lasso,2021-06,0.39112193061157075
+30,B + lrv_60m only,lasso,2021-03,0.3465454117059945
+30,B + lrv_60m only,lasso,2021-04,0.39616200042617744
+30,B + lrv_60m only,lasso,2021-05,0.42672558889278267
+30,B + lrv_60m only,lasso,2021-06,0.3907457495355965
+30,B + range windows (15m/30m),lasso,2021-03,0.3307052306740662
+30,B + range windows (15m/30m),lasso,2021-04,0.38720740431299805
+30,B + range windows (15m/30m),lasso,2021-05,0.420255146313954
+30,B + range windows (15m/30m),lasso,2021-06,0.38720371607953596
+30,B + prior-day lags (5m/15m),lasso,2021-03,0.3297346931014442
+30,B + prior-day lags (5m/15m),lasso,2021-04,0.387070811731143
+30,B + prior-day lags (5m/15m),lasso,2021-05,0.4186438694874295
+30,B + prior-day lags (5m/15m),lasso,2021-06,0.3857482053416419
+30,B + rv_tod_ratio_15m,lasso,2021-03,0.3297045328501904
+30,B + rv_tod_ratio_15m,lasso,2021-04,0.3871133279363588
+30,B + rv_tod_ratio_15m,lasso,2021-05,0.41872645196668223
+30,B + rv_tod_ratio_15m,lasso,2021-06,0.38576158147776574
+30,"B + spread windows (level, mean 15/30, std 5/30)",lasso,2021-03,0.3303398846875655
+30,"B + spread windows (level, mean 15/30, std 5/30)",lasso,2021-04,0.3900665309457262
+30,"B + spread windows (level, mean 15/30, std 5/30)",lasso,2021-05,0.4205213352868514
+30,"B + spread windows (level, mean 15/30, std 5/30)",lasso,2021-06,0.3879695407069581
+30,"B + activity windows (ticks 5/30, volume 5/15/30)",lasso,2021-03,0.32763746153577455
+30,"B + activity windows (ticks 5/30, volume 5/15/30)",lasso,2021-04,0.3895382349406237
+30,"B + activity windows (ticks 5/30, volume 5/15/30)",lasso,2021-05,0.4181078651715465
+30,"B + activity windows (ticks 5/30, volume 5/15/30)",lasso,2021-06,0.3867269193002637
+30,B + dist_from pair partners,lasso,2021-03,0.33349868420767104
+30,B + dist_from pair partners,lasso,2021-04,0.3904748204000209
+30,B + dist_from pair partners,lasso,2021-05,0.4189225774378552
+30,B + dist_from pair partners,lasso,2021-06,0.3870855643996387
+30,B + vol_ratio_5_15,lasso,2021-03,0.3298127196762347
+30,B + vol_ratio_5_15,lasso,2021-04,0.3870605182623058
+30,B + vol_ratio_5_15,lasso,2021-05,0.418718993827935
+30,B + vol_ratio_5_15,lasso,2021-06,0.3857678372017408
+30,B + quote-imbalance windows,lasso,2021-03,0.32955640000535735
+30,B + quote-imbalance windows,lasso,2021-04,0.38701431525387275
+30,B + quote-imbalance windows,lasso,2021-05,0.41870125615540654
+30,B + quote-imbalance windows,lasso,2021-06,0.3857328524894974
+30,"B + dead / zero-signal (zscores, rskew_15m, weekday)",lasso,2021-03,0.32441404849442734
+30,"B + dead / zero-signal (zscores, rskew_15m, weekday)",lasso,2021-04,0.39112541046863625
+30,"B + dead / zero-signal (zscores, rskew_15m, weekday)",lasso,2021-05,0.41957049670786073
+30,"B + dead / zero-signal (zscores, rskew_15m, weekday)",lasso,2021-06,0.39084655620230635

@@ -1,0 +1,328 @@
+H,feature,resid_ic,family
+5,minutes_since_open,0.023872605704328483,calendar
+5,day_of_week,0.00019949778242477734,calendar
+5,tod_sin,-0.02550746330660911,calendar
+5,tod_cos,-0.018939143401993278,calendar
+5,tod_sin2,0.005737813928585934,calendar
+5,tod_cos2,0.020704853794316518,calendar
+5,tod_sin3,-0.004070139055315519,calendar
+5,tod_cos3,0.02579420160803841,calendar
+5,Trade Stale Indicator,0.015608484670656673,liquidity / spread
+5,Bid-Ask Stale Indicator,0.0077753630062362775,liquidity / spread
+5,ret_1m,-0.005485588493538596,signed returns / range position
+5,ret_5m,-0.011666612136234497,signed returns / range position
+5,ret_15m,-0.012252052225007146,signed returns / range position
+5,ret_30m,-0.0028129579799841837,signed returns / range position
+5,mid_ret_1m,-0.006550152197399359,signed returns / range position
+5,mid_ret_5m,-0.011605963406905034,signed returns / range position
+5,mid_ret_15m,-0.01260056510988428,signed returns / range position
+5,dist_from_high_5m,-0.01893976288962654,signed returns / range position
+5,dist_from_low_5m,0.0010094837223527003,signed returns / range position
+5,dist_from_high_15m,-0.017242174713510357,signed returns / range position
+5,dist_from_low_15m,-0.006455031442301372,signed returns / range position
+5,dist_from_high_30m,-0.012705217311049798,signed returns / range position
+5,dist_from_low_30m,-0.005026737133235982,signed returns / range position
+5,volume_accel_5m,0.012921502318792763,trading activity
+5,volume_accel_15m,0.005258714511045772,trading activity
+5,volume_accel_30m,-0.007389003966257856,trading activity
+5,spread_chg_1m,0.008300942324009138,liquidity / spread
+5,spread_chg_5m,0.009116973689682204,liquidity / spread
+5,qa_volume_imbalance,-0.0004375130632967107,order-flow imbalance
+5,qa_ticks_imbalance,0.0013820409363767725,order-flow imbalance
+5,qa_volume_imbalance_mean_5m,0.0025200094774922707,order-flow imbalance
+5,qa_volume_imbalance_mean_15m,0.00676321837916502,order-flow imbalance
+5,qa_volume_imbalance_mean_30m,0.007826078593031556,order-flow imbalance
+5,qa_ticks_imbalance_mean_5m,0.004452413410326416,order-flow imbalance
+5,qa_ticks_imbalance_mean_15m,0.0073678923325568345,order-flow imbalance
+5,qa_ticks_imbalance_mean_30m,0.006040707548152432,order-flow imbalance
+5,ret1m_autocorr_15m,-0.0033331018277983084,higher moments
+5,ret1m_autocorr_30m,-0.00413651743246413,higher moments
+5,rskew_15m,0.0033765394048875055,higher moments
+5,rkurt_15m,0.012025328325809471,higher moments
+5,rskew_30m,0.009849404578973259,higher moments
+5,rkurt_30m,0.015868790919784943,higher moments
+5,spread_zscore_15m,0.01255509858405871,liquidity / spread
+5,spread_zscore_30m,0.00877765249057883,liquidity / spread
+5,xasset_ret_mean,-0.028943655295668707,market (other assets)
+5,xasset_logrv_mean,0.018087364428316495,market (other assets)
+5,xasset_ret_dispersion,0.01438114813530013,market (other assets)
+5,xasset_logrv_dispersion,-0.007784404945627095,market (other assets)
+5,log_rv_5m,0.009056490482710367,"own vol, recent windows"
+5,log_rv_15m,0.004469237003384199,"own vol, recent windows"
+5,log_rv_30m,0.013625401535125788,"own vol, recent windows"
+5,log_rv_60m,0.030636021571678235,"own vol, recent windows"
+5,log_rv5m_lag1d,0.016370237241190206,multi-day vol memory
+5,log_rv15m_lag1d,0.008692155530644178,multi-day vol memory
+5,log_rv30m_lag1d,0.00814355170973979,multi-day vol memory
+5,log_rv_day_rate,0.01697250094141417,"own vol, session to date"
+5,log_range_5m,0.012132192001660165,"own vol, recent windows"
+5,log_range_15m,0.002933482868600018,"own vol, recent windows"
+5,log_range_30m,0.008177312667563295,"own vol, recent windows"
+5,log_rv_tod_ratio_5m,0.011673310858310396,vol vs time-of-day norm
+5,log_rv_tod_ratio_15m,0.013276647789025946,vol vs time-of-day norm
+5,log_rv_tod_ratio_30m,0.022767016239269352,vol vs time-of-day norm
+5,xasset_logrv_mean_x_session,-0.023617107102689182,market (other assets)
+5,log1p_ticks_sum_5m,-0.007107111063387034,trading activity
+5,log1p_ticks_sum_15m,-0.0175556700794004,trading activity
+5,log1p_ticks_sum_30m,-0.016823431954226257,trading activity
+5,log1p_volume_sum_5m,-0.010392666926349554,trading activity
+5,log1p_volume_sum_15m,-0.02199772429318226,trading activity
+5,log1p_volume_sum_30m,-0.02177860024206164,trading activity
+5,log1p_value_sum_5m,-0.012905922223089525,trading activity
+5,log1p_value_sum_15m,-0.024557475590927167,trading activity
+5,log1p_value_sum_30m,-0.024380111032189747,trading activity
+5,log_volume_tod_ratio,0.005009178780074386,trading activity
+5,log1p_avg_trade_size_mean_5m,-0.024302419267672442,trading activity
+5,log1p_avg_trade_size_mean_15m,-0.03090923229112097,trading activity
+5,log1p_avg_trade_size_mean_30m,-0.02972245914640991,trading activity
+5,log_spread,0.045071872413261264,liquidity / spread
+5,log_spread_mean_5m,0.04539918784440178,liquidity / spread
+5,log_spread_mean_15m,0.043768769397829456,liquidity / spread
+5,log_spread_mean_30m,0.04521408577543169,liquidity / spread
+5,log_spread_std_5m,0.02616298415649821,liquidity / spread
+5,log_spread_std_15m,0.03130298711971604,liquidity / spread
+5,log_spread_std_30m,0.03515946334424545,liquidity / spread
+5,log_abs_ret_1m,0.014333973458426985,"own vol, recent windows"
+5,log_abs_ret_5m,0.0024233614227213494,"own vol, recent windows"
+5,log_abs_ret_15m,0.0021173288773264644,"own vol, recent windows"
+5,log_abs_ret_30m,0.011428108693607624,"own vol, recent windows"
+5,log_abs_overnight_gap,0.013751164332176867,overnight gap
+5,neg_ret_5m,-0.011227114472724996,downside / upside variance
+5,neg_ret_15m,-0.012270666080977138,downside / upside variance
+5,neg_ret_30m,-0.005285876228775501,downside / upside variance
+5,log_rs_pos_15m,0.0007244302740307731,downside / upside variance
+5,log_rs_neg_15m,0.00940140866049423,downside / upside variance
+5,signed_sv_ratio_15m,-0.010399946772152295,downside / upside variance
+5,log_bv_15m,-0.0016665349815731996,"own vol, recent windows"
+5,log_jump_ratio_15m,0.02506796845997355,jumps
+5,log_rq_15m,0.0064279220805149185,"own vol, recent windows"
+5,log_rs_pos_30m,0.012643019576767908,downside / upside variance
+5,log_rs_neg_30m,0.012316525057155725,downside / upside variance
+5,signed_sv_ratio_30m,0.0022981394223336713,downside / upside variance
+5,log_bv_30m,0.008574427177808283,"own vol, recent windows"
+5,log_jump_ratio_30m,0.026123568567701334,jumps
+5,log_rq_30m,0.01655463850901553,"own vol, recent windows"
+5,log_mid_rv_5m,0.010136191258074656,"own vol, recent windows"
+5,log_mid_rv_15m,0.0076188816609520016,"own vol, recent windows"
+5,log_mid_rv_30m,0.015429746176261852,"own vol, recent windows"
+5,log_rv_prev_day,0.046672479987338575,multi-day vol memory
+5,log_rv_5d_mean,0.05020827907371892,multi-day vol memory
+5,log_rv_20d_mean,0.041619524789898846,multi-day vol memory
+15,minutes_since_open,0.0398904134646442,calendar
+15,day_of_week,0.0008689195187349898,calendar
+15,tod_sin,-0.02849032311486556,calendar
+15,tod_cos,-0.017231799581959206,calendar
+15,tod_sin2,0.006291702828881149,calendar
+15,tod_cos2,0.0159977389364414,calendar
+15,tod_sin3,-0.016982094910819968,calendar
+15,tod_cos3,0.02057665106384864,calendar
+15,Trade Stale Indicator,0.007733444651062033,liquidity / spread
+15,Bid-Ask Stale Indicator,0.002123742502722393,liquidity / spread
+15,ret_1m,0.0010923748224054113,signed returns / range position
+15,ret_5m,-0.005116962464175769,signed returns / range position
+15,ret_15m,0.00163190606590643,signed returns / range position
+15,ret_30m,0.014000648364220237,signed returns / range position
+15,mid_ret_1m,0.00014672200002881255,signed returns / range position
+15,mid_ret_5m,-0.005700072504712371,signed returns / range position
+15,mid_ret_15m,0.0009004296893812736,signed returns / range position
+15,dist_from_high_5m,-0.018610183988495992,signed returns / range position
+15,dist_from_low_5m,0.010090594163654043,signed returns / range position
+15,dist_from_high_15m,-0.012957800198987568,signed returns / range position
+15,dist_from_low_15m,0.0052176909731741355,signed returns / range position
+15,dist_from_high_30m,-0.004619406726834713,signed returns / range position
+15,dist_from_low_30m,0.011661967837620623,signed returns / range position
+15,volume_accel_5m,0.014115366292575681,trading activity
+15,volume_accel_15m,0.013497394652975208,trading activity
+15,volume_accel_30m,0.0065478149446288715,trading activity
+15,spread_chg_1m,0.001181139295842211,liquidity / spread
+15,spread_chg_5m,-0.0015396908153642605,liquidity / spread
+15,qa_volume_imbalance,0.002508965571251213,order-flow imbalance
+15,qa_ticks_imbalance,0.006307085279150718,order-flow imbalance
+15,qa_volume_imbalance_mean_5m,0.0032811114772219392,order-flow imbalance
+15,qa_volume_imbalance_mean_15m,0.005149578292512194,order-flow imbalance
+15,qa_volume_imbalance_mean_30m,0.006576883886480864,order-flow imbalance
+15,qa_ticks_imbalance_mean_5m,0.00966358781189405,order-flow imbalance
+15,qa_ticks_imbalance_mean_15m,0.012971510087048879,order-flow imbalance
+15,qa_ticks_imbalance_mean_30m,0.009175309061280135,order-flow imbalance
+15,ret1m_autocorr_15m,0.002592859085947981,higher moments
+15,ret1m_autocorr_30m,-0.0031898375074510266,higher moments
+15,rskew_15m,0.0039047541320565036,higher moments
+15,rkurt_15m,-0.011417637007692345,higher moments
+15,rskew_30m,0.005804072242732855,higher moments
+15,rkurt_30m,-0.010731519552899423,higher moments
+15,spread_zscore_15m,-0.0020858032759776155,liquidity / spread
+15,spread_zscore_30m,-0.012748713483220318,liquidity / spread
+15,xasset_ret_mean,-0.016806942046541633,market (other assets)
+15,xasset_logrv_mean,0.022474987221912792,market (other assets)
+15,xasset_ret_dispersion,0.01285909296189567,market (other assets)
+15,xasset_logrv_dispersion,-0.016394042958558345,market (other assets)
+15,log_rv_5m,0.021354314020956312,"own vol, recent windows"
+15,log_rv_15m,0.016393541675575215,"own vol, recent windows"
+15,log_rv_30m,0.02719066306253816,"own vol, recent windows"
+15,log_rv_60m,0.050080443467971365,"own vol, recent windows"
+15,log_rv5m_lag1d,0.015366145108932633,multi-day vol memory
+15,log_rv15m_lag1d,0.012597724865554738,multi-day vol memory
+15,log_rv30m_lag1d,0.01268796547118433,multi-day vol memory
+15,log_rv_day_rate,0.028761065984507634,"own vol, session to date"
+15,log_range_5m,0.0265507652504083,"own vol, recent windows"
+15,log_range_15m,0.015505446721040391,"own vol, recent windows"
+15,log_range_30m,0.020158381132119266,"own vol, recent windows"
+15,log_rv_tod_ratio_5m,0.03129757231429012,vol vs time-of-day norm
+15,log_rv_tod_ratio_15m,0.031107729600935462,vol vs time-of-day norm
+15,log_rv_tod_ratio_30m,0.04211188715025913,vol vs time-of-day norm
+15,xasset_logrv_mean_x_session,-0.03199131822566497,market (other assets)
+15,log1p_ticks_sum_5m,0.019107208483955973,trading activity
+15,log1p_ticks_sum_15m,0.011421166931059074,trading activity
+15,log1p_ticks_sum_30m,0.007466302977169955,trading activity
+15,log1p_volume_sum_5m,0.014666799571682147,trading activity
+15,log1p_volume_sum_15m,0.0060743117382955425,trading activity
+15,log1p_volume_sum_30m,0.0011524331991604085,trading activity
+15,log1p_value_sum_5m,0.012171234971515267,trading activity
+15,log1p_value_sum_15m,0.003357366142729982,trading activity
+15,log1p_value_sum_30m,-0.0015360930895864545,trading activity
+15,log_volume_tod_ratio,0.03077499212209662,trading activity
+15,log1p_avg_trade_size_mean_5m,-0.018775303959090883,trading activity
+15,log1p_avg_trade_size_mean_15m,-0.026589192901750304,trading activity
+15,log1p_avg_trade_size_mean_30m,-0.03071175253231821,trading activity
+15,log_spread,0.018425512294199056,liquidity / spread
+15,log_spread_mean_5m,0.020273574970096356,liquidity / spread
+15,log_spread_mean_15m,0.026800329852734693,liquidity / spread
+15,log_spread_mean_30m,0.034981490474284734,liquidity / spread
+15,log_spread_std_5m,0.01710302840999426,liquidity / spread
+15,log_spread_std_15m,0.021375328779574466,liquidity / spread
+15,log_spread_std_30m,0.031089687795815443,liquidity / spread
+15,log_abs_ret_1m,0.021824039993839264,"own vol, recent windows"
+15,log_abs_ret_5m,0.013818061425680402,"own vol, recent windows"
+15,log_abs_ret_15m,0.008797116632763193,"own vol, recent windows"
+15,log_abs_ret_30m,0.015535884585413608,"own vol, recent windows"
+15,log_abs_overnight_gap,0.022871988606150133,overnight gap
+15,neg_ret_5m,-0.008392956326886887,downside / upside variance
+15,neg_ret_15m,-0.001275860035770074,downside / upside variance
+15,neg_ret_30m,0.009056511778255037,downside / upside variance
+15,log_rs_pos_15m,0.016444362147678006,downside / upside variance
+15,log_rs_neg_15m,0.01590427963662438,downside / upside variance
+15,signed_sv_ratio_15m,0.002093989084731475,downside / upside variance
+15,log_bv_15m,0.01631830546642053,"own vol, recent windows"
+15,log_jump_ratio_15m,0.005381606969000075,jumps
+15,log_rq_15m,0.01349397925604216,"own vol, recent windows"
+15,log_rs_pos_30m,0.02947605325844188,downside / upside variance
+15,log_rs_neg_30m,0.02270586778606484,downside / upside variance
+15,signed_sv_ratio_30m,0.014103831803596869,downside / upside variance
+15,log_bv_30m,0.02703512342785082,"own vol, recent windows"
+15,log_jump_ratio_30m,0.005967872313303615,jumps
+15,log_rq_30m,0.02464802391456917,"own vol, recent windows"
+15,log_mid_rv_5m,0.02318455865773226,"own vol, recent windows"
+15,log_mid_rv_15m,0.020799355633668547,"own vol, recent windows"
+15,log_mid_rv_30m,0.029407564827047386,"own vol, recent windows"
+15,log_rv_prev_day,0.054089906019455056,multi-day vol memory
+15,log_rv_5d_mean,0.053193309511882204,multi-day vol memory
+15,log_rv_20d_mean,0.039642245687223736,multi-day vol memory
+30,minutes_since_open,0.04060901721473579,calendar
+30,day_of_week,-0.0051934399655396,calendar
+30,tod_sin,-0.029623658431858442,calendar
+30,tod_cos,-0.020804309569746493,calendar
+30,tod_sin2,0.015454328532824697,calendar
+30,tod_cos2,0.015509209497453932,calendar
+30,tod_sin3,-0.031273252271335525,calendar
+30,tod_cos3,0.031910953585130616,calendar
+30,Trade Stale Indicator,0.003052155144291172,liquidity / spread
+30,Bid-Ask Stale Indicator,0.003321155859471353,liquidity / spread
+30,ret_1m,0.011760085991186267,signed returns / range position
+30,ret_5m,0.006454377855521338,signed returns / range position
+30,ret_15m,0.014985653460883645,signed returns / range position
+30,ret_30m,0.026006313467424016,signed returns / range position
+30,mid_ret_1m,0.0101810777170941,signed returns / range position
+30,mid_ret_5m,0.005768456442953928,signed returns / range position
+30,mid_ret_15m,0.014094610364201633,signed returns / range position
+30,dist_from_high_5m,-0.008841752575990925,signed returns / range position
+30,dist_from_low_5m,0.019635073881566566,signed returns / range position
+30,dist_from_high_15m,-0.0014338306083165628,signed returns / range position
+30,dist_from_low_15m,0.018309932079259992,signed returns / range position
+30,dist_from_high_30m,0.008867893792434427,signed returns / range position
+30,dist_from_low_30m,0.02030351882445762,signed returns / range position
+30,volume_accel_5m,0.014141018483529857,trading activity
+30,volume_accel_15m,0.014749038365627682,trading activity
+30,volume_accel_30m,0.010824650200769715,trading activity
+30,spread_chg_1m,-0.0033308459377786445,liquidity / spread
+30,spread_chg_5m,-0.008057044987996502,liquidity / spread
+30,qa_volume_imbalance,0.0019689776207418215,order-flow imbalance
+30,qa_ticks_imbalance,0.007246817330037864,order-flow imbalance
+30,qa_volume_imbalance_mean_5m,0.001209157861374751,order-flow imbalance
+30,qa_volume_imbalance_mean_15m,0.0029722755965819517,order-flow imbalance
+30,qa_volume_imbalance_mean_30m,0.009676594296139767,order-flow imbalance
+30,qa_ticks_imbalance_mean_5m,0.009743874314925538,order-flow imbalance
+30,qa_ticks_imbalance_mean_15m,0.013309094323593734,order-flow imbalance
+30,qa_ticks_imbalance_mean_30m,0.01027103828552783,order-flow imbalance
+30,ret1m_autocorr_15m,-0.00015305826082219338,higher moments
+30,ret1m_autocorr_30m,-0.004540037721780606,higher moments
+30,rskew_15m,0.002655965002629959,higher moments
+30,rkurt_15m,-0.017563727911573294,higher moments
+30,rskew_30m,0.00795130290197462,higher moments
+30,rkurt_30m,-0.02611884712465533,higher moments
+30,spread_zscore_15m,-0.010216711346834913,liquidity / spread
+30,spread_zscore_30m,-0.01633345956792948,liquidity / spread
+30,xasset_ret_mean,-0.004845039301484738,market (other assets)
+30,xasset_logrv_mean,0.02634976121813108,market (other assets)
+30,xasset_ret_dispersion,0.012329001304613695,market (other assets)
+30,xasset_logrv_dispersion,-0.03269924734273793,market (other assets)
+30,log_rv_5m,0.02542005709091098,"own vol, recent windows"
+30,log_rv_15m,0.023013918563211437,"own vol, recent windows"
+30,log_rv_30m,0.02548525153149923,"own vol, recent windows"
+30,log_rv_60m,0.047070553791612436,"own vol, recent windows"
+30,log_rv5m_lag1d,0.017060512065636288,multi-day vol memory
+30,log_rv15m_lag1d,0.01500016346995359,multi-day vol memory
+30,log_rv30m_lag1d,0.013098381858023537,multi-day vol memory
+30,log_rv_day_rate,0.026758221565881923,"own vol, session to date"
+30,log_range_5m,0.028747874906696634,"own vol, recent windows"
+30,log_range_15m,0.02044992537417014,"own vol, recent windows"
+30,log_range_30m,0.016727186604199515,"own vol, recent windows"
+30,log_rv_tod_ratio_5m,0.032688564670303906,vol vs time-of-day norm
+30,log_rv_tod_ratio_15m,0.03412038325385099,vol vs time-of-day norm
+30,log_rv_tod_ratio_30m,0.04108249729552759,vol vs time-of-day norm
+30,xasset_logrv_mean_x_session,-0.03207777138380993,market (other assets)
+30,log1p_ticks_sum_5m,0.013413679960541276,trading activity
+30,log1p_ticks_sum_15m,0.003906214280467957,trading activity
+30,log1p_ticks_sum_30m,-0.0031599323233086857,trading activity
+30,log1p_volume_sum_5m,0.010743743792637327,trading activity
+30,log1p_volume_sum_15m,0.0007163778225885884,trading activity
+30,log1p_volume_sum_30m,-0.007846112499536019,trading activity
+30,log1p_value_sum_5m,0.007915547207694013,trading activity
+30,log1p_value_sum_15m,-0.0023152027178301293,trading activity
+30,log1p_value_sum_30m,-0.010798463273982768,trading activity
+30,log_volume_tod_ratio,0.028437236304988824,trading activity
+30,log1p_avg_trade_size_mean_5m,-0.01557695453393634,trading activity
+30,log1p_avg_trade_size_mean_15m,-0.0239057981351692,trading activity
+30,log1p_avg_trade_size_mean_30m,-0.03219428368199459,trading activity
+30,log_spread,0.019894905420978496,liquidity / spread
+30,log_spread_mean_5m,0.0242125851304721,liquidity / spread
+30,log_spread_mean_15m,0.03340404352958739,liquidity / spread
+30,log_spread_mean_30m,0.040188761380306796,liquidity / spread
+30,log_spread_std_5m,0.016847921018033663,liquidity / spread
+30,log_spread_std_15m,0.027503477493094602,liquidity / spread
+30,log_spread_std_30m,0.0314450444186687,liquidity / spread
+30,log_abs_ret_1m,0.02305441500044508,"own vol, recent windows"
+30,log_abs_ret_5m,0.01574294918014881,"own vol, recent windows"
+30,log_abs_ret_15m,0.009366306931456063,"own vol, recent windows"
+30,log_abs_ret_30m,0.013314887697153947,"own vol, recent windows"
+30,log_abs_overnight_gap,0.018587021051288,overnight gap
+30,neg_ret_5m,0.0011108686545316243,downside / upside variance
+30,neg_ret_15m,0.010555223375078967,downside / upside variance
+30,neg_ret_30m,0.021096358523279346,downside / upside variance
+30,log_rs_pos_15m,0.027775114577691863,downside / upside variance
+30,log_rs_neg_15m,0.01724780607350909,downside / upside variance
+30,signed_sv_ratio_15m,0.013238633129574835,downside / upside variance
+30,log_bv_15m,0.025086981122807907,"own vol, recent windows"
+30,log_jump_ratio_15m,-0.0013503302941618603,jumps
+30,log_rq_15m,0.018399558556573856,"own vol, recent windows"
+30,log_rs_pos_30m,0.032696260375635666,downside / upside variance
+30,log_rs_neg_30m,0.01816639960575494,downside / upside variance
+30,signed_sv_ratio_30m,0.024999234543584808,downside / upside variance
+30,log_bv_30m,0.027541749414424294,"own vol, recent windows"
+30,log_jump_ratio_30m,-0.00278449088278926,jumps
+30,log_rq_30m,0.01985505231464322,"own vol, recent windows"
+30,log_mid_rv_5m,0.02668635732630542,"own vol, recent windows"
+30,log_mid_rv_15m,0.026321566352554986,"own vol, recent windows"
+30,log_mid_rv_30m,0.027506972214534495,"own vol, recent windows"
+30,log_rv_prev_day,0.054422061579961316,multi-day vol memory
+30,log_rv_5d_mean,0.051745906893137544,multi-day vol memory
+30,log_rv_20d_mean,0.03925505246789247,multi-day vol memory

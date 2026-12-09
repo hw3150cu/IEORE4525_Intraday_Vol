@@ -1,0 +1,2 @@
+# The XGBoost baseline uses the project-wide pinned environment.
+-r ../requirements.txt

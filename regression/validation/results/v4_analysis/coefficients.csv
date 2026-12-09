@@ -1,0 +1,1620 @@
+H,month,column,beta,family,flag
+5,2021-03,minutes_since_open,-0.0,calendar,False
+5,2021-03,day_of_week,0.0,calendar,False
+5,2021-03,tod_sin,0.0,calendar,False
+5,2021-03,tod_cos,0.01757067374971481,calendar,False
+5,2021-03,tod_sin2,-0.0,calendar,False
+5,2021-03,tod_cos2,0.0,calendar,False
+5,2021-03,tod_sin3,0.0,calendar,False
+5,2021-03,tod_cos3,0.0,calendar,False
+5,2021-03,Trade Stale Indicator,-0.0,liquidity / spread,False
+5,2021-03,Bid-Ask Stale Indicator,-0.0,liquidity / spread,False
+5,2021-03,ret_1m,0.0,signed returns / range position,False
+5,2021-03,ret_5m,-0.0,signed returns / range position,False
+5,2021-03,ret_15m,-0.0,signed returns / range position,False
+5,2021-03,ret_30m,-0.0,signed returns / range position,False
+5,2021-03,mid_ret_1m,-0.0,signed returns / range position,False
+5,2021-03,mid_ret_5m,-0.0,signed returns / range position,False
+5,2021-03,mid_ret_15m,-0.0,signed returns / range position,False
+5,2021-03,dist_from_high_5m,-0.008572846368285033,signed returns / range position,False
+5,2021-03,dist_from_low_5m,0.0,signed returns / range position,False
+5,2021-03,dist_from_high_15m,-0.005259987033548874,signed returns / range position,False
+5,2021-03,dist_from_low_15m,0.0,signed returns / range position,False
+5,2021-03,dist_from_high_30m,-0.004201036918830279,signed returns / range position,False
+5,2021-03,dist_from_low_30m,0.0,signed returns / range position,False
+5,2021-03,volume_accel_5m,0.0,trading activity,False
+5,2021-03,volume_accel_15m,0.0,trading activity,False
+5,2021-03,volume_accel_30m,-0.0,trading activity,False
+5,2021-03,spread_chg_1m,-0.0,liquidity / spread,False
+5,2021-03,spread_chg_5m,-0.0,liquidity / spread,False
+5,2021-03,qa_volume_imbalance,0.0,order-flow imbalance,False
+5,2021-03,qa_ticks_imbalance,-0.0,order-flow imbalance,False
+5,2021-03,qa_volume_imbalance_mean_5m,0.0,order-flow imbalance,False
+5,2021-03,qa_volume_imbalance_mean_15m,0.0,order-flow imbalance,False
+5,2021-03,qa_volume_imbalance_mean_30m,0.0,order-flow imbalance,False
+5,2021-03,qa_ticks_imbalance_mean_5m,0.0,order-flow imbalance,False
+5,2021-03,qa_ticks_imbalance_mean_15m,0.0,order-flow imbalance,False
+5,2021-03,qa_ticks_imbalance_mean_30m,0.0,order-flow imbalance,False
+5,2021-03,ret1m_autocorr_15m,-0.0,higher moments,False
+5,2021-03,ret1m_autocorr_30m,-0.0,higher moments,False
+5,2021-03,rskew_15m,-0.0,higher moments,False
+5,2021-03,rkurt_15m,-0.0,higher moments,False
+5,2021-03,rskew_30m,-0.0,higher moments,False
+5,2021-03,rkurt_30m,-0.00868259769415006,higher moments,False
+5,2021-03,spread_zscore_15m,-0.0,liquidity / spread,False
+5,2021-03,spread_zscore_30m,-0.0,liquidity / spread,False
+5,2021-03,xasset_ret_mean,-0.0,market (other assets),False
+5,2021-03,xasset_logrv_mean,0.04551444512062589,market (other assets),False
+5,2021-03,xasset_ret_dispersion,0.00228193914240362,market (other assets),False
+5,2021-03,xasset_logrv_dispersion,-0.0,market (other assets),False
+5,2021-03,log_rv_5m,0.006689401966415424,"own vol, recent windows",False
+5,2021-03,log_rv_15m,0.0210338190979034,"own vol, recent windows",False
+5,2021-03,log_rv_30m,0.0,"own vol, recent windows",False
+5,2021-03,log_rv_60m,0.005609845800006714,"own vol, recent windows",False
+5,2021-03,log_rv5m_lag1d,0.0,multi-day vol memory,False
+5,2021-03,log_rv15m_lag1d,0.0,multi-day vol memory,False
+5,2021-03,log_rv30m_lag1d,0.0,multi-day vol memory,False
+5,2021-03,log_rv_day_rate,0.10949378837896055,"own vol, session to date",False
+5,2021-03,log_range_5m,0.022216653976884656,"own vol, recent windows",False
+5,2021-03,log_range_15m,0.0242408468686315,"own vol, recent windows",False
+5,2021-03,log_range_30m,0.030426923524939507,"own vol, recent windows",False
+5,2021-03,log_rv_tod_ratio_5m,0.0,vol vs time-of-day norm,False
+5,2021-03,log_rv_tod_ratio_15m,0.0,vol vs time-of-day norm,False
+5,2021-03,log_rv_tod_ratio_30m,0.0,vol vs time-of-day norm,False
+5,2021-03,xasset_logrv_mean_x_session,0.0,market (other assets),False
+5,2021-03,log1p_ticks_sum_5m,0.021618469850123993,trading activity,False
+5,2021-03,log1p_ticks_sum_15m,0.022241254772812646,trading activity,False
+5,2021-03,log1p_ticks_sum_30m,0.017896674168143892,trading activity,False
+5,2021-03,log1p_volume_sum_5m,0.0044012890431720155,trading activity,False
+5,2021-03,log1p_volume_sum_15m,0.011598679042138921,trading activity,False
+5,2021-03,log1p_volume_sum_30m,0.0,trading activity,False
+5,2021-03,log1p_value_sum_5m,0.0,trading activity,False
+5,2021-03,log1p_value_sum_15m,0.0,trading activity,False
+5,2021-03,log1p_value_sum_30m,0.0,trading activity,False
+5,2021-03,log_volume_tod_ratio,0.0,trading activity,False
+5,2021-03,log1p_avg_trade_size_mean_5m,0.0,trading activity,False
+5,2021-03,log1p_avg_trade_size_mean_15m,0.0,trading activity,False
+5,2021-03,log1p_avg_trade_size_mean_30m,0.0,trading activity,False
+5,2021-03,log_spread,0.0,liquidity / spread,False
+5,2021-03,log_spread_mean_5m,0.026341716350435102,liquidity / spread,False
+5,2021-03,log_spread_mean_15m,0.0,liquidity / spread,False
+5,2021-03,log_spread_mean_30m,0.0,liquidity / spread,False
+5,2021-03,log_spread_std_5m,0.0,liquidity / spread,False
+5,2021-03,log_spread_std_15m,0.0,liquidity / spread,False
+5,2021-03,log_spread_std_30m,0.0,liquidity / spread,False
+5,2021-03,log_abs_ret_1m,0.0,"own vol, recent windows",False
+5,2021-03,log_abs_ret_5m,0.0,"own vol, recent windows",False
+5,2021-03,log_abs_ret_15m,0.0,"own vol, recent windows",False
+5,2021-03,log_abs_ret_30m,0.0,"own vol, recent windows",False
+5,2021-03,log_abs_overnight_gap,0.0,overnight gap,False
+5,2021-03,neg_ret_5m,-0.0,downside / upside variance,False
+5,2021-03,neg_ret_15m,-0.0,downside / upside variance,False
+5,2021-03,neg_ret_30m,-0.0,downside / upside variance,False
+5,2021-03,log_rs_pos_15m,0.0,downside / upside variance,False
+5,2021-03,log_rs_neg_15m,0.003426863991668404,downside / upside variance,False
+5,2021-03,signed_sv_ratio_15m,-0.0,downside / upside variance,False
+5,2021-03,log_bv_15m,0.03499685067125637,"own vol, recent windows",False
+5,2021-03,log_jump_ratio_15m,-0.0,jumps,False
+5,2021-03,log_rq_15m,0.0,"own vol, recent windows",False
+5,2021-03,log_rs_pos_30m,0.0,downside / upside variance,False
+5,2021-03,log_rs_neg_30m,0.017725483045920955,downside / upside variance,False
+5,2021-03,signed_sv_ratio_30m,-0.0,downside / upside variance,False
+5,2021-03,log_bv_30m,0.0,"own vol, recent windows",False
+5,2021-03,log_jump_ratio_30m,-0.0,jumps,False
+5,2021-03,log_rq_30m,0.0,"own vol, recent windows",False
+5,2021-03,log_mid_rv_5m,0.0,"own vol, recent windows",False
+5,2021-03,log_mid_rv_15m,0.0,"own vol, recent windows",False
+5,2021-03,log_mid_rv_30m,0.024873823189835872,"own vol, recent windows",False
+5,2021-03,log_rv_prev_day,0.0,multi-day vol memory,False
+5,2021-03,log_rv_5d_mean,0.0,multi-day vol memory,False
+5,2021-03,log_rv_20d_mean,0.0,multi-day vol memory,False
+5,2021-03,ret_15m__nan,0.0,signed returns / range position,True
+5,2021-03,ret_30m__nan,0.0,signed returns / range position,True
+5,2021-03,mid_ret_15m__nan,0.0,signed returns / range position,True
+5,2021-03,dist_from_high_15m__nan,0.0,signed returns / range position,True
+5,2021-03,dist_from_high_30m__nan,0.0,signed returns / range position,True
+5,2021-03,volume_accel_5m__nan,-0.0,trading activity,True
+5,2021-03,volume_accel_15m__nan,0.0,trading activity,True
+5,2021-03,volume_accel_30m__nan,0.0,trading activity,True
+5,2021-03,qa_volume_imbalance__nan,-0.0,order-flow imbalance,True
+5,2021-03,qa_volume_imbalance_mean_5m__nan,0.0,order-flow imbalance,True
+5,2021-03,qa_volume_imbalance_mean_15m__nan,0.003490441856045018,order-flow imbalance,True
+5,2021-03,ret1m_autocorr_15m__nan,0.0,higher moments,True
+5,2021-03,ret1m_autocorr_30m__nan,0.0025897430544974363,higher moments,True
+5,2021-03,rskew_15m__nan,0.0,higher moments,True
+5,2021-03,rskew_30m__nan,0.020729248992644434,higher moments,True
+5,2021-03,spread_zscore_15m__nan,0.006867571309867731,liquidity / spread,True
+5,2021-03,spread_zscore_30m__nan,0.013461658715057731,liquidity / spread,True
+5,2021-03,xasset_ret_mean__nan,-0.0,market (other assets),True
+5,2021-03,xasset_logrv_mean__nan,0.0,market (other assets),True
+5,2021-03,log_rv_60m__nan,0.0,"own vol, recent windows",True
+5,2021-03,log_rv5m_lag1d__nan,-0.0,multi-day vol memory,True
+5,2021-03,log_rv15m_lag1d__nan,0.0,multi-day vol memory,True
+5,2021-03,log_rv30m_lag1d__nan,0.0,multi-day vol memory,True
+5,2021-03,log_rv_tod_ratio_5m__nan,-0.0,vol vs time-of-day norm,True
+5,2021-03,log_rv_tod_ratio_15m__nan,0.0,vol vs time-of-day norm,True
+5,2021-03,log_rv_tod_ratio_30m__nan,0.0,vol vs time-of-day norm,True
+5,2021-03,log1p_ticks_sum_15m__nan,0.0,trading activity,True
+5,2021-03,log_volume_tod_ratio__nan,-0.0,trading activity,True
+5,2021-03,log_spread_mean_15m__nan,0.0,liquidity / spread,True
+5,2021-03,log_spread_mean_30m__nan,0.0,liquidity / spread,True
+5,2021-03,log_abs_overnight_gap__nan,-0.0,overnight gap,True
+5,2021-03,signed_sv_ratio_15m__nan,0.0,downside / upside variance,True
+5,2021-03,signed_sv_ratio_30m__nan,0.01610293620302222,downside / upside variance,True
+5,2021-03,log_mid_rv_30m__nan,0.0,"own vol, recent windows",True
+5,2021-03,log_rv_5d_mean__nan,-0.0,multi-day vol memory,True
+5,2021-03,log_rv_20d_mean__nan,-0.0,multi-day vol memory,True
+5,2021-04,minutes_since_open,0.0,calendar,False
+5,2021-04,day_of_week,0.0,calendar,False
+5,2021-04,tod_sin,-0.0,calendar,False
+5,2021-04,tod_cos,0.031819185668991036,calendar,False
+5,2021-04,tod_sin2,-0.0,calendar,False
+5,2021-04,tod_cos2,0.004587585278493265,calendar,False
+5,2021-04,tod_sin3,0.0,calendar,False
+5,2021-04,tod_cos3,0.0,calendar,False
+5,2021-04,Trade Stale Indicator,-0.0,liquidity / spread,False
+5,2021-04,Bid-Ask Stale Indicator,-0.0033575345795126416,liquidity / spread,False
+5,2021-04,ret_1m,-0.0,signed returns / range position,False
+5,2021-04,ret_5m,-0.0,signed returns / range position,False
+5,2021-04,ret_15m,-0.0,signed returns / range position,False
+5,2021-04,ret_30m,-0.0,signed returns / range position,False
+5,2021-04,mid_ret_1m,-0.0,signed returns / range position,False
+5,2021-04,mid_ret_5m,-0.0,signed returns / range position,False
+5,2021-04,mid_ret_15m,-0.0,signed returns / range position,False
+5,2021-04,dist_from_high_5m,-0.0157842940632824,signed returns / range position,False
+5,2021-04,dist_from_low_5m,0.012883075185636337,signed returns / range position,False
+5,2021-04,dist_from_high_15m,-0.009339436281439847,signed returns / range position,False
+5,2021-04,dist_from_low_15m,0.0,signed returns / range position,False
+5,2021-04,dist_from_high_30m,-0.0067602813649744724,signed returns / range position,False
+5,2021-04,dist_from_low_30m,0.0,signed returns / range position,False
+5,2021-04,volume_accel_5m,0.0,trading activity,False
+5,2021-04,volume_accel_15m,0.0,trading activity,False
+5,2021-04,volume_accel_30m,-0.0,trading activity,False
+5,2021-04,spread_chg_1m,-0.0,liquidity / spread,False
+5,2021-04,spread_chg_5m,-0.012738512708415133,liquidity / spread,False
+5,2021-04,qa_volume_imbalance,0.0,order-flow imbalance,False
+5,2021-04,qa_ticks_imbalance,0.0,order-flow imbalance,False
+5,2021-04,qa_volume_imbalance_mean_5m,0.0,order-flow imbalance,False
+5,2021-04,qa_volume_imbalance_mean_15m,0.0,order-flow imbalance,False
+5,2021-04,qa_volume_imbalance_mean_30m,0.0,order-flow imbalance,False
+5,2021-04,qa_ticks_imbalance_mean_5m,0.0,order-flow imbalance,False
+5,2021-04,qa_ticks_imbalance_mean_15m,0.0,order-flow imbalance,False
+5,2021-04,qa_ticks_imbalance_mean_30m,0.0,order-flow imbalance,False
+5,2021-04,ret1m_autocorr_15m,-0.0,higher moments,False
+5,2021-04,ret1m_autocorr_30m,-0.0,higher moments,False
+5,2021-04,rskew_15m,-0.0,higher moments,False
+5,2021-04,rkurt_15m,-0.0,higher moments,False
+5,2021-04,rskew_30m,-0.0,higher moments,False
+5,2021-04,rkurt_30m,-0.01931887479306686,higher moments,False
+5,2021-04,spread_zscore_15m,-0.0,liquidity / spread,False
+5,2021-04,spread_zscore_30m,-0.0,liquidity / spread,False
+5,2021-04,xasset_ret_mean,-0.0,market (other assets),False
+5,2021-04,xasset_logrv_mean,0.052253417658258916,market (other assets),False
+5,2021-04,xasset_ret_dispersion,0.0047050332053388735,market (other assets),False
+5,2021-04,xasset_logrv_dispersion,0.0,market (other assets),False
+5,2021-04,log_rv_5m,0.00965274504205423,"own vol, recent windows",False
+5,2021-04,log_rv_15m,0.0,"own vol, recent windows",False
+5,2021-04,log_rv_30m,0.0,"own vol, recent windows",False
+5,2021-04,log_rv_60m,0.026005880167184428,"own vol, recent windows",False
+5,2021-04,log_rv5m_lag1d,0.001574292117313359,multi-day vol memory,False
+5,2021-04,log_rv15m_lag1d,0.0,multi-day vol memory,False
+5,2021-04,log_rv30m_lag1d,0.0,multi-day vol memory,False
+5,2021-04,log_rv_day_rate,0.08432226353697699,"own vol, session to date",False
+5,2021-04,log_range_5m,0.0189305649823404,"own vol, recent windows",False
+5,2021-04,log_range_15m,0.023380149718431453,"own vol, recent windows",False
+5,2021-04,log_range_30m,0.029742257520694093,"own vol, recent windows",False
+5,2021-04,log_rv_tod_ratio_5m,0.0,vol vs time-of-day norm,False
+5,2021-04,log_rv_tod_ratio_15m,0.0,vol vs time-of-day norm,False
+5,2021-04,log_rv_tod_ratio_30m,0.007993830833658547,vol vs time-of-day norm,False
+5,2021-04,xasset_logrv_mean_x_session,-0.0,market (other assets),False
+5,2021-04,log1p_ticks_sum_5m,0.017038152013329498,trading activity,False
+5,2021-04,log1p_ticks_sum_15m,0.013831869931093019,trading activity,False
+5,2021-04,log1p_ticks_sum_30m,0.01965429216231526,trading activity,False
+5,2021-04,log1p_volume_sum_5m,0.0010924849381252803,trading activity,False
+5,2021-04,log1p_volume_sum_15m,0.022845390457323776,trading activity,False
+5,2021-04,log1p_volume_sum_30m,0.0,trading activity,False
+5,2021-04,log1p_value_sum_5m,0.0,trading activity,False
+5,2021-04,log1p_value_sum_15m,0.0,trading activity,False
+5,2021-04,log1p_value_sum_30m,0.0,trading activity,False
+5,2021-04,log_volume_tod_ratio,0.0,trading activity,False
+5,2021-04,log1p_avg_trade_size_mean_5m,0.0,trading activity,False
+5,2021-04,log1p_avg_trade_size_mean_15m,0.0,trading activity,False
+5,2021-04,log1p_avg_trade_size_mean_30m,0.0,trading activity,False
+5,2021-04,log_spread,0.0,liquidity / spread,False
+5,2021-04,log_spread_mean_5m,0.0323338780083167,liquidity / spread,False
+5,2021-04,log_spread_mean_15m,0.0,liquidity / spread,False
+5,2021-04,log_spread_mean_30m,0.0,liquidity / spread,False
+5,2021-04,log_spread_std_5m,0.0,liquidity / spread,False
+5,2021-04,log_spread_std_15m,0.0,liquidity / spread,False
+5,2021-04,log_spread_std_30m,0.0,liquidity / spread,False
+5,2021-04,log_abs_ret_1m,0.0017479926331396799,"own vol, recent windows",False
+5,2021-04,log_abs_ret_5m,0.0,"own vol, recent windows",False
+5,2021-04,log_abs_ret_15m,0.0,"own vol, recent windows",False
+5,2021-04,log_abs_ret_30m,0.0,"own vol, recent windows",False
+5,2021-04,log_abs_overnight_gap,0.0,overnight gap,False
+5,2021-04,neg_ret_5m,-0.0,downside / upside variance,False
+5,2021-04,neg_ret_15m,-0.0,downside / upside variance,False
+5,2021-04,neg_ret_30m,-0.008368011653546618,downside / upside variance,False
+5,2021-04,log_rs_pos_15m,0.0,downside / upside variance,False
+5,2021-04,log_rs_neg_15m,0.005844578500693428,downside / upside variance,False
+5,2021-04,signed_sv_ratio_15m,-0.0,downside / upside variance,False
+5,2021-04,log_bv_15m,0.03116876297536445,"own vol, recent windows",False
+5,2021-04,log_jump_ratio_15m,-0.0,jumps,False
+5,2021-04,log_rq_15m,0.0,"own vol, recent windows",False
+5,2021-04,log_rs_pos_30m,0.0,downside / upside variance,False
+5,2021-04,log_rs_neg_30m,0.007849116039334584,downside / upside variance,False
+5,2021-04,signed_sv_ratio_30m,-0.0,downside / upside variance,False
+5,2021-04,log_bv_30m,0.004430622228427926,"own vol, recent windows",False
+5,2021-04,log_jump_ratio_30m,-0.0,jumps,False
+5,2021-04,log_rq_30m,0.0,"own vol, recent windows",False
+5,2021-04,log_mid_rv_5m,0.0,"own vol, recent windows",False
+5,2021-04,log_mid_rv_15m,0.0,"own vol, recent windows",False
+5,2021-04,log_mid_rv_30m,0.03167117871770578,"own vol, recent windows",False
+5,2021-04,log_rv_prev_day,0.011524328498685446,multi-day vol memory,False
+5,2021-04,log_rv_5d_mean,0.005569970775373754,multi-day vol memory,False
+5,2021-04,log_rv_20d_mean,0.0,multi-day vol memory,False
+5,2021-04,ret_15m__nan,0.0,signed returns / range position,True
+5,2021-04,ret_30m__nan,0.0,signed returns / range position,True
+5,2021-04,mid_ret_15m__nan,0.0,signed returns / range position,True
+5,2021-04,dist_from_high_15m__nan,0.0,signed returns / range position,True
+5,2021-04,dist_from_high_30m__nan,0.0,signed returns / range position,True
+5,2021-04,volume_accel_5m__nan,-0.0,trading activity,True
+5,2021-04,volume_accel_15m__nan,0.0,trading activity,True
+5,2021-04,volume_accel_30m__nan,0.0,trading activity,True
+5,2021-04,qa_volume_imbalance__nan,-0.001409503031509937,order-flow imbalance,True
+5,2021-04,qa_volume_imbalance_mean_5m__nan,0.0,order-flow imbalance,True
+5,2021-04,qa_volume_imbalance_mean_15m__nan,0.00170445838355889,order-flow imbalance,True
+5,2021-04,ret1m_autocorr_15m__nan,0.0,higher moments,True
+5,2021-04,ret1m_autocorr_30m__nan,0.006894182785653081,higher moments,True
+5,2021-04,rskew_15m__nan,0.0,higher moments,True
+5,2021-04,rskew_30m__nan,0.016446237072833172,higher moments,True
+5,2021-04,spread_zscore_15m__nan,0.011736179626849842,liquidity / spread,True
+5,2021-04,spread_zscore_30m__nan,0.015514968079837271,liquidity / spread,True
+5,2021-04,xasset_ret_mean__nan,-0.0,market (other assets),True
+5,2021-04,xasset_logrv_mean__nan,0.0,market (other assets),True
+5,2021-04,log_rv_60m__nan,0.0,"own vol, recent windows",True
+5,2021-04,log_rv5m_lag1d__nan,-0.0,multi-day vol memory,True
+5,2021-04,log_rv15m_lag1d__nan,0.0,multi-day vol memory,True
+5,2021-04,log_rv30m_lag1d__nan,0.0,multi-day vol memory,True
+5,2021-04,log_rv_tod_ratio_5m__nan,-0.0,vol vs time-of-day norm,True
+5,2021-04,log_rv_tod_ratio_15m__nan,0.0,vol vs time-of-day norm,True
+5,2021-04,log_rv_tod_ratio_30m__nan,0.0,vol vs time-of-day norm,True
+5,2021-04,log1p_ticks_sum_15m__nan,0.0,trading activity,True
+5,2021-04,log_volume_tod_ratio__nan,-0.0,trading activity,True
+5,2021-04,log_spread_mean_15m__nan,0.0,liquidity / spread,True
+5,2021-04,log_spread_mean_30m__nan,0.0,liquidity / spread,True
+5,2021-04,log_abs_overnight_gap__nan,-0.0,overnight gap,True
+5,2021-04,signed_sv_ratio_15m__nan,0.0,downside / upside variance,True
+5,2021-04,signed_sv_ratio_30m__nan,0.02330118984290819,downside / upside variance,True
+5,2021-04,log_mid_rv_30m__nan,0.0,"own vol, recent windows",True
+5,2021-04,log_rv_5d_mean__nan,-0.0,multi-day vol memory,True
+5,2021-04,log_rv_20d_mean__nan,-0.00937941526457875,multi-day vol memory,True
+5,2021-05,minutes_since_open,0.0,calendar,False
+5,2021-05,day_of_week,0.0,calendar,False
+5,2021-05,tod_sin,-0.0,calendar,False
+5,2021-05,tod_cos,0.03205379021215177,calendar,False
+5,2021-05,tod_sin2,0.0,calendar,False
+5,2021-05,tod_cos2,0.003737738170861029,calendar,False
+5,2021-05,tod_sin3,-0.0,calendar,False
+5,2021-05,tod_cos3,0.0,calendar,False
+5,2021-05,Trade Stale Indicator,-0.0,liquidity / spread,False
+5,2021-05,Bid-Ask Stale Indicator,-0.005654758916686011,liquidity / spread,False
+5,2021-05,ret_1m,-0.0,signed returns / range position,False
+5,2021-05,ret_5m,-0.0,signed returns / range position,False
+5,2021-05,ret_15m,-0.0,signed returns / range position,False
+5,2021-05,ret_30m,-0.0,signed returns / range position,False
+5,2021-05,mid_ret_1m,-0.0,signed returns / range position,False
+5,2021-05,mid_ret_5m,-0.0,signed returns / range position,False
+5,2021-05,mid_ret_15m,-0.0,signed returns / range position,False
+5,2021-05,dist_from_high_5m,-0.02154807543243903,signed returns / range position,False
+5,2021-05,dist_from_low_5m,0.016853774574859693,signed returns / range position,False
+5,2021-05,dist_from_high_15m,-0.013889399506707058,signed returns / range position,False
+5,2021-05,dist_from_low_15m,0.0,signed returns / range position,False
+5,2021-05,dist_from_high_30m,-0.0007181625437367629,signed returns / range position,False
+5,2021-05,dist_from_low_30m,0.0,signed returns / range position,False
+5,2021-05,volume_accel_5m,0.0,trading activity,False
+5,2021-05,volume_accel_15m,0.0,trading activity,False
+5,2021-05,volume_accel_30m,-0.0,trading activity,False
+5,2021-05,spread_chg_1m,-0.0,liquidity / spread,False
+5,2021-05,spread_chg_5m,-0.013081908791451775,liquidity / spread,False
+5,2021-05,qa_volume_imbalance,0.0,order-flow imbalance,False
+5,2021-05,qa_ticks_imbalance,0.0,order-flow imbalance,False
+5,2021-05,qa_volume_imbalance_mean_5m,0.0,order-flow imbalance,False
+5,2021-05,qa_volume_imbalance_mean_15m,0.0,order-flow imbalance,False
+5,2021-05,qa_volume_imbalance_mean_30m,0.0,order-flow imbalance,False
+5,2021-05,qa_ticks_imbalance_mean_5m,0.0,order-flow imbalance,False
+5,2021-05,qa_ticks_imbalance_mean_15m,0.0,order-flow imbalance,False
+5,2021-05,qa_ticks_imbalance_mean_30m,0.0,order-flow imbalance,False
+5,2021-05,ret1m_autocorr_15m,-0.0,higher moments,False
+5,2021-05,ret1m_autocorr_30m,-0.0,higher moments,False
+5,2021-05,rskew_15m,-0.0,higher moments,False
+5,2021-05,rkurt_15m,-0.0,higher moments,False
+5,2021-05,rskew_30m,0.0,higher moments,False
+5,2021-05,rkurt_30m,-0.015636657129550268,higher moments,False
+5,2021-05,spread_zscore_15m,-0.0,liquidity / spread,False
+5,2021-05,spread_zscore_30m,-0.0,liquidity / spread,False
+5,2021-05,xasset_ret_mean,-0.0,market (other assets),False
+5,2021-05,xasset_logrv_mean,0.05492795705679348,market (other assets),False
+5,2021-05,xasset_ret_dispersion,0.006931329942211536,market (other assets),False
+5,2021-05,xasset_logrv_dispersion,-0.0,market (other assets),False
+5,2021-05,log_rv_5m,0.011715364383588271,"own vol, recent windows",False
+5,2021-05,log_rv_15m,0.0,"own vol, recent windows",False
+5,2021-05,log_rv_30m,0.0,"own vol, recent windows",False
+5,2021-05,log_rv_60m,0.02787599499340066,"own vol, recent windows",False
+5,2021-05,log_rv5m_lag1d,0.0,multi-day vol memory,False
+5,2021-05,log_rv15m_lag1d,0.0,multi-day vol memory,False
+5,2021-05,log_rv30m_lag1d,0.0,multi-day vol memory,False
+5,2021-05,log_rv_day_rate,0.0858560350947319,"own vol, session to date",False
+5,2021-05,log_range_5m,0.01271616565344605,"own vol, recent windows",False
+5,2021-05,log_range_15m,0.020699810909332934,"own vol, recent windows",False
+5,2021-05,log_range_30m,0.025500800776247917,"own vol, recent windows",False
+5,2021-05,log_rv_tod_ratio_5m,0.0,vol vs time-of-day norm,False
+5,2021-05,log_rv_tod_ratio_15m,0.0,vol vs time-of-day norm,False
+5,2021-05,log_rv_tod_ratio_30m,0.00561235003204261,vol vs time-of-day norm,False
+5,2021-05,xasset_logrv_mean_x_session,-0.0,market (other assets),False
+5,2021-05,log1p_ticks_sum_5m,0.017091032160979087,trading activity,False
+5,2021-05,log1p_ticks_sum_15m,0.023280706554553665,trading activity,False
+5,2021-05,log1p_ticks_sum_30m,0.01748882607437395,trading activity,False
+5,2021-05,log1p_volume_sum_5m,0.0,trading activity,False
+5,2021-05,log1p_volume_sum_15m,0.0224904175586771,trading activity,False
+5,2021-05,log1p_volume_sum_30m,0.0,trading activity,False
+5,2021-05,log1p_value_sum_5m,0.0,trading activity,False
+5,2021-05,log1p_value_sum_15m,0.0,trading activity,False
+5,2021-05,log1p_value_sum_30m,0.0,trading activity,False
+5,2021-05,log_volume_tod_ratio,0.0,trading activity,False
+5,2021-05,log1p_avg_trade_size_mean_5m,0.0,trading activity,False
+5,2021-05,log1p_avg_trade_size_mean_15m,0.0,trading activity,False
+5,2021-05,log1p_avg_trade_size_mean_30m,0.0,trading activity,False
+5,2021-05,log_spread,0.0,liquidity / spread,False
+5,2021-05,log_spread_mean_5m,0.035029732623538985,liquidity / spread,False
+5,2021-05,log_spread_mean_15m,0.0,liquidity / spread,False
+5,2021-05,log_spread_mean_30m,0.0,liquidity / spread,False
+5,2021-05,log_spread_std_5m,0.0,liquidity / spread,False
+5,2021-05,log_spread_std_15m,0.0,liquidity / spread,False
+5,2021-05,log_spread_std_30m,0.0,liquidity / spread,False
+5,2021-05,log_abs_ret_1m,0.0029402906636538224,"own vol, recent windows",False
+5,2021-05,log_abs_ret_5m,0.0,"own vol, recent windows",False
+5,2021-05,log_abs_ret_15m,0.0,"own vol, recent windows",False
+5,2021-05,log_abs_ret_30m,0.0,"own vol, recent windows",False
+5,2021-05,log_abs_overnight_gap,0.0,overnight gap,False
+5,2021-05,neg_ret_5m,-0.0,downside / upside variance,False
+5,2021-05,neg_ret_15m,-0.0,downside / upside variance,False
+5,2021-05,neg_ret_30m,-0.009091364387497325,downside / upside variance,False
+5,2021-05,log_rs_pos_15m,0.0,downside / upside variance,False
+5,2021-05,log_rs_neg_15m,0.0,downside / upside variance,False
+5,2021-05,signed_sv_ratio_15m,-0.0,downside / upside variance,False
+5,2021-05,log_bv_15m,0.032787473606820945,"own vol, recent windows",False
+5,2021-05,log_jump_ratio_15m,-0.0,jumps,False
+5,2021-05,log_rq_15m,0.0,"own vol, recent windows",False
+5,2021-05,log_rs_pos_30m,0.0,downside / upside variance,False
+5,2021-05,log_rs_neg_30m,0.0,downside / upside variance,False
+5,2021-05,signed_sv_ratio_30m,-0.0,downside / upside variance,False
+5,2021-05,log_bv_30m,0.011931961938198914,"own vol, recent windows",False
+5,2021-05,log_jump_ratio_30m,-0.0,jumps,False
+5,2021-05,log_rq_30m,0.0,"own vol, recent windows",False
+5,2021-05,log_mid_rv_5m,0.0,"own vol, recent windows",False
+5,2021-05,log_mid_rv_15m,0.0,"own vol, recent windows",False
+5,2021-05,log_mid_rv_30m,0.03539513137706491,"own vol, recent windows",False
+5,2021-05,log_rv_prev_day,0.012122881308117978,multi-day vol memory,False
+5,2021-05,log_rv_5d_mean,0.00953433381834897,multi-day vol memory,False
+5,2021-05,log_rv_20d_mean,0.0,multi-day vol memory,False
+5,2021-05,ret_15m__nan,0.0,signed returns / range position,True
+5,2021-05,ret_30m__nan,0.0,signed returns / range position,True
+5,2021-05,mid_ret_15m__nan,0.0,signed returns / range position,True
+5,2021-05,dist_from_high_15m__nan,0.0,signed returns / range position,True
+5,2021-05,dist_from_high_30m__nan,0.0,signed returns / range position,True
+5,2021-05,volume_accel_5m__nan,-0.0,trading activity,True
+5,2021-05,volume_accel_15m__nan,0.0010561347703442311,trading activity,True
+5,2021-05,volume_accel_30m__nan,0.0,trading activity,True
+5,2021-05,qa_volume_imbalance__nan,-0.00035515706598582275,order-flow imbalance,True
+5,2021-05,qa_volume_imbalance_mean_5m__nan,-0.0,order-flow imbalance,True
+5,2021-05,qa_volume_imbalance_mean_15m__nan,0.0,order-flow imbalance,True
+5,2021-05,ret1m_autocorr_15m__nan,0.0,higher moments,True
+5,2021-05,ret1m_autocorr_30m__nan,0.001201565625610315,higher moments,True
+5,2021-05,rskew_15m__nan,0.0,higher moments,True
+5,2021-05,rskew_30m__nan,0.016560521382185077,higher moments,True
+5,2021-05,spread_zscore_15m__nan,0.01929315638987576,liquidity / spread,True
+5,2021-05,spread_zscore_30m__nan,0.011171190407929292,liquidity / spread,True
+5,2021-05,xasset_ret_mean__nan,-0.0,market (other assets),True
+5,2021-05,xasset_logrv_mean__nan,0.0,market (other assets),True
+5,2021-05,log_rv_60m__nan,0.0,"own vol, recent windows",True
+5,2021-05,log_rv5m_lag1d__nan,-0.0,multi-day vol memory,True
+5,2021-05,log_rv15m_lag1d__nan,0.0,multi-day vol memory,True
+5,2021-05,log_rv30m_lag1d__nan,0.0,multi-day vol memory,True
+5,2021-05,log_rv_tod_ratio_5m__nan,-0.0,vol vs time-of-day norm,True
+5,2021-05,log_rv_tod_ratio_15m__nan,0.0,vol vs time-of-day norm,True
+5,2021-05,log_rv_tod_ratio_30m__nan,0.0,vol vs time-of-day norm,True
+5,2021-05,log1p_ticks_sum_15m__nan,0.0,trading activity,True
+5,2021-05,log_volume_tod_ratio__nan,-0.0,trading activity,True
+5,2021-05,log_spread_mean_15m__nan,0.0,liquidity / spread,True
+5,2021-05,log_spread_mean_30m__nan,0.0,liquidity / spread,True
+5,2021-05,log_abs_overnight_gap__nan,-0.0,overnight gap,True
+5,2021-05,signed_sv_ratio_15m__nan,0.0,downside / upside variance,True
+5,2021-05,signed_sv_ratio_30m__nan,0.022234854434739455,downside / upside variance,True
+5,2021-05,log_mid_rv_30m__nan,0.0,"own vol, recent windows",True
+5,2021-05,log_rv_5d_mean__nan,-0.0,multi-day vol memory,True
+5,2021-05,log_rv_20d_mean__nan,-0.0,multi-day vol memory,True
+5,2021-06,minutes_since_open,0.0,calendar,False
+5,2021-06,day_of_week,-0.0,calendar,False
+5,2021-06,tod_sin,-0.0,calendar,False
+5,2021-06,tod_cos,0.03707315565224476,calendar,False
+5,2021-06,tod_sin2,0.0,calendar,False
+5,2021-06,tod_cos2,0.004774355080668773,calendar,False
+5,2021-06,tod_sin3,0.0,calendar,False
+5,2021-06,tod_cos3,0.0,calendar,False
+5,2021-06,Trade Stale Indicator,-0.0,liquidity / spread,False
+5,2021-06,Bid-Ask Stale Indicator,-0.0063815220720853435,liquidity / spread,False
+5,2021-06,ret_1m,-0.0,signed returns / range position,False
+5,2021-06,ret_5m,-0.0,signed returns / range position,False
+5,2021-06,ret_15m,-0.0,signed returns / range position,False
+5,2021-06,ret_30m,-0.0,signed returns / range position,False
+5,2021-06,mid_ret_1m,-0.0,signed returns / range position,False
+5,2021-06,mid_ret_5m,-0.0,signed returns / range position,False
+5,2021-06,mid_ret_15m,-0.0,signed returns / range position,False
+5,2021-06,dist_from_high_5m,-0.01775108542359825,signed returns / range position,False
+5,2021-06,dist_from_low_5m,0.012244495922416472,signed returns / range position,False
+5,2021-06,dist_from_high_15m,-0.011108982213714197,signed returns / range position,False
+5,2021-06,dist_from_low_15m,0.0,signed returns / range position,False
+5,2021-06,dist_from_high_30m,-0.005589881197247133,signed returns / range position,False
+5,2021-06,dist_from_low_30m,0.0,signed returns / range position,False
+5,2021-06,volume_accel_5m,0.0,trading activity,False
+5,2021-06,volume_accel_15m,0.0,trading activity,False
+5,2021-06,volume_accel_30m,-0.0,trading activity,False
+5,2021-06,spread_chg_1m,-0.0,liquidity / spread,False
+5,2021-06,spread_chg_5m,-0.014888264480350187,liquidity / spread,False
+5,2021-06,qa_volume_imbalance,0.0,order-flow imbalance,False
+5,2021-06,qa_ticks_imbalance,0.0,order-flow imbalance,False
+5,2021-06,qa_volume_imbalance_mean_5m,-0.0,order-flow imbalance,False
+5,2021-06,qa_volume_imbalance_mean_15m,0.0,order-flow imbalance,False
+5,2021-06,qa_volume_imbalance_mean_30m,0.0,order-flow imbalance,False
+5,2021-06,qa_ticks_imbalance_mean_5m,0.0,order-flow imbalance,False
+5,2021-06,qa_ticks_imbalance_mean_15m,0.0,order-flow imbalance,False
+5,2021-06,qa_ticks_imbalance_mean_30m,0.0,order-flow imbalance,False
+5,2021-06,ret1m_autocorr_15m,-0.0,higher moments,False
+5,2021-06,ret1m_autocorr_30m,-0.0,higher moments,False
+5,2021-06,rskew_15m,-0.0,higher moments,False
+5,2021-06,rkurt_15m,-0.0,higher moments,False
+5,2021-06,rskew_30m,-0.0,higher moments,False
+5,2021-06,rkurt_30m,-0.020560119847878037,higher moments,False
+5,2021-06,spread_zscore_15m,-0.0,liquidity / spread,False
+5,2021-06,spread_zscore_30m,-0.0,liquidity / spread,False
+5,2021-06,xasset_ret_mean,-0.0,market (other assets),False
+5,2021-06,xasset_logrv_mean,0.05166889304211387,market (other assets),False
+5,2021-06,xasset_ret_dispersion,0.007998431201065125,market (other assets),False
+5,2021-06,xasset_logrv_dispersion,-0.0,market (other assets),False
+5,2021-06,log_rv_5m,0.006016869062730124,"own vol, recent windows",False
+5,2021-06,log_rv_15m,0.0,"own vol, recent windows",False
+5,2021-06,log_rv_30m,0.0,"own vol, recent windows",False
+5,2021-06,log_rv_60m,0.03476837638957173,"own vol, recent windows",False
+5,2021-06,log_rv5m_lag1d,0.006005950634043541,multi-day vol memory,False
+5,2021-06,log_rv15m_lag1d,0.0,multi-day vol memory,False
+5,2021-06,log_rv30m_lag1d,0.0,multi-day vol memory,False
+5,2021-06,log_rv_day_rate,0.08826105756006516,"own vol, session to date",False
+5,2021-06,log_range_5m,0.017251752382456048,"own vol, recent windows",False
+5,2021-06,log_range_15m,0.018092833536183073,"own vol, recent windows",False
+5,2021-06,log_range_30m,0.02589892001266032,"own vol, recent windows",False
+5,2021-06,log_rv_tod_ratio_5m,0.0,vol vs time-of-day norm,False
+5,2021-06,log_rv_tod_ratio_15m,0.0,vol vs time-of-day norm,False
+5,2021-06,log_rv_tod_ratio_30m,0.013077593477982468,vol vs time-of-day norm,False
+5,2021-06,xasset_logrv_mean_x_session,-0.0,market (other assets),False
+5,2021-06,log1p_ticks_sum_5m,0.017259627822805868,trading activity,False
+5,2021-06,log1p_ticks_sum_15m,0.0013125738091808287,trading activity,False
+5,2021-06,log1p_ticks_sum_30m,0.026750982783381987,trading activity,False
+5,2021-06,log1p_volume_sum_5m,0.0,trading activity,False
+5,2021-06,log1p_volume_sum_15m,0.03341043237945392,trading activity,False
+5,2021-06,log1p_volume_sum_30m,0.0,trading activity,False
+5,2021-06,log1p_value_sum_5m,0.0,trading activity,False
+5,2021-06,log1p_value_sum_15m,0.0,trading activity,False
+5,2021-06,log1p_value_sum_30m,0.0,trading activity,False
+5,2021-06,log_volume_tod_ratio,0.0,trading activity,False
+5,2021-06,log1p_avg_trade_size_mean_5m,0.0,trading activity,False
+5,2021-06,log1p_avg_trade_size_mean_15m,0.0,trading activity,False
+5,2021-06,log1p_avg_trade_size_mean_30m,-0.0,trading activity,False
+5,2021-06,log_spread,0.0,liquidity / spread,False
+5,2021-06,log_spread_mean_5m,0.03188950979520501,liquidity / spread,False
+5,2021-06,log_spread_mean_15m,0.0,liquidity / spread,False
+5,2021-06,log_spread_mean_30m,0.0,liquidity / spread,False
+5,2021-06,log_spread_std_5m,0.0,liquidity / spread,False
+5,2021-06,log_spread_std_15m,0.0,liquidity / spread,False
+5,2021-06,log_spread_std_30m,0.0,liquidity / spread,False
+5,2021-06,log_abs_ret_1m,0.003524826794140772,"own vol, recent windows",False
+5,2021-06,log_abs_ret_5m,0.0,"own vol, recent windows",False
+5,2021-06,log_abs_ret_15m,0.0,"own vol, recent windows",False
+5,2021-06,log_abs_ret_30m,0.0,"own vol, recent windows",False
+5,2021-06,log_abs_overnight_gap,0.0,overnight gap,False
+5,2021-06,neg_ret_5m,-0.0,downside / upside variance,False
+5,2021-06,neg_ret_15m,-0.0,downside / upside variance,False
+5,2021-06,neg_ret_30m,-0.0044378771290102025,downside / upside variance,False
+5,2021-06,log_rs_pos_15m,0.0,downside / upside variance,False
+5,2021-06,log_rs_neg_15m,0.0,downside / upside variance,False
+5,2021-06,signed_sv_ratio_15m,-0.0,downside / upside variance,False
+5,2021-06,log_bv_15m,0.03587363221763428,"own vol, recent windows",False
+5,2021-06,log_jump_ratio_15m,-0.0,jumps,False
+5,2021-06,log_rq_15m,0.0,"own vol, recent windows",False
+5,2021-06,log_rs_pos_30m,0.0,downside / upside variance,False
+5,2021-06,log_rs_neg_30m,0.0058810982456241655,downside / upside variance,False
+5,2021-06,signed_sv_ratio_30m,-0.0,downside / upside variance,False
+5,2021-06,log_bv_30m,0.023173271555581236,"own vol, recent windows",False
+5,2021-06,log_jump_ratio_30m,-0.0,jumps,False
+5,2021-06,log_rq_30m,0.0,"own vol, recent windows",False
+5,2021-06,log_mid_rv_5m,0.0,"own vol, recent windows",False
+5,2021-06,log_mid_rv_15m,0.0,"own vol, recent windows",False
+5,2021-06,log_mid_rv_30m,0.015337591491523818,"own vol, recent windows",False
+5,2021-06,log_rv_prev_day,0.011824916467073475,multi-day vol memory,False
+5,2021-06,log_rv_5d_mean,0.014467383113804952,multi-day vol memory,False
+5,2021-06,log_rv_20d_mean,0.0034239716325497357,multi-day vol memory,False
+5,2021-06,ret_15m__nan,0.0,signed returns / range position,True
+5,2021-06,ret_30m__nan,0.0,signed returns / range position,True
+5,2021-06,mid_ret_15m__nan,0.0,signed returns / range position,True
+5,2021-06,dist_from_high_15m__nan,0.0,signed returns / range position,True
+5,2021-06,dist_from_high_30m__nan,0.0,signed returns / range position,True
+5,2021-06,volume_accel_5m__nan,-0.0,trading activity,True
+5,2021-06,volume_accel_15m__nan,0.0,trading activity,True
+5,2021-06,volume_accel_30m__nan,0.0,trading activity,True
+5,2021-06,qa_volume_imbalance__nan,-0.003493925093396906,order-flow imbalance,True
+5,2021-06,qa_volume_imbalance_mean_5m__nan,0.0,order-flow imbalance,True
+5,2021-06,qa_volume_imbalance_mean_15m__nan,0.0,order-flow imbalance,True
+5,2021-06,qa_volume_imbalance_mean_30m__nan,0.0,order-flow imbalance,True
+5,2021-06,ret1m_autocorr_15m__nan,0.0,higher moments,True
+5,2021-06,ret1m_autocorr_30m__nan,7.136992279488339e-07,higher moments,True
+5,2021-06,rskew_15m__nan,0.0,higher moments,True
+5,2021-06,rskew_30m__nan,0.01959362587143945,higher moments,True
+5,2021-06,spread_zscore_15m__nan,0.015949265044584222,liquidity / spread,True
+5,2021-06,spread_zscore_30m__nan,0.018161050119796105,liquidity / spread,True
+5,2021-06,xasset_ret_mean__nan,-0.0,market (other assets),True
+5,2021-06,xasset_logrv_mean__nan,0.0,market (other assets),True
+5,2021-06,log_rv_60m__nan,0.0,"own vol, recent windows",True
+5,2021-06,log_rv5m_lag1d__nan,-0.0,multi-day vol memory,True
+5,2021-06,log_rv15m_lag1d__nan,0.0,multi-day vol memory,True
+5,2021-06,log_rv30m_lag1d__nan,0.0,multi-day vol memory,True
+5,2021-06,log_rv_tod_ratio_5m__nan,-0.0,vol vs time-of-day norm,True
+5,2021-06,log_rv_tod_ratio_15m__nan,0.0,vol vs time-of-day norm,True
+5,2021-06,log_rv_tod_ratio_30m__nan,0.0,vol vs time-of-day norm,True
+5,2021-06,log1p_ticks_sum_15m__nan,0.0,trading activity,True
+5,2021-06,log_volume_tod_ratio__nan,-0.0,trading activity,True
+5,2021-06,log_spread_mean_15m__nan,0.0,liquidity / spread,True
+5,2021-06,log_spread_mean_30m__nan,0.0,liquidity / spread,True
+5,2021-06,log_abs_overnight_gap__nan,-0.0,overnight gap,True
+5,2021-06,signed_sv_ratio_15m__nan,0.0,downside / upside variance,True
+5,2021-06,signed_sv_ratio_30m__nan,0.021043971680634883,downside / upside variance,True
+5,2021-06,log_mid_rv_30m__nan,0.0,"own vol, recent windows",True
+5,2021-06,log_rv_5d_mean__nan,-0.0,multi-day vol memory,True
+5,2021-06,log_rv_20d_mean__nan,-0.0,multi-day vol memory,True
+15,2021-03,minutes_since_open,0.0,calendar,False
+15,2021-03,day_of_week,0.0,calendar,False
+15,2021-03,tod_sin,0.0,calendar,False
+15,2021-03,tod_cos,0.017654480791689294,calendar,False
+15,2021-03,tod_sin2,-0.0,calendar,False
+15,2021-03,tod_cos2,0.0,calendar,False
+15,2021-03,tod_sin3,-0.0,calendar,False
+15,2021-03,tod_cos3,0.0,calendar,False
+15,2021-03,Trade Stale Indicator,-0.0,liquidity / spread,False
+15,2021-03,Bid-Ask Stale Indicator,0.0,liquidity / spread,False
+15,2021-03,ret_1m,0.0,signed returns / range position,False
+15,2021-03,ret_5m,-0.0,signed returns / range position,False
+15,2021-03,ret_15m,-0.0,signed returns / range position,False
+15,2021-03,ret_30m,-0.0,signed returns / range position,False
+15,2021-03,mid_ret_1m,0.0,signed returns / range position,False
+15,2021-03,mid_ret_5m,-0.0,signed returns / range position,False
+15,2021-03,mid_ret_15m,-0.0,signed returns / range position,False
+15,2021-03,dist_from_high_5m,-0.00590376471311146,signed returns / range position,False
+15,2021-03,dist_from_low_5m,0.0018218746158985325,signed returns / range position,False
+15,2021-03,dist_from_high_15m,-0.013762922597833694,signed returns / range position,False
+15,2021-03,dist_from_low_15m,0.0,signed returns / range position,False
+15,2021-03,dist_from_high_30m,-0.0,signed returns / range position,False
+15,2021-03,dist_from_low_30m,0.0,signed returns / range position,False
+15,2021-03,volume_accel_5m,0.0,trading activity,False
+15,2021-03,volume_accel_15m,0.0,trading activity,False
+15,2021-03,volume_accel_30m,-0.0,trading activity,False
+15,2021-03,spread_chg_1m,-0.0,liquidity / spread,False
+15,2021-03,spread_chg_5m,0.0,liquidity / spread,False
+15,2021-03,qa_volume_imbalance,0.0,order-flow imbalance,False
+15,2021-03,qa_ticks_imbalance,-0.0,order-flow imbalance,False
+15,2021-03,qa_volume_imbalance_mean_5m,0.0,order-flow imbalance,False
+15,2021-03,qa_volume_imbalance_mean_15m,0.0,order-flow imbalance,False
+15,2021-03,qa_volume_imbalance_mean_30m,0.0,order-flow imbalance,False
+15,2021-03,qa_ticks_imbalance_mean_5m,0.0,order-flow imbalance,False
+15,2021-03,qa_ticks_imbalance_mean_15m,0.0,order-flow imbalance,False
+15,2021-03,qa_ticks_imbalance_mean_30m,0.0,order-flow imbalance,False
+15,2021-03,ret1m_autocorr_15m,-0.0,higher moments,False
+15,2021-03,ret1m_autocorr_30m,-0.0,higher moments,False
+15,2021-03,rskew_15m,-0.0,higher moments,False
+15,2021-03,rkurt_15m,-0.0,higher moments,False
+15,2021-03,rskew_30m,-0.0,higher moments,False
+15,2021-03,rkurt_30m,-0.0,higher moments,False
+15,2021-03,spread_zscore_15m,0.0,liquidity / spread,False
+15,2021-03,spread_zscore_30m,0.0,liquidity / spread,False
+15,2021-03,xasset_ret_mean,-0.0,market (other assets),False
+15,2021-03,xasset_logrv_mean,0.06287102720961599,market (other assets),False
+15,2021-03,xasset_ret_dispersion,0.0,market (other assets),False
+15,2021-03,xasset_logrv_dispersion,0.0,market (other assets),False
+15,2021-03,log_rv_5m,0.0,"own vol, recent windows",False
+15,2021-03,log_rv_15m,0.04653369737501152,"own vol, recent windows",False
+15,2021-03,log_rv_30m,0.0,"own vol, recent windows",False
+15,2021-03,log_rv_60m,0.017373086501864234,"own vol, recent windows",False
+15,2021-03,log_rv5m_lag1d,0.0,multi-day vol memory,False
+15,2021-03,log_rv15m_lag1d,0.0,multi-day vol memory,False
+15,2021-03,log_rv30m_lag1d,0.0,multi-day vol memory,False
+15,2021-03,log_rv_day_rate,0.09213115557642625,"own vol, session to date",False
+15,2021-03,log_range_5m,0.00024712789165877056,"own vol, recent windows",False
+15,2021-03,log_range_15m,0.024274437684950956,"own vol, recent windows",False
+15,2021-03,log_range_30m,0.024831924184818013,"own vol, recent windows",False
+15,2021-03,log_rv_tod_ratio_5m,0.0,vol vs time-of-day norm,False
+15,2021-03,log_rv_tod_ratio_15m,0.0,vol vs time-of-day norm,False
+15,2021-03,log_rv_tod_ratio_30m,0.0022471446871949194,vol vs time-of-day norm,False
+15,2021-03,xasset_logrv_mean_x_session,-0.0,market (other assets),False
+15,2021-03,log1p_ticks_sum_5m,0.024245451990210602,trading activity,False
+15,2021-03,log1p_ticks_sum_15m,0.01859600239533661,trading activity,False
+15,2021-03,log1p_ticks_sum_30m,0.026487637237331694,trading activity,False
+15,2021-03,log1p_volume_sum_5m,0.0,trading activity,False
+15,2021-03,log1p_volume_sum_15m,0.0,trading activity,False
+15,2021-03,log1p_volume_sum_30m,0.0,trading activity,False
+15,2021-03,log1p_value_sum_5m,0.0,trading activity,False
+15,2021-03,log1p_value_sum_15m,0.0,trading activity,False
+15,2021-03,log1p_value_sum_30m,0.0,trading activity,False
+15,2021-03,log_volume_tod_ratio,0.0,trading activity,False
+15,2021-03,log1p_avg_trade_size_mean_5m,0.0,trading activity,False
+15,2021-03,log1p_avg_trade_size_mean_15m,0.0,trading activity,False
+15,2021-03,log1p_avg_trade_size_mean_30m,0.0,trading activity,False
+15,2021-03,log_spread,0.0,liquidity / spread,False
+15,2021-03,log_spread_mean_5m,0.015337890777447766,liquidity / spread,False
+15,2021-03,log_spread_mean_15m,0.0286353407108798,liquidity / spread,False
+15,2021-03,log_spread_mean_30m,0.0,liquidity / spread,False
+15,2021-03,log_spread_std_5m,0.0,liquidity / spread,False
+15,2021-03,log_spread_std_15m,0.0,liquidity / spread,False
+15,2021-03,log_spread_std_30m,0.0,liquidity / spread,False
+15,2021-03,log_abs_ret_1m,0.0,"own vol, recent windows",False
+15,2021-03,log_abs_ret_5m,0.0,"own vol, recent windows",False
+15,2021-03,log_abs_ret_15m,0.0,"own vol, recent windows",False
+15,2021-03,log_abs_ret_30m,0.0,"own vol, recent windows",False
+15,2021-03,log_abs_overnight_gap,0.0,overnight gap,False
+15,2021-03,neg_ret_5m,-0.0,downside / upside variance,False
+15,2021-03,neg_ret_15m,-0.0,downside / upside variance,False
+15,2021-03,neg_ret_30m,-0.011449391293099721,downside / upside variance,False
+15,2021-03,log_rs_pos_15m,0.0,downside / upside variance,False
+15,2021-03,log_rs_neg_15m,0.0038732392513001527,downside / upside variance,False
+15,2021-03,signed_sv_ratio_15m,-0.0,downside / upside variance,False
+15,2021-03,log_bv_15m,0.0,"own vol, recent windows",False
+15,2021-03,log_jump_ratio_15m,-0.0,jumps,False
+15,2021-03,log_rq_15m,0.0,"own vol, recent windows",False
+15,2021-03,log_rs_pos_30m,0.0,downside / upside variance,False
+15,2021-03,log_rs_neg_30m,0.0,downside / upside variance,False
+15,2021-03,signed_sv_ratio_30m,-0.0,downside / upside variance,False
+15,2021-03,log_bv_30m,0.0,"own vol, recent windows",False
+15,2021-03,log_jump_ratio_30m,-0.0,jumps,False
+15,2021-03,log_rq_30m,0.0,"own vol, recent windows",False
+15,2021-03,log_mid_rv_5m,0.0,"own vol, recent windows",False
+15,2021-03,log_mid_rv_15m,0.0,"own vol, recent windows",False
+15,2021-03,log_mid_rv_30m,0.013754404781029392,"own vol, recent windows",False
+15,2021-03,log_rv_prev_day,0.005572730527127491,multi-day vol memory,False
+15,2021-03,log_rv_5d_mean,0.0036246608804268404,multi-day vol memory,False
+15,2021-03,log_rv_20d_mean,0.0,multi-day vol memory,False
+15,2021-03,ret_30m__nan,0.0,signed returns / range position,True
+15,2021-03,dist_from_high_30m__nan,0.0,signed returns / range position,True
+15,2021-03,volume_accel_5m__nan,-0.0,trading activity,True
+15,2021-03,volume_accel_30m__nan,0.0,trading activity,True
+15,2021-03,qa_volume_imbalance__nan,0.0,order-flow imbalance,True
+15,2021-03,qa_volume_imbalance_mean_5m__nan,-0.0,order-flow imbalance,True
+15,2021-03,ret1m_autocorr_15m__nan,-0.0,higher moments,True
+15,2021-03,ret1m_autocorr_30m__nan,0.0,higher moments,True
+15,2021-03,spread_zscore_15m__nan,0.0,liquidity / spread,True
+15,2021-03,spread_zscore_30m__nan,0.008389960116269123,liquidity / spread,True
+15,2021-03,xasset_ret_mean__nan,-0.0,market (other assets),True
+15,2021-03,log_rv_60m__nan,0.0,"own vol, recent windows",True
+15,2021-03,log_rv5m_lag1d__nan,-0.0,multi-day vol memory,True
+15,2021-03,log_rv15m_lag1d__nan,-0.0,multi-day vol memory,True
+15,2021-03,log_rv30m_lag1d__nan,0.0,multi-day vol memory,True
+15,2021-03,log_rv_tod_ratio_5m__nan,-0.0,vol vs time-of-day norm,True
+15,2021-03,log_rv_tod_ratio_15m__nan,-0.0,vol vs time-of-day norm,True
+15,2021-03,log_rv_tod_ratio_30m__nan,0.0,vol vs time-of-day norm,True
+15,2021-03,log_volume_tod_ratio__nan,-0.0,trading activity,True
+15,2021-03,log_spread_mean_30m__nan,0.0,liquidity / spread,True
+15,2021-03,signed_sv_ratio_30m__nan,0.0,downside / upside variance,True
+15,2021-03,log_mid_rv_30m__nan,0.0,"own vol, recent windows",True
+15,2021-03,log_rv_5d_mean__nan,-0.0,multi-day vol memory,True
+15,2021-03,log_rv_20d_mean__nan,-0.0030667102050940956,multi-day vol memory,True
+15,2021-04,minutes_since_open,0.017602557711266845,calendar,False
+15,2021-04,day_of_week,0.004320000777710796,calendar,False
+15,2021-04,tod_sin,-0.0,calendar,False
+15,2021-04,tod_cos,0.026125547853283523,calendar,False
+15,2021-04,tod_sin2,0.0,calendar,False
+15,2021-04,tod_cos2,0.010735141564453371,calendar,False
+15,2021-04,tod_sin3,0.0,calendar,False
+15,2021-04,tod_cos3,0.0060732486063777655,calendar,False
+15,2021-04,Trade Stale Indicator,0.0,liquidity / spread,False
+15,2021-04,Bid-Ask Stale Indicator,0.0016342111447536975,liquidity / spread,False
+15,2021-04,ret_1m,0.0,signed returns / range position,False
+15,2021-04,ret_5m,-0.0,signed returns / range position,False
+15,2021-04,ret_15m,0.0,signed returns / range position,False
+15,2021-04,ret_30m,0.0,signed returns / range position,False
+15,2021-04,mid_ret_1m,0.0,signed returns / range position,False
+15,2021-04,mid_ret_5m,-0.0,signed returns / range position,False
+15,2021-04,mid_ret_15m,0.0,signed returns / range position,False
+15,2021-04,dist_from_high_5m,-0.015646295389813165,signed returns / range position,False
+15,2021-04,dist_from_low_5m,0.017266079879052723,signed returns / range position,False
+15,2021-04,dist_from_high_15m,-0.02277490700437257,signed returns / range position,False
+15,2021-04,dist_from_low_15m,0.011243318876531957,signed returns / range position,False
+15,2021-04,dist_from_high_30m,-0.0,signed returns / range position,False
+15,2021-04,dist_from_low_30m,0.0,signed returns / range position,False
+15,2021-04,volume_accel_5m,0.0,trading activity,False
+15,2021-04,volume_accel_15m,0.0,trading activity,False
+15,2021-04,volume_accel_30m,-0.0018983645000993671,trading activity,False
+15,2021-04,spread_chg_1m,0.0,liquidity / spread,False
+15,2021-04,spread_chg_5m,0.0,liquidity / spread,False
+15,2021-04,qa_volume_imbalance,0.0,order-flow imbalance,False
+15,2021-04,qa_ticks_imbalance,0.0,order-flow imbalance,False
+15,2021-04,qa_volume_imbalance_mean_5m,0.0,order-flow imbalance,False
+15,2021-04,qa_volume_imbalance_mean_15m,0.0,order-flow imbalance,False
+15,2021-04,qa_volume_imbalance_mean_30m,0.0,order-flow imbalance,False
+15,2021-04,qa_ticks_imbalance_mean_5m,0.0,order-flow imbalance,False
+15,2021-04,qa_ticks_imbalance_mean_15m,0.0,order-flow imbalance,False
+15,2021-04,qa_ticks_imbalance_mean_30m,-0.0,order-flow imbalance,False
+15,2021-04,ret1m_autocorr_15m,-0.0,higher moments,False
+15,2021-04,ret1m_autocorr_30m,-0.0,higher moments,False
+15,2021-04,rskew_15m,0.0,higher moments,False
+15,2021-04,rkurt_15m,-0.0,higher moments,False
+15,2021-04,rskew_30m,-0.0,higher moments,False
+15,2021-04,rkurt_30m,-0.008353351961009498,higher moments,False
+15,2021-04,spread_zscore_15m,0.0,liquidity / spread,False
+15,2021-04,spread_zscore_30m,0.0,liquidity / spread,False
+15,2021-04,xasset_ret_mean,-0.008139849638864301,market (other assets),False
+15,2021-04,xasset_logrv_mean,0.0637511971593671,market (other assets),False
+15,2021-04,xasset_ret_dispersion,0.004032158127070474,market (other assets),False
+15,2021-04,xasset_logrv_dispersion,0.0,market (other assets),False
+15,2021-04,log_rv_5m,0.0,"own vol, recent windows",False
+15,2021-04,log_rv_15m,0.011055865553043406,"own vol, recent windows",False
+15,2021-04,log_rv_30m,0.0,"own vol, recent windows",False
+15,2021-04,log_rv_60m,0.03938852958796151,"own vol, recent windows",False
+15,2021-04,log_rv5m_lag1d,0.0,multi-day vol memory,False
+15,2021-04,log_rv15m_lag1d,0.0,multi-day vol memory,False
+15,2021-04,log_rv30m_lag1d,0.0,multi-day vol memory,False
+15,2021-04,log_rv_day_rate,0.08160915056529945,"own vol, session to date",False
+15,2021-04,log_range_5m,0.0,"own vol, recent windows",False
+15,2021-04,log_range_15m,0.010507102101916164,"own vol, recent windows",False
+15,2021-04,log_range_30m,0.023339844144940915,"own vol, recent windows",False
+15,2021-04,log_rv_tod_ratio_5m,0.0,vol vs time-of-day norm,False
+15,2021-04,log_rv_tod_ratio_15m,0.0007910090780140561,vol vs time-of-day norm,False
+15,2021-04,log_rv_tod_ratio_30m,0.002061554654051617,vol vs time-of-day norm,False
+15,2021-04,xasset_logrv_mean_x_session,-0.0,market (other assets),False
+15,2021-04,log1p_ticks_sum_5m,0.014621647018288898,trading activity,False
+15,2021-04,log1p_ticks_sum_15m,0.011614193175097718,trading activity,False
+15,2021-04,log1p_ticks_sum_30m,0.024295104183541562,trading activity,False
+15,2021-04,log1p_volume_sum_5m,0.0,trading activity,False
+15,2021-04,log1p_volume_sum_15m,0.011563490405661087,trading activity,False
+15,2021-04,log1p_volume_sum_30m,0.0,trading activity,False
+15,2021-04,log1p_value_sum_5m,0.0,trading activity,False
+15,2021-04,log1p_value_sum_15m,0.0,trading activity,False
+15,2021-04,log1p_value_sum_30m,0.0,trading activity,False
+15,2021-04,log_volume_tod_ratio,0.0025818754967707816,trading activity,False
+15,2021-04,log1p_avg_trade_size_mean_5m,0.0,trading activity,False
+15,2021-04,log1p_avg_trade_size_mean_15m,0.0,trading activity,False
+15,2021-04,log1p_avg_trade_size_mean_30m,-0.0,trading activity,False
+15,2021-04,log_spread,0.0016216108032477815,liquidity / spread,False
+15,2021-04,log_spread_mean_5m,0.023530973752358308,liquidity / spread,False
+15,2021-04,log_spread_mean_15m,0.027384540729320644,liquidity / spread,False
+15,2021-04,log_spread_mean_30m,0.0,liquidity / spread,False
+15,2021-04,log_spread_std_5m,-0.0,liquidity / spread,False
+15,2021-04,log_spread_std_15m,0.0,liquidity / spread,False
+15,2021-04,log_spread_std_30m,0.0,liquidity / spread,False
+15,2021-04,log_abs_ret_1m,0.0,"own vol, recent windows",False
+15,2021-04,log_abs_ret_5m,0.0,"own vol, recent windows",False
+15,2021-04,log_abs_ret_15m,0.0,"own vol, recent windows",False
+15,2021-04,log_abs_ret_30m,0.0,"own vol, recent windows",False
+15,2021-04,log_abs_overnight_gap,0.0026878267873127843,overnight gap,False
+15,2021-04,neg_ret_5m,-0.0,downside / upside variance,False
+15,2021-04,neg_ret_15m,-0.003433694122480327,downside / upside variance,False
+15,2021-04,neg_ret_30m,-0.018506998119558016,downside / upside variance,False
+15,2021-04,log_rs_pos_15m,-0.0,downside / upside variance,False
+15,2021-04,log_rs_neg_15m,0.002840344865089367,downside / upside variance,False
+15,2021-04,signed_sv_ratio_15m,-0.0,downside / upside variance,False
+15,2021-04,log_bv_15m,-0.0,"own vol, recent windows",False
+15,2021-04,log_jump_ratio_15m,0.0,jumps,False
+15,2021-04,log_rq_15m,0.0,"own vol, recent windows",False
+15,2021-04,log_rs_pos_30m,-0.0,downside / upside variance,False
+15,2021-04,log_rs_neg_30m,0.0,downside / upside variance,False
+15,2021-04,signed_sv_ratio_30m,-0.0,downside / upside variance,False
+15,2021-04,log_bv_30m,-0.0,"own vol, recent windows",False
+15,2021-04,log_jump_ratio_30m,0.0021971841103739414,jumps,False
+15,2021-04,log_rq_30m,0.0,"own vol, recent windows",False
+15,2021-04,log_mid_rv_5m,-0.0,"own vol, recent windows",False
+15,2021-04,log_mid_rv_15m,0.0,"own vol, recent windows",False
+15,2021-04,log_mid_rv_30m,0.033242583538014195,"own vol, recent windows",False
+15,2021-04,log_rv_prev_day,0.01105092532557008,multi-day vol memory,False
+15,2021-04,log_rv_5d_mean,0.01005008923498586,multi-day vol memory,False
+15,2021-04,log_rv_20d_mean,0.006031836997241114,multi-day vol memory,False
+15,2021-04,ret_30m__nan,0.0,signed returns / range position,True
+15,2021-04,dist_from_high_30m__nan,0.0,signed returns / range position,True
+15,2021-04,volume_accel_5m__nan,0.0,trading activity,True
+15,2021-04,volume_accel_30m__nan,0.0,trading activity,True
+15,2021-04,qa_volume_imbalance__nan,0.0,order-flow imbalance,True
+15,2021-04,qa_volume_imbalance_mean_5m__nan,0.0,order-flow imbalance,True
+15,2021-04,ret1m_autocorr_15m__nan,0.0,higher moments,True
+15,2021-04,ret1m_autocorr_30m__nan,-0.0,higher moments,True
+15,2021-04,spread_zscore_15m__nan,0.006323296409056331,liquidity / spread,True
+15,2021-04,spread_zscore_30m__nan,0.014774127868177143,liquidity / spread,True
+15,2021-04,xasset_ret_mean__nan,-0.0,market (other assets),True
+15,2021-04,log_rv_60m__nan,0.005114147485107007,"own vol, recent windows",True
+15,2021-04,log_rv5m_lag1d__nan,-0.0,multi-day vol memory,True
+15,2021-04,log_rv15m_lag1d__nan,-0.0,multi-day vol memory,True
+15,2021-04,log_rv30m_lag1d__nan,0.0,multi-day vol memory,True
+15,2021-04,log_rv_tod_ratio_5m__nan,-0.0,vol vs time-of-day norm,True
+15,2021-04,log_rv_tod_ratio_15m__nan,-0.0,vol vs time-of-day norm,True
+15,2021-04,log_rv_tod_ratio_30m__nan,0.0,vol vs time-of-day norm,True
+15,2021-04,log_volume_tod_ratio__nan,-0.0,trading activity,True
+15,2021-04,log_spread_mean_30m__nan,0.0,liquidity / spread,True
+15,2021-04,signed_sv_ratio_30m__nan,0.006950238654784077,downside / upside variance,True
+15,2021-04,log_mid_rv_30m__nan,0.0,"own vol, recent windows",True
+15,2021-04,log_rv_5d_mean__nan,-0.00168206699454274,multi-day vol memory,True
+15,2021-04,log_rv_20d_mean__nan,-0.012709294652401611,multi-day vol memory,True
+15,2021-05,minutes_since_open,0.01873787419150309,calendar,False
+15,2021-05,day_of_week,0.0014934512761297645,calendar,False
+15,2021-05,tod_sin,-0.0,calendar,False
+15,2021-05,tod_cos,0.024666115511035338,calendar,False
+15,2021-05,tod_sin2,0.000322181848689047,calendar,False
+15,2021-05,tod_cos2,0.011216937865593902,calendar,False
+15,2021-05,tod_sin3,-0.0,calendar,False
+15,2021-05,tod_cos3,0.005483457654880324,calendar,False
+15,2021-05,Trade Stale Indicator,0.0,liquidity / spread,False
+15,2021-05,Bid-Ask Stale Indicator,1.456865515310491e-05,liquidity / spread,False
+15,2021-05,ret_1m,0.0,signed returns / range position,False
+15,2021-05,ret_5m,-0.0,signed returns / range position,False
+15,2021-05,ret_15m,0.0,signed returns / range position,False
+15,2021-05,ret_30m,0.0,signed returns / range position,False
+15,2021-05,mid_ret_1m,0.0,signed returns / range position,False
+15,2021-05,mid_ret_5m,-0.0,signed returns / range position,False
+15,2021-05,mid_ret_15m,-0.0,signed returns / range position,False
+15,2021-05,dist_from_high_5m,-0.019012682391305297,signed returns / range position,False
+15,2021-05,dist_from_low_5m,0.018434357998158398,signed returns / range position,False
+15,2021-05,dist_from_high_15m,-0.02518461590762535,signed returns / range position,False
+15,2021-05,dist_from_low_15m,0.01524833774305701,signed returns / range position,False
+15,2021-05,dist_from_high_30m,-0.0,signed returns / range position,False
+15,2021-05,dist_from_low_30m,0.0,signed returns / range position,False
+15,2021-05,volume_accel_5m,0.0,trading activity,False
+15,2021-05,volume_accel_15m,0.0,trading activity,False
+15,2021-05,volume_accel_30m,-0.0,trading activity,False
+15,2021-05,spread_chg_1m,-0.0,liquidity / spread,False
+15,2021-05,spread_chg_5m,0.0007042473631080692,liquidity / spread,False
+15,2021-05,qa_volume_imbalance,0.0,order-flow imbalance,False
+15,2021-05,qa_ticks_imbalance,0.0,order-flow imbalance,False
+15,2021-05,qa_volume_imbalance_mean_5m,0.0,order-flow imbalance,False
+15,2021-05,qa_volume_imbalance_mean_15m,0.0,order-flow imbalance,False
+15,2021-05,qa_volume_imbalance_mean_30m,0.0,order-flow imbalance,False
+15,2021-05,qa_ticks_imbalance_mean_5m,0.0,order-flow imbalance,False
+15,2021-05,qa_ticks_imbalance_mean_15m,0.0002946506939034981,order-flow imbalance,False
+15,2021-05,qa_ticks_imbalance_mean_30m,0.0,order-flow imbalance,False
+15,2021-05,ret1m_autocorr_15m,-0.0,higher moments,False
+15,2021-05,ret1m_autocorr_30m,-0.0,higher moments,False
+15,2021-05,rskew_15m,0.0,higher moments,False
+15,2021-05,rkurt_15m,-0.0,higher moments,False
+15,2021-05,rskew_30m,0.0,higher moments,False
+15,2021-05,rkurt_30m,-0.006426996630597259,higher moments,False
+15,2021-05,spread_zscore_15m,0.0,liquidity / spread,False
+15,2021-05,spread_zscore_30m,0.0,liquidity / spread,False
+15,2021-05,xasset_ret_mean,-0.008065096323987414,market (other assets),False
+15,2021-05,xasset_logrv_mean,0.0637438312299207,market (other assets),False
+15,2021-05,xasset_ret_dispersion,0.004917483771036736,market (other assets),False
+15,2021-05,xasset_logrv_dispersion,-0.0,market (other assets),False
+15,2021-05,log_rv_5m,0.0,"own vol, recent windows",False
+15,2021-05,log_rv_15m,0.014484062838820701,"own vol, recent windows",False
+15,2021-05,log_rv_30m,0.0,"own vol, recent windows",False
+15,2021-05,log_rv_60m,0.043284677432250264,"own vol, recent windows",False
+15,2021-05,log_rv5m_lag1d,0.0,multi-day vol memory,False
+15,2021-05,log_rv15m_lag1d,0.0006694935023297932,multi-day vol memory,False
+15,2021-05,log_rv30m_lag1d,0.0,multi-day vol memory,False
+15,2021-05,log_rv_day_rate,0.07681002773327888,"own vol, session to date",False
+15,2021-05,log_range_5m,0.0,"own vol, recent windows",False
+15,2021-05,log_range_15m,0.004829917915732675,"own vol, recent windows",False
+15,2021-05,log_range_30m,0.021454535758689736,"own vol, recent windows",False
+15,2021-05,log_rv_tod_ratio_5m,0.0,vol vs time-of-day norm,False
+15,2021-05,log_rv_tod_ratio_15m,0.0,vol vs time-of-day norm,False
+15,2021-05,log_rv_tod_ratio_30m,0.0,vol vs time-of-day norm,False
+15,2021-05,xasset_logrv_mean_x_session,-0.00017735123374418234,market (other assets),False
+15,2021-05,log1p_ticks_sum_5m,0.015228799744898968,trading activity,False
+15,2021-05,log1p_ticks_sum_15m,0.014055742558377073,trading activity,False
+15,2021-05,log1p_ticks_sum_30m,0.028789314774420822,trading activity,False
+15,2021-05,log1p_volume_sum_5m,0.0,trading activity,False
+15,2021-05,log1p_volume_sum_15m,0.008448896078734048,trading activity,False
+15,2021-05,log1p_volume_sum_30m,0.0,trading activity,False
+15,2021-05,log1p_value_sum_5m,0.0,trading activity,False
+15,2021-05,log1p_value_sum_15m,0.0,trading activity,False
+15,2021-05,log1p_value_sum_30m,0.0,trading activity,False
+15,2021-05,log_volume_tod_ratio,0.0016213074759870085,trading activity,False
+15,2021-05,log1p_avg_trade_size_mean_5m,1.459860288791037e-05,trading activity,False
+15,2021-05,log1p_avg_trade_size_mean_15m,0.0,trading activity,False
+15,2021-05,log1p_avg_trade_size_mean_30m,-0.0,trading activity,False
+15,2021-05,log_spread,0.0012226617040096701,liquidity / spread,False
+15,2021-05,log_spread_mean_5m,0.025348356731898607,liquidity / spread,False
+15,2021-05,log_spread_mean_15m,0.029395908558304148,liquidity / spread,False
+15,2021-05,log_spread_mean_30m,0.0,liquidity / spread,False
+15,2021-05,log_spread_std_5m,-0.0,liquidity / spread,False
+15,2021-05,log_spread_std_15m,0.0,liquidity / spread,False
+15,2021-05,log_spread_std_30m,0.0,liquidity / spread,False
+15,2021-05,log_abs_ret_1m,0.0,"own vol, recent windows",False
+15,2021-05,log_abs_ret_5m,0.0,"own vol, recent windows",False
+15,2021-05,log_abs_ret_15m,0.0,"own vol, recent windows",False
+15,2021-05,log_abs_ret_30m,0.003157306577559026,"own vol, recent windows",False
+15,2021-05,log_abs_overnight_gap,0.00042577481584230823,overnight gap,False
+15,2021-05,neg_ret_5m,-0.0,downside / upside variance,False
+15,2021-05,neg_ret_15m,-0.00293967952385119,downside / upside variance,False
+15,2021-05,neg_ret_30m,-0.014301788654564536,downside / upside variance,False
+15,2021-05,log_rs_pos_15m,-0.0,downside / upside variance,False
+15,2021-05,log_rs_neg_15m,0.0,downside / upside variance,False
+15,2021-05,signed_sv_ratio_15m,-0.0,downside / upside variance,False
+15,2021-05,log_bv_15m,0.0,"own vol, recent windows",False
+15,2021-05,log_jump_ratio_15m,-0.0,jumps,False
+15,2021-05,log_rq_15m,0.0,"own vol, recent windows",False
+15,2021-05,log_rs_pos_30m,0.0,downside / upside variance,False
+15,2021-05,log_rs_neg_30m,0.0,downside / upside variance,False
+15,2021-05,signed_sv_ratio_30m,-0.0,downside / upside variance,False
+15,2021-05,log_bv_30m,0.0,"own vol, recent windows",False
+15,2021-05,log_jump_ratio_30m,0.0,jumps,False
+15,2021-05,log_rq_30m,0.0,"own vol, recent windows",False
+15,2021-05,log_mid_rv_5m,-0.001026943053557653,"own vol, recent windows",False
+15,2021-05,log_mid_rv_15m,0.0,"own vol, recent windows",False
+15,2021-05,log_mid_rv_30m,0.03237315738219138,"own vol, recent windows",False
+15,2021-05,log_rv_prev_day,0.01308917019956714,multi-day vol memory,False
+15,2021-05,log_rv_5d_mean,0.01261446786396238,multi-day vol memory,False
+15,2021-05,log_rv_20d_mean,0.0016532200880515697,multi-day vol memory,False
+15,2021-05,ret_30m__nan,0.0,signed returns / range position,True
+15,2021-05,dist_from_high_30m__nan,0.0,signed returns / range position,True
+15,2021-05,volume_accel_5m__nan,0.0014779762925549906,trading activity,True
+15,2021-05,volume_accel_30m__nan,0.0,trading activity,True
+15,2021-05,qa_volume_imbalance__nan,0.0,order-flow imbalance,True
+15,2021-05,qa_volume_imbalance_mean_5m__nan,0.0,order-flow imbalance,True
+15,2021-05,ret1m_autocorr_15m__nan,0.001930272106384244,higher moments,True
+15,2021-05,ret1m_autocorr_30m__nan,-0.0,higher moments,True
+15,2021-05,spread_zscore_15m__nan,0.007098283433014687,liquidity / spread,True
+15,2021-05,spread_zscore_30m__nan,0.015184235562924277,liquidity / spread,True
+15,2021-05,xasset_ret_mean__nan,-0.0,market (other assets),True
+15,2021-05,log_rv_60m__nan,0.0069830450654861645,"own vol, recent windows",True
+15,2021-05,log_rv5m_lag1d__nan,0.0,multi-day vol memory,True
+15,2021-05,log_rv15m_lag1d__nan,0.0,multi-day vol memory,True
+15,2021-05,log_rv30m_lag1d__nan,0.0,multi-day vol memory,True
+15,2021-05,log_rv_tod_ratio_5m__nan,0.0,vol vs time-of-day norm,True
+15,2021-05,log_rv_tod_ratio_15m__nan,0.0,vol vs time-of-day norm,True
+15,2021-05,log_rv_tod_ratio_30m__nan,0.0,vol vs time-of-day norm,True
+15,2021-05,log_volume_tod_ratio__nan,-0.0,trading activity,True
+15,2021-05,log_spread_mean_30m__nan,0.0,liquidity / spread,True
+15,2021-05,log_abs_overnight_gap__nan,0.0,overnight gap,True
+15,2021-05,signed_sv_ratio_30m__nan,0.007022537572742855,downside / upside variance,True
+15,2021-05,log_mid_rv_30m__nan,0.0,"own vol, recent windows",True
+15,2021-05,log_rv_5d_mean__nan,-0.0,multi-day vol memory,True
+15,2021-05,log_rv_20d_mean__nan,-0.00765023724880116,multi-day vol memory,True
+15,2021-06,minutes_since_open,0.0201866181782223,calendar,False
+15,2021-06,day_of_week,0.0,calendar,False
+15,2021-06,tod_sin,-0.0010180855764816183,calendar,False
+15,2021-06,tod_cos,0.0263974454216602,calendar,False
+15,2021-06,tod_sin2,0.0,calendar,False
+15,2021-06,tod_cos2,0.010200643446979654,calendar,False
+15,2021-06,tod_sin3,0.0,calendar,False
+15,2021-06,tod_cos3,0.006952393187377099,calendar,False
+15,2021-06,Trade Stale Indicator,0.0,liquidity / spread,False
+15,2021-06,Bid-Ask Stale Indicator,5.6768243856106026e-05,liquidity / spread,False
+15,2021-06,ret_1m,0.0,signed returns / range position,False
+15,2021-06,ret_5m,-0.0,signed returns / range position,False
+15,2021-06,ret_15m,0.0,signed returns / range position,False
+15,2021-06,ret_30m,0.0,signed returns / range position,False
+15,2021-06,mid_ret_1m,0.0,signed returns / range position,False
+15,2021-06,mid_ret_5m,-0.0,signed returns / range position,False
+15,2021-06,mid_ret_15m,-0.0,signed returns / range position,False
+15,2021-06,dist_from_high_5m,-0.018385875785986695,signed returns / range position,False
+15,2021-06,dist_from_low_5m,0.017261797563510577,signed returns / range position,False
+15,2021-06,dist_from_high_15m,-0.025513269355663146,signed returns / range position,False
+15,2021-06,dist_from_low_15m,0.014290728956802933,signed returns / range position,False
+15,2021-06,dist_from_high_30m,-0.0,signed returns / range position,False
+15,2021-06,dist_from_low_30m,0.0,signed returns / range position,False
+15,2021-06,volume_accel_5m,0.0,trading activity,False
+15,2021-06,volume_accel_15m,0.0,trading activity,False
+15,2021-06,volume_accel_30m,-0.0,trading activity,False
+15,2021-06,spread_chg_1m,-0.0,liquidity / spread,False
+15,2021-06,spread_chg_5m,0.000303747971758674,liquidity / spread,False
+15,2021-06,qa_volume_imbalance,0.0,order-flow imbalance,False
+15,2021-06,qa_ticks_imbalance,0.0,order-flow imbalance,False
+15,2021-06,qa_volume_imbalance_mean_5m,0.0,order-flow imbalance,False
+15,2021-06,qa_volume_imbalance_mean_15m,0.0,order-flow imbalance,False
+15,2021-06,qa_volume_imbalance_mean_30m,0.0011980246891585577,order-flow imbalance,False
+15,2021-06,qa_ticks_imbalance_mean_5m,0.0,order-flow imbalance,False
+15,2021-06,qa_ticks_imbalance_mean_15m,0.0,order-flow imbalance,False
+15,2021-06,qa_ticks_imbalance_mean_30m,0.00045276479902792084,order-flow imbalance,False
+15,2021-06,ret1m_autocorr_15m,-0.0,higher moments,False
+15,2021-06,ret1m_autocorr_30m,-0.0,higher moments,False
+15,2021-06,rskew_15m,0.0,higher moments,False
+15,2021-06,rkurt_15m,-0.0,higher moments,False
+15,2021-06,rskew_30m,-0.0,higher moments,False
+15,2021-06,rkurt_30m,-0.0076635665081455865,higher moments,False
+15,2021-06,spread_zscore_15m,0.0,liquidity / spread,False
+15,2021-06,spread_zscore_30m,0.0,liquidity / spread,False
+15,2021-06,xasset_ret_mean,-0.006710621235767542,market (other assets),False
+15,2021-06,xasset_logrv_mean,0.06456998124615386,market (other assets),False
+15,2021-06,xasset_ret_dispersion,0.004583891251760805,market (other assets),False
+15,2021-06,xasset_logrv_dispersion,-0.0,market (other assets),False
+15,2021-06,log_rv_5m,0.0,"own vol, recent windows",False
+15,2021-06,log_rv_15m,0.014763393548469896,"own vol, recent windows",False
+15,2021-06,log_rv_30m,0.0,"own vol, recent windows",False
+15,2021-06,log_rv_60m,0.05040041561589264,"own vol, recent windows",False
+15,2021-06,log_rv5m_lag1d,0.002220573886432311,multi-day vol memory,False
+15,2021-06,log_rv15m_lag1d,0.001281031248801461,multi-day vol memory,False
+15,2021-06,log_rv30m_lag1d,0.0,multi-day vol memory,False
+15,2021-06,log_rv_day_rate,0.0762053029315542,"own vol, session to date",False
+15,2021-06,log_range_5m,0.0,"own vol, recent windows",False
+15,2021-06,log_range_15m,0.005114000243804965,"own vol, recent windows",False
+15,2021-06,log_range_30m,0.024400813060763547,"own vol, recent windows",False
+15,2021-06,log_rv_tod_ratio_5m,0.0,vol vs time-of-day norm,False
+15,2021-06,log_rv_tod_ratio_15m,0.0,vol vs time-of-day norm,False
+15,2021-06,log_rv_tod_ratio_30m,0.0,vol vs time-of-day norm,False
+15,2021-06,xasset_logrv_mean_x_session,-0.0017832653386396714,market (other assets),False
+15,2021-06,log1p_ticks_sum_5m,0.011625626938982173,trading activity,False
+15,2021-06,log1p_ticks_sum_15m,0.014593380655523933,trading activity,False
+15,2021-06,log1p_ticks_sum_30m,0.029928811054139238,trading activity,False
+15,2021-06,log1p_volume_sum_5m,0.0,trading activity,False
+15,2021-06,log1p_volume_sum_15m,0.004157754564782798,trading activity,False
+15,2021-06,log1p_volume_sum_30m,0.0,trading activity,False
+15,2021-06,log1p_value_sum_5m,0.0,trading activity,False
+15,2021-06,log1p_value_sum_15m,0.0,trading activity,False
+15,2021-06,log1p_value_sum_30m,0.0,trading activity,False
+15,2021-06,log_volume_tod_ratio,0.002637991059470574,trading activity,False
+15,2021-06,log1p_avg_trade_size_mean_5m,0.0011824487819514832,trading activity,False
+15,2021-06,log1p_avg_trade_size_mean_15m,0.0,trading activity,False
+15,2021-06,log1p_avg_trade_size_mean_30m,-0.0,trading activity,False
+15,2021-06,log_spread,0.0011195971097127182,liquidity / spread,False
+15,2021-06,log_spread_mean_5m,0.022777557950143947,liquidity / spread,False
+15,2021-06,log_spread_mean_15m,0.029128819734038604,liquidity / spread,False
+15,2021-06,log_spread_mean_30m,0.0,liquidity / spread,False
+15,2021-06,log_spread_std_5m,-0.0,liquidity / spread,False
+15,2021-06,log_spread_std_15m,0.0,liquidity / spread,False
+15,2021-06,log_spread_std_30m,0.0,liquidity / spread,False
+15,2021-06,log_abs_ret_1m,0.0,"own vol, recent windows",False
+15,2021-06,log_abs_ret_5m,0.0,"own vol, recent windows",False
+15,2021-06,log_abs_ret_15m,0.0,"own vol, recent windows",False
+15,2021-06,log_abs_ret_30m,0.0005591115928390058,"own vol, recent windows",False
+15,2021-06,log_abs_overnight_gap,0.0026155100289180833,overnight gap,False
+15,2021-06,neg_ret_5m,-0.0,downside / upside variance,False
+15,2021-06,neg_ret_15m,-0.0,downside / upside variance,False
+15,2021-06,neg_ret_30m,-0.013839617326275389,downside / upside variance,False
+15,2021-06,log_rs_pos_15m,-0.0,downside / upside variance,False
+15,2021-06,log_rs_neg_15m,0.0,downside / upside variance,False
+15,2021-06,signed_sv_ratio_15m,-0.0,downside / upside variance,False
+15,2021-06,log_bv_15m,0.00011050848752368979,"own vol, recent windows",False
+15,2021-06,log_jump_ratio_15m,-0.0,jumps,False
+15,2021-06,log_rq_15m,0.0,"own vol, recent windows",False
+15,2021-06,log_rs_pos_30m,0.0,downside / upside variance,False
+15,2021-06,log_rs_neg_30m,0.0,downside / upside variance,False
+15,2021-06,signed_sv_ratio_30m,-0.0,downside / upside variance,False
+15,2021-06,log_bv_30m,0.00481359922565436,"own vol, recent windows",False
+15,2021-06,log_jump_ratio_30m,-0.0,jumps,False
+15,2021-06,log_rq_30m,0.0,"own vol, recent windows",False
+15,2021-06,log_mid_rv_5m,-0.0007878463736731483,"own vol, recent windows",False
+15,2021-06,log_mid_rv_15m,0.0,"own vol, recent windows",False
+15,2021-06,log_mid_rv_30m,0.026316712747477034,"own vol, recent windows",False
+15,2021-06,log_rv_prev_day,0.014861589237655917,multi-day vol memory,False
+15,2021-06,log_rv_5d_mean,0.013261517088865341,multi-day vol memory,False
+15,2021-06,log_rv_20d_mean,0.0015222518191571914,multi-day vol memory,False
+15,2021-06,ret_30m__nan,0.0,signed returns / range position,True
+15,2021-06,dist_from_high_30m__nan,0.0,signed returns / range position,True
+15,2021-06,volume_accel_5m__nan,0.0,trading activity,True
+15,2021-06,volume_accel_30m__nan,0.0,trading activity,True
+15,2021-06,qa_volume_imbalance__nan,0.0,order-flow imbalance,True
+15,2021-06,qa_volume_imbalance_mean_5m__nan,0.0,order-flow imbalance,True
+15,2021-06,qa_volume_imbalance_mean_30m__nan,0.0,order-flow imbalance,True
+15,2021-06,ret1m_autocorr_15m__nan,0.0,higher moments,True
+15,2021-06,ret1m_autocorr_30m__nan,-0.0,higher moments,True
+15,2021-06,rskew_15m__nan,0.0,higher moments,True
+15,2021-06,spread_zscore_15m__nan,0.006162939897016806,liquidity / spread,True
+15,2021-06,spread_zscore_30m__nan,0.017417559767876775,liquidity / spread,True
+15,2021-06,xasset_ret_mean__nan,0.0,market (other assets),True
+15,2021-06,log_rv_60m__nan,0.009413254298961428,"own vol, recent windows",True
+15,2021-06,log_rv5m_lag1d__nan,0.0,multi-day vol memory,True
+15,2021-06,log_rv15m_lag1d__nan,0.0,multi-day vol memory,True
+15,2021-06,log_rv30m_lag1d__nan,0.0,multi-day vol memory,True
+15,2021-06,log_rv_tod_ratio_5m__nan,0.0,vol vs time-of-day norm,True
+15,2021-06,log_rv_tod_ratio_15m__nan,0.0,vol vs time-of-day norm,True
+15,2021-06,log_rv_tod_ratio_30m__nan,0.0,vol vs time-of-day norm,True
+15,2021-06,log_volume_tod_ratio__nan,0.0,trading activity,True
+15,2021-06,log_spread_mean_30m__nan,0.0,liquidity / spread,True
+15,2021-06,log_abs_overnight_gap__nan,0.0,overnight gap,True
+15,2021-06,signed_sv_ratio_30m__nan,0.007020785978806391,downside / upside variance,True
+15,2021-06,log_mid_rv_30m__nan,0.0,"own vol, recent windows",True
+15,2021-06,log_rv_5d_mean__nan,-0.0,multi-day vol memory,True
+15,2021-06,log_rv_20d_mean__nan,-0.0047904525217914076,multi-day vol memory,True
+30,2021-03,minutes_since_open,0.014118931792391612,calendar,False
+30,2021-03,day_of_week,0.0056472506668483425,calendar,False
+30,2021-03,tod_sin,-0.0,calendar,False
+30,2021-03,tod_cos,0.028908402645550394,calendar,False
+30,2021-03,tod_sin2,-0.0009649799868573294,calendar,False
+30,2021-03,tod_cos2,0.013827694999647066,calendar,False
+30,2021-03,tod_sin3,-0.0,calendar,False
+30,2021-03,tod_cos3,0.0,calendar,False
+30,2021-03,Trade Stale Indicator,0.00266021607070014,liquidity / spread,False
+30,2021-03,Bid-Ask Stale Indicator,0.0009149964946770228,liquidity / spread,False
+30,2021-03,ret_1m,0.0,signed returns / range position,False
+30,2021-03,ret_5m,-0.0,signed returns / range position,False
+30,2021-03,ret_15m,0.0,signed returns / range position,False
+30,2021-03,ret_30m,0.0,signed returns / range position,False
+30,2021-03,mid_ret_1m,0.0,signed returns / range position,False
+30,2021-03,mid_ret_5m,-0.0,signed returns / range position,False
+30,2021-03,mid_ret_15m,0.0,signed returns / range position,False
+30,2021-03,dist_from_high_5m,-0.01281126362380276,signed returns / range position,False
+30,2021-03,dist_from_low_5m,0.009460563906731428,signed returns / range position,False
+30,2021-03,dist_from_high_15m,-0.0066303759720176296,signed returns / range position,False
+30,2021-03,dist_from_low_15m,0.0,signed returns / range position,False
+30,2021-03,dist_from_high_30m,-0.0,signed returns / range position,False
+30,2021-03,dist_from_low_30m,0.00610722398148407,signed returns / range position,False
+30,2021-03,volume_accel_5m,0.0,trading activity,False
+30,2021-03,volume_accel_15m,0.0,trading activity,False
+30,2021-03,volume_accel_30m,0.0,trading activity,False
+30,2021-03,spread_chg_1m,0.0,liquidity / spread,False
+30,2021-03,spread_chg_5m,3.1361500368520435e-05,liquidity / spread,False
+30,2021-03,qa_volume_imbalance,0.0,order-flow imbalance,False
+30,2021-03,qa_ticks_imbalance,-0.0,order-flow imbalance,False
+30,2021-03,qa_volume_imbalance_mean_5m,0.0,order-flow imbalance,False
+30,2021-03,qa_volume_imbalance_mean_15m,0.0,order-flow imbalance,False
+30,2021-03,qa_volume_imbalance_mean_30m,0.0,order-flow imbalance,False
+30,2021-03,qa_ticks_imbalance_mean_5m,0.0,order-flow imbalance,False
+30,2021-03,qa_ticks_imbalance_mean_15m,0.0,order-flow imbalance,False
+30,2021-03,qa_ticks_imbalance_mean_30m,0.0,order-flow imbalance,False
+30,2021-03,ret1m_autocorr_15m,-0.0009411544177324962,higher moments,False
+30,2021-03,ret1m_autocorr_30m,-0.0012362686245191061,higher moments,False
+30,2021-03,rskew_15m,0.0,higher moments,False
+30,2021-03,rkurt_15m,-0.0,higher moments,False
+30,2021-03,rskew_30m,-0.0,higher moments,False
+30,2021-03,rkurt_30m,-0.0008201182949632907,higher moments,False
+30,2021-03,spread_zscore_15m,0.0,liquidity / spread,False
+30,2021-03,spread_zscore_30m,0.0,liquidity / spread,False
+30,2021-03,xasset_ret_mean,-0.007996512216632598,market (other assets),False
+30,2021-03,xasset_logrv_mean,0.05791189450202315,market (other assets),False
+30,2021-03,xasset_ret_dispersion,0.0032303168764191256,market (other assets),False
+30,2021-03,xasset_logrv_dispersion,0.0,market (other assets),False
+30,2021-03,log_rv_5m,-0.0,"own vol, recent windows",False
+30,2021-03,log_rv_15m,0.008833826501668493,"own vol, recent windows",False
+30,2021-03,log_rv_30m,0.0,"own vol, recent windows",False
+30,2021-03,log_rv_60m,0.04220722525122255,"own vol, recent windows",False
+30,2021-03,log_rv5m_lag1d,-0.0,multi-day vol memory,False
+30,2021-03,log_rv15m_lag1d,0.0,multi-day vol memory,False
+30,2021-03,log_rv30m_lag1d,0.0,multi-day vol memory,False
+30,2021-03,log_rv_day_rate,0.09018264865587847,"own vol, session to date",False
+30,2021-03,log_range_5m,0.0,"own vol, recent windows",False
+30,2021-03,log_range_15m,0.012986804804965998,"own vol, recent windows",False
+30,2021-03,log_range_30m,0.022116751657919795,"own vol, recent windows",False
+30,2021-03,log_rv_tod_ratio_5m,0.0,vol vs time-of-day norm,False
+30,2021-03,log_rv_tod_ratio_15m,0.0029725445114723746,vol vs time-of-day norm,False
+30,2021-03,log_rv_tod_ratio_30m,0.006776662959819048,vol vs time-of-day norm,False
+30,2021-03,xasset_logrv_mean_x_session,-0.0,market (other assets),False
+30,2021-03,log1p_ticks_sum_5m,0.013232796166355833,trading activity,False
+30,2021-03,log1p_ticks_sum_15m,0.01629992351444905,trading activity,False
+30,2021-03,log1p_ticks_sum_30m,0.03731780895530441,trading activity,False
+30,2021-03,log1p_volume_sum_5m,0.0,trading activity,False
+30,2021-03,log1p_volume_sum_15m,0.0,trading activity,False
+30,2021-03,log1p_volume_sum_30m,0.0,trading activity,False
+30,2021-03,log1p_value_sum_5m,-0.0,trading activity,False
+30,2021-03,log1p_value_sum_15m,0.0,trading activity,False
+30,2021-03,log1p_value_sum_30m,0.0,trading activity,False
+30,2021-03,log_volume_tod_ratio,0.004156822842621225,trading activity,False
+30,2021-03,log1p_avg_trade_size_mean_5m,-0.0,trading activity,False
+30,2021-03,log1p_avg_trade_size_mean_15m,-0.0,trading activity,False
+30,2021-03,log1p_avg_trade_size_mean_30m,-0.002453194572172804,trading activity,False
+30,2021-03,log_spread,0.0012721597323199654,liquidity / spread,False
+30,2021-03,log_spread_mean_5m,0.018327492878890683,liquidity / spread,False
+30,2021-03,log_spread_mean_15m,0.015897830550186454,liquidity / spread,False
+30,2021-03,log_spread_mean_30m,0.004086233960135488,liquidity / spread,False
+30,2021-03,log_spread_std_5m,-0.0,liquidity / spread,False
+30,2021-03,log_spread_std_15m,0.0,liquidity / spread,False
+30,2021-03,log_spread_std_30m,0.0,liquidity / spread,False
+30,2021-03,log_abs_ret_1m,0.0,"own vol, recent windows",False
+30,2021-03,log_abs_ret_5m,0.0,"own vol, recent windows",False
+30,2021-03,log_abs_ret_15m,0.0,"own vol, recent windows",False
+30,2021-03,log_abs_ret_30m,0.0,"own vol, recent windows",False
+30,2021-03,log_abs_overnight_gap,0.002578678993320032,overnight gap,False
+30,2021-03,neg_ret_5m,-0.0,downside / upside variance,False
+30,2021-03,neg_ret_15m,-0.007871901771964429,downside / upside variance,False
+30,2021-03,neg_ret_30m,-0.01982219487816478,downside / upside variance,False
+30,2021-03,log_rs_pos_15m,0.0,downside / upside variance,False
+30,2021-03,log_rs_neg_15m,0.0,downside / upside variance,False
+30,2021-03,signed_sv_ratio_15m,-0.0,downside / upside variance,False
+30,2021-03,log_bv_15m,-0.0,"own vol, recent windows",False
+30,2021-03,log_jump_ratio_15m,0.0,jumps,False
+30,2021-03,log_rq_15m,0.0,"own vol, recent windows",False
+30,2021-03,log_rs_pos_30m,0.0,downside / upside variance,False
+30,2021-03,log_rs_neg_30m,0.0,downside / upside variance,False
+30,2021-03,signed_sv_ratio_30m,-0.0,downside / upside variance,False
+30,2021-03,log_bv_30m,-0.0,"own vol, recent windows",False
+30,2021-03,log_jump_ratio_30m,0.004478005730371187,jumps,False
+30,2021-03,log_rq_30m,0.0,"own vol, recent windows",False
+30,2021-03,log_mid_rv_5m,-0.0,"own vol, recent windows",False
+30,2021-03,log_mid_rv_15m,0.0,"own vol, recent windows",False
+30,2021-03,log_mid_rv_30m,0.013717595454541941,"own vol, recent windows",False
+30,2021-03,log_rv_prev_day,0.007733373872868201,multi-day vol memory,False
+30,2021-03,log_rv_5d_mean,0.009821864148630049,multi-day vol memory,False
+30,2021-03,log_rv_20d_mean,-0.0002844746186311618,multi-day vol memory,False
+30,2021-03,volume_accel_5m__nan,0.0021663734863925452,trading activity,True
+30,2021-03,qa_volume_imbalance__nan,0.0,order-flow imbalance,True
+30,2021-03,qa_volume_imbalance_mean_5m__nan,0.0,order-flow imbalance,True
+30,2021-03,ret1m_autocorr_15m__nan,0.0,higher moments,True
+30,2021-03,spread_zscore_15m__nan,0.007255246517404905,liquidity / spread,True
+30,2021-03,xasset_ret_mean__nan,-0.0,market (other assets),True
+30,2021-03,log_rv_60m__nan,0.0,"own vol, recent windows",True
+30,2021-03,log_rv5m_lag1d__nan,0.0,multi-day vol memory,True
+30,2021-03,log_rv30m_lag1d__nan,0.0,multi-day vol memory,True
+30,2021-03,log_rv_tod_ratio_5m__nan,0.0,vol vs time-of-day norm,True
+30,2021-03,log_rv_tod_ratio_15m__nan,0.0,vol vs time-of-day norm,True
+30,2021-03,log_rv_tod_ratio_30m__nan,0.0,vol vs time-of-day norm,True
+30,2021-03,log_volume_tod_ratio__nan,0.0,trading activity,True
+30,2021-03,log_rv_5d_mean__nan,0.0,multi-day vol memory,True
+30,2021-03,log_rv_20d_mean__nan,-0.010100843564380046,multi-day vol memory,True
+30,2021-04,minutes_since_open,0.030525770482418335,calendar,False
+30,2021-04,day_of_week,0.005922830807732417,calendar,False
+30,2021-04,tod_sin,-0.0,calendar,False
+30,2021-04,tod_cos,0.014587122917014554,calendar,False
+30,2021-04,tod_sin2,0.0,calendar,False
+30,2021-04,tod_cos2,0.00487005798040216,calendar,False
+30,2021-04,tod_sin3,-0.0,calendar,False
+30,2021-04,tod_cos3,0.0,calendar,False
+30,2021-04,Trade Stale Indicator,0.0007627098225722785,liquidity / spread,False
+30,2021-04,Bid-Ask Stale Indicator,0.0002753257890848758,liquidity / spread,False
+30,2021-04,ret_1m,0.0,signed returns / range position,False
+30,2021-04,ret_5m,-0.0,signed returns / range position,False
+30,2021-04,ret_15m,0.0,signed returns / range position,False
+30,2021-04,ret_30m,0.0,signed returns / range position,False
+30,2021-04,mid_ret_1m,0.0,signed returns / range position,False
+30,2021-04,mid_ret_5m,-0.0,signed returns / range position,False
+30,2021-04,mid_ret_15m,-0.0,signed returns / range position,False
+30,2021-04,dist_from_high_5m,-0.012791113320491944,signed returns / range position,False
+30,2021-04,dist_from_low_5m,0.012536827270134674,signed returns / range position,False
+30,2021-04,dist_from_high_15m,-0.01368409977740735,signed returns / range position,False
+30,2021-04,dist_from_low_15m,0.0,signed returns / range position,False
+30,2021-04,dist_from_high_30m,-0.0,signed returns / range position,False
+30,2021-04,dist_from_low_30m,0.006707777523377784,signed returns / range position,False
+30,2021-04,volume_accel_5m,0.0,trading activity,False
+30,2021-04,volume_accel_15m,0.0,trading activity,False
+30,2021-04,volume_accel_30m,0.0,trading activity,False
+30,2021-04,spread_chg_1m,0.0,liquidity / spread,False
+30,2021-04,spread_chg_5m,0.0,liquidity / spread,False
+30,2021-04,qa_volume_imbalance,-0.0,order-flow imbalance,False
+30,2021-04,qa_ticks_imbalance,-0.0,order-flow imbalance,False
+30,2021-04,qa_volume_imbalance_mean_5m,0.0,order-flow imbalance,False
+30,2021-04,qa_volume_imbalance_mean_15m,0.0,order-flow imbalance,False
+30,2021-04,qa_volume_imbalance_mean_30m,0.0,order-flow imbalance,False
+30,2021-04,qa_ticks_imbalance_mean_5m,-0.0,order-flow imbalance,False
+30,2021-04,qa_ticks_imbalance_mean_15m,-0.0,order-flow imbalance,False
+30,2021-04,qa_ticks_imbalance_mean_30m,-0.0,order-flow imbalance,False
+30,2021-04,ret1m_autocorr_15m,-0.0,higher moments,False
+30,2021-04,ret1m_autocorr_30m,-0.0011379760760926367,higher moments,False
+30,2021-04,rskew_15m,0.0,higher moments,False
+30,2021-04,rkurt_15m,-0.0,higher moments,False
+30,2021-04,rskew_30m,-0.0,higher moments,False
+30,2021-04,rkurt_30m,-0.00019752237430173175,higher moments,False
+30,2021-04,spread_zscore_15m,0.0,liquidity / spread,False
+30,2021-04,spread_zscore_30m,0.0,liquidity / spread,False
+30,2021-04,xasset_ret_mean,-0.006000014272174381,market (other assets),False
+30,2021-04,xasset_logrv_mean,0.06275846844690082,market (other assets),False
+30,2021-04,xasset_ret_dispersion,0.0026269317595675567,market (other assets),False
+30,2021-04,xasset_logrv_dispersion,-0.0,market (other assets),False
+30,2021-04,log_rv_5m,-0.0,"own vol, recent windows",False
+30,2021-04,log_rv_15m,0.0028002261959164353,"own vol, recent windows",False
+30,2021-04,log_rv_30m,0.0,"own vol, recent windows",False
+30,2021-04,log_rv_60m,0.04590037086236493,"own vol, recent windows",False
+30,2021-04,log_rv5m_lag1d,0.0,multi-day vol memory,False
+30,2021-04,log_rv15m_lag1d,0.0,multi-day vol memory,False
+30,2021-04,log_rv30m_lag1d,0.0004371325067561878,multi-day vol memory,False
+30,2021-04,log_rv_day_rate,0.08880178489000286,"own vol, session to date",False
+30,2021-04,log_range_5m,-0.0,"own vol, recent windows",False
+30,2021-04,log_range_15m,0.008035644808653779,"own vol, recent windows",False
+30,2021-04,log_range_30m,0.022751192144034864,"own vol, recent windows",False
+30,2021-04,log_rv_tod_ratio_5m,-0.0,vol vs time-of-day norm,False
+30,2021-04,log_rv_tod_ratio_15m,0.0014630936449702022,vol vs time-of-day norm,False
+30,2021-04,log_rv_tod_ratio_30m,0.003187739363107551,vol vs time-of-day norm,False
+30,2021-04,xasset_logrv_mean_x_session,-0.0,market (other assets),False
+30,2021-04,log1p_ticks_sum_5m,0.011713871720602597,trading activity,False
+30,2021-04,log1p_ticks_sum_15m,0.015937129469130257,trading activity,False
+30,2021-04,log1p_ticks_sum_30m,0.02945028116366788,trading activity,False
+30,2021-04,log1p_volume_sum_5m,0.0,trading activity,False
+30,2021-04,log1p_volume_sum_15m,0.0,trading activity,False
+30,2021-04,log1p_volume_sum_30m,0.0,trading activity,False
+30,2021-04,log1p_value_sum_5m,-0.0,trading activity,False
+30,2021-04,log1p_value_sum_15m,0.0,trading activity,False
+30,2021-04,log1p_value_sum_30m,0.0,trading activity,False
+30,2021-04,log_volume_tod_ratio,0.002008014869796326,trading activity,False
+30,2021-04,log1p_avg_trade_size_mean_5m,0.0,trading activity,False
+30,2021-04,log1p_avg_trade_size_mean_15m,0.0,trading activity,False
+30,2021-04,log1p_avg_trade_size_mean_30m,-0.0,trading activity,False
+30,2021-04,log_spread,0.0012957984555705955,liquidity / spread,False
+30,2021-04,log_spread_mean_5m,0.0181801698144954,liquidity / spread,False
+30,2021-04,log_spread_mean_15m,0.016058023075364584,liquidity / spread,False
+30,2021-04,log_spread_mean_30m,0.006422454640804325,liquidity / spread,False
+30,2021-04,log_spread_std_5m,-0.0,liquidity / spread,False
+30,2021-04,log_spread_std_15m,0.0,liquidity / spread,False
+30,2021-04,log_spread_std_30m,0.0,liquidity / spread,False
+30,2021-04,log_abs_ret_1m,0.0,"own vol, recent windows",False
+30,2021-04,log_abs_ret_5m,0.0,"own vol, recent windows",False
+30,2021-04,log_abs_ret_15m,0.0,"own vol, recent windows",False
+30,2021-04,log_abs_ret_30m,0.0,"own vol, recent windows",False
+30,2021-04,log_abs_overnight_gap,0.001980263133465248,overnight gap,False
+30,2021-04,neg_ret_5m,-0.0,downside / upside variance,False
+30,2021-04,neg_ret_15m,-0.0050889199941074,downside / upside variance,False
+30,2021-04,neg_ret_30m,-0.02018445192730918,downside / upside variance,False
+30,2021-04,log_rs_pos_15m,-0.0,downside / upside variance,False
+30,2021-04,log_rs_neg_15m,0.0,downside / upside variance,False
+30,2021-04,signed_sv_ratio_15m,-0.0,downside / upside variance,False
+30,2021-04,log_bv_15m,-0.0,"own vol, recent windows",False
+30,2021-04,log_jump_ratio_15m,0.0023898243513101763,jumps,False
+30,2021-04,log_rq_15m,0.0,"own vol, recent windows",False
+30,2021-04,log_rs_pos_30m,0.0,downside / upside variance,False
+30,2021-04,log_rs_neg_30m,0.0030256942974029198,downside / upside variance,False
+30,2021-04,signed_sv_ratio_30m,-0.0,downside / upside variance,False
+30,2021-04,log_bv_30m,-0.0,"own vol, recent windows",False
+30,2021-04,log_jump_ratio_30m,0.005214854808993189,jumps,False
+30,2021-04,log_rq_30m,0.0,"own vol, recent windows",False
+30,2021-04,log_mid_rv_5m,-0.0,"own vol, recent windows",False
+30,2021-04,log_mid_rv_15m,0.0,"own vol, recent windows",False
+30,2021-04,log_mid_rv_30m,0.025528421826131256,"own vol, recent windows",False
+30,2021-04,log_rv_prev_day,0.008469460750900937,multi-day vol memory,False
+30,2021-04,log_rv_5d_mean,0.010581928202086793,multi-day vol memory,False
+30,2021-04,log_rv_20d_mean,0.007967754818037394,multi-day vol memory,False
+30,2021-04,volume_accel_5m__nan,0.0030990281465947426,trading activity,True
+30,2021-04,qa_volume_imbalance__nan,0.0,order-flow imbalance,True
+30,2021-04,qa_volume_imbalance_mean_5m__nan,0.0,order-flow imbalance,True
+30,2021-04,ret1m_autocorr_15m__nan,0.00036794255184071723,higher moments,True
+30,2021-04,spread_zscore_15m__nan,0.0064086794230991204,liquidity / spread,True
+30,2021-04,xasset_ret_mean__nan,-0.0,market (other assets),True
+30,2021-04,log_rv_60m__nan,0.008870747071771547,"own vol, recent windows",True
+30,2021-04,log_rv5m_lag1d__nan,-0.0,multi-day vol memory,True
+30,2021-04,log_rv30m_lag1d__nan,-0.0,multi-day vol memory,True
+30,2021-04,log_rv_tod_ratio_5m__nan,-0.0,vol vs time-of-day norm,True
+30,2021-04,log_rv_tod_ratio_15m__nan,-0.0,vol vs time-of-day norm,True
+30,2021-04,log_rv_tod_ratio_30m__nan,-0.0,vol vs time-of-day norm,True
+30,2021-04,log_volume_tod_ratio__nan,-0.0,trading activity,True
+30,2021-04,log_rv_5d_mean__nan,-0.0,multi-day vol memory,True
+30,2021-04,log_rv_20d_mean__nan,-0.013094195165690641,multi-day vol memory,True
+30,2021-05,minutes_since_open,0.03243186303286005,calendar,False
+30,2021-05,day_of_week,0.0030854256068197487,calendar,False
+30,2021-05,tod_sin,-0.0,calendar,False
+30,2021-05,tod_cos,0.012920847524456333,calendar,False
+30,2021-05,tod_sin2,0.0,calendar,False
+30,2021-05,tod_cos2,0.006604108017987357,calendar,False
+30,2021-05,tod_sin3,-0.0006330850471383604,calendar,False
+30,2021-05,tod_cos3,0.0,calendar,False
+30,2021-05,Trade Stale Indicator,0.000568588245793709,liquidity / spread,False
+30,2021-05,Bid-Ask Stale Indicator,0.00023795494239564806,liquidity / spread,False
+30,2021-05,ret_1m,0.0,signed returns / range position,False
+30,2021-05,ret_5m,-0.0,signed returns / range position,False
+30,2021-05,ret_15m,0.0,signed returns / range position,False
+30,2021-05,ret_30m,0.0,signed returns / range position,False
+30,2021-05,mid_ret_1m,0.0,signed returns / range position,False
+30,2021-05,mid_ret_5m,-0.0,signed returns / range position,False
+30,2021-05,mid_ret_15m,-0.0,signed returns / range position,False
+30,2021-05,dist_from_high_5m,-0.014919701257395555,signed returns / range position,False
+30,2021-05,dist_from_low_5m,0.013241092958264901,signed returns / range position,False
+30,2021-05,dist_from_high_15m,-0.013779922343269808,signed returns / range position,False
+30,2021-05,dist_from_low_15m,0.0,signed returns / range position,False
+30,2021-05,dist_from_high_30m,-0.0,signed returns / range position,False
+30,2021-05,dist_from_low_30m,0.013545062744001723,signed returns / range position,False
+30,2021-05,volume_accel_5m,0.0,trading activity,False
+30,2021-05,volume_accel_15m,0.0,trading activity,False
+30,2021-05,volume_accel_30m,0.0,trading activity,False
+30,2021-05,spread_chg_1m,0.0,liquidity / spread,False
+30,2021-05,spread_chg_5m,0.0,liquidity / spread,False
+30,2021-05,qa_volume_imbalance,-0.0,order-flow imbalance,False
+30,2021-05,qa_ticks_imbalance,-0.0,order-flow imbalance,False
+30,2021-05,qa_volume_imbalance_mean_5m,0.0,order-flow imbalance,False
+30,2021-05,qa_volume_imbalance_mean_15m,0.0,order-flow imbalance,False
+30,2021-05,qa_volume_imbalance_mean_30m,0.00010259889507030921,order-flow imbalance,False
+30,2021-05,qa_ticks_imbalance_mean_5m,-0.0,order-flow imbalance,False
+30,2021-05,qa_ticks_imbalance_mean_15m,0.0,order-flow imbalance,False
+30,2021-05,qa_ticks_imbalance_mean_30m,0.0,order-flow imbalance,False
+30,2021-05,ret1m_autocorr_15m,-0.0,higher moments,False
+30,2021-05,ret1m_autocorr_30m,-0.00019919281199552892,higher moments,False
+30,2021-05,rskew_15m,0.0,higher moments,False
+30,2021-05,rkurt_15m,-0.0,higher moments,False
+30,2021-05,rskew_30m,0.0,higher moments,False
+30,2021-05,rkurt_30m,-0.0,higher moments,False
+30,2021-05,spread_zscore_15m,0.0,liquidity / spread,False
+30,2021-05,spread_zscore_30m,0.0,liquidity / spread,False
+30,2021-05,xasset_ret_mean,-0.005697299065019674,market (other assets),False
+30,2021-05,xasset_logrv_mean,0.06092595135535643,market (other assets),False
+30,2021-05,xasset_ret_dispersion,0.0031062750775916873,market (other assets),False
+30,2021-05,xasset_logrv_dispersion,-0.0014597186721474775,market (other assets),False
+30,2021-05,log_rv_5m,-0.0,"own vol, recent windows",False
+30,2021-05,log_rv_15m,0.004514564287315722,"own vol, recent windows",False
+30,2021-05,log_rv_30m,0.0,"own vol, recent windows",False
+30,2021-05,log_rv_60m,0.051142276599452724,"own vol, recent windows",False
+30,2021-05,log_rv5m_lag1d,0.0,multi-day vol memory,False
+30,2021-05,log_rv15m_lag1d,0.0,multi-day vol memory,False
+30,2021-05,log_rv30m_lag1d,0.0,multi-day vol memory,False
+30,2021-05,log_rv_day_rate,0.08159940054366653,"own vol, session to date",False
+30,2021-05,log_range_5m,-0.0,"own vol, recent windows",False
+30,2021-05,log_range_15m,0.008179543719749896,"own vol, recent windows",False
+30,2021-05,log_range_30m,0.015062309024979953,"own vol, recent windows",False
+30,2021-05,log_rv_tod_ratio_5m,-0.0,vol vs time-of-day norm,False
+30,2021-05,log_rv_tod_ratio_15m,0.0,vol vs time-of-day norm,False
+30,2021-05,log_rv_tod_ratio_30m,0.0,vol vs time-of-day norm,False
+30,2021-05,xasset_logrv_mean_x_session,-0.0,market (other assets),False
+30,2021-05,log1p_ticks_sum_5m,0.012953480277281684,trading activity,False
+30,2021-05,log1p_ticks_sum_15m,0.015947529661798004,trading activity,False
+30,2021-05,log1p_ticks_sum_30m,0.03246596003643012,trading activity,False
+30,2021-05,log1p_volume_sum_5m,0.0,trading activity,False
+30,2021-05,log1p_volume_sum_15m,0.0,trading activity,False
+30,2021-05,log1p_volume_sum_30m,0.0,trading activity,False
+30,2021-05,log1p_value_sum_5m,-0.0,trading activity,False
+30,2021-05,log1p_value_sum_15m,0.0,trading activity,False
+30,2021-05,log1p_value_sum_30m,0.0,trading activity,False
+30,2021-05,log_volume_tod_ratio,0.0010765055646971512,trading activity,False
+30,2021-05,log1p_avg_trade_size_mean_5m,0.0,trading activity,False
+30,2021-05,log1p_avg_trade_size_mean_15m,0.0,trading activity,False
+30,2021-05,log1p_avg_trade_size_mean_30m,-0.0,trading activity,False
+30,2021-05,log_spread,0.0006505076107325594,liquidity / spread,False
+30,2021-05,log_spread_mean_5m,0.01727233719203643,liquidity / spread,False
+30,2021-05,log_spread_mean_15m,0.012898753542575993,liquidity / spread,False
+30,2021-05,log_spread_mean_30m,0.018822355938171435,liquidity / spread,False
+30,2021-05,log_spread_std_5m,-0.0,liquidity / spread,False
+30,2021-05,log_spread_std_15m,0.0,liquidity / spread,False
+30,2021-05,log_spread_std_30m,0.0,liquidity / spread,False
+30,2021-05,log_abs_ret_1m,0.0,"own vol, recent windows",False
+30,2021-05,log_abs_ret_5m,0.0,"own vol, recent windows",False
+30,2021-05,log_abs_ret_15m,0.0,"own vol, recent windows",False
+30,2021-05,log_abs_ret_30m,8.99063847139596e-05,"own vol, recent windows",False
+30,2021-05,log_abs_overnight_gap,0.0,overnight gap,False
+30,2021-05,neg_ret_5m,-0.0,downside / upside variance,False
+30,2021-05,neg_ret_15m,-0.005193802080931315,downside / upside variance,False
+30,2021-05,neg_ret_30m,-0.020939893202931274,downside / upside variance,False
+30,2021-05,log_rs_pos_15m,-0.0,downside / upside variance,False
+30,2021-05,log_rs_neg_15m,0.0,downside / upside variance,False
+30,2021-05,signed_sv_ratio_15m,-0.0,downside / upside variance,False
+30,2021-05,log_bv_15m,-0.0,"own vol, recent windows",False
+30,2021-05,log_jump_ratio_15m,0.0010773751589267372,jumps,False
+30,2021-05,log_rq_15m,0.0,"own vol, recent windows",False
+30,2021-05,log_rs_pos_30m,0.0,downside / upside variance,False
+30,2021-05,log_rs_neg_30m,0.0,downside / upside variance,False
+30,2021-05,signed_sv_ratio_30m,-0.0,downside / upside variance,False
+30,2021-05,log_bv_30m,-0.0,"own vol, recent windows",False
+30,2021-05,log_jump_ratio_30m,0.003409313174403543,jumps,False
+30,2021-05,log_rq_30m,0.0,"own vol, recent windows",False
+30,2021-05,log_mid_rv_5m,-0.0,"own vol, recent windows",False
+30,2021-05,log_mid_rv_15m,0.0,"own vol, recent windows",False
+30,2021-05,log_mid_rv_30m,0.02753881113594481,"own vol, recent windows",False
+30,2021-05,log_rv_prev_day,0.012182788445028736,multi-day vol memory,False
+30,2021-05,log_rv_5d_mean,0.013449038984241681,multi-day vol memory,False
+30,2021-05,log_rv_20d_mean,0.0017051949465367634,multi-day vol memory,False
+30,2021-05,volume_accel_5m__nan,0.004325132378532326,trading activity,True
+30,2021-05,qa_volume_imbalance__nan,0.0,order-flow imbalance,True
+30,2021-05,qa_volume_imbalance_mean_5m__nan,0.0,order-flow imbalance,True
+30,2021-05,ret1m_autocorr_15m__nan,0.0009743532981629566,higher moments,True
+30,2021-05,rskew_15m__nan,0.0,higher moments,True
+30,2021-05,spread_zscore_15m__nan,0.005965006882987442,liquidity / spread,True
+30,2021-05,xasset_ret_mean__nan,-0.0,market (other assets),True
+30,2021-05,log_rv_60m__nan,0.011383173881281886,"own vol, recent windows",True
+30,2021-05,log_rv5m_lag1d__nan,0.0,multi-day vol memory,True
+30,2021-05,log_rv15m_lag1d__nan,0.0,multi-day vol memory,True
+30,2021-05,log_rv30m_lag1d__nan,0.0,multi-day vol memory,True
+30,2021-05,log_rv_tod_ratio_5m__nan,0.0,vol vs time-of-day norm,True
+30,2021-05,log_rv_tod_ratio_15m__nan,0.0,vol vs time-of-day norm,True
+30,2021-05,log_rv_tod_ratio_30m__nan,0.0,vol vs time-of-day norm,True
+30,2021-05,log_volume_tod_ratio__nan,0.0,trading activity,True
+30,2021-05,log_abs_overnight_gap__nan,0.0,overnight gap,True
+30,2021-05,log_rv_5d_mean__nan,-0.0,multi-day vol memory,True
+30,2021-05,log_rv_20d_mean__nan,-0.006793634310354165,multi-day vol memory,True
+30,2021-06,minutes_since_open,0.036993768393833434,calendar,False
+30,2021-06,day_of_week,0.00019652213179015832,calendar,False
+30,2021-06,tod_sin,-0.0,calendar,False
+30,2021-06,tod_cos,0.011411985542594132,calendar,False
+30,2021-06,tod_sin2,0.0,calendar,False
+30,2021-06,tod_cos2,0.003461126805243469,calendar,False
+30,2021-06,tod_sin3,-0.00038713808131500153,calendar,False
+30,2021-06,tod_cos3,0.0,calendar,False
+30,2021-06,Trade Stale Indicator,0.0,liquidity / spread,False
+30,2021-06,Bid-Ask Stale Indicator,0.0,liquidity / spread,False
+30,2021-06,ret_1m,0.0,signed returns / range position,False
+30,2021-06,ret_5m,-0.0,signed returns / range position,False
+30,2021-06,ret_15m,0.0,signed returns / range position,False
+30,2021-06,ret_30m,0.0,signed returns / range position,False
+30,2021-06,mid_ret_1m,0.0,signed returns / range position,False
+30,2021-06,mid_ret_5m,-0.0,signed returns / range position,False
+30,2021-06,mid_ret_15m,-0.0,signed returns / range position,False
+30,2021-06,dist_from_high_5m,-0.013990588773337753,signed returns / range position,False
+30,2021-06,dist_from_low_5m,0.012557102195196216,signed returns / range position,False
+30,2021-06,dist_from_high_15m,-0.013736277660073827,signed returns / range position,False
+30,2021-06,dist_from_low_15m,0.0006052995968771553,signed returns / range position,False
+30,2021-06,dist_from_high_30m,-0.00231338958370637,signed returns / range position,False
+30,2021-06,dist_from_low_30m,0.012126635697237166,signed returns / range position,False
+30,2021-06,volume_accel_5m,0.0,trading activity,False
+30,2021-06,volume_accel_15m,0.0,trading activity,False
+30,2021-06,volume_accel_30m,0.0,trading activity,False
+30,2021-06,spread_chg_1m,0.0,liquidity / spread,False
+30,2021-06,spread_chg_5m,0.0,liquidity / spread,False
+30,2021-06,qa_volume_imbalance,-0.0,order-flow imbalance,False
+30,2021-06,qa_ticks_imbalance,-0.0,order-flow imbalance,False
+30,2021-06,qa_volume_imbalance_mean_5m,0.0,order-flow imbalance,False
+30,2021-06,qa_volume_imbalance_mean_15m,0.0,order-flow imbalance,False
+30,2021-06,qa_volume_imbalance_mean_30m,0.001334175021825062,order-flow imbalance,False
+30,2021-06,qa_ticks_imbalance_mean_5m,0.0,order-flow imbalance,False
+30,2021-06,qa_ticks_imbalance_mean_15m,0.0,order-flow imbalance,False
+30,2021-06,qa_ticks_imbalance_mean_30m,0.0,order-flow imbalance,False
+30,2021-06,ret1m_autocorr_15m,-0.0,higher moments,False
+30,2021-06,ret1m_autocorr_30m,-0.0,higher moments,False
+30,2021-06,rskew_15m,0.0,higher moments,False
+30,2021-06,rkurt_15m,-0.0,higher moments,False
+30,2021-06,rskew_30m,0.0,higher moments,False
+30,2021-06,rkurt_30m,-0.0,higher moments,False
+30,2021-06,spread_zscore_15m,0.0,liquidity / spread,False
+30,2021-06,spread_zscore_30m,0.0,liquidity / spread,False
+30,2021-06,xasset_ret_mean,-0.005018585780221257,market (other assets),False
+30,2021-06,xasset_logrv_mean,0.06312374793302862,market (other assets),False
+30,2021-06,xasset_ret_dispersion,0.0032471431441876237,market (other assets),False
+30,2021-06,xasset_logrv_dispersion,-0.0006909411986030555,market (other assets),False
+30,2021-06,log_rv_5m,0.0,"own vol, recent windows",False
+30,2021-06,log_rv_15m,0.004633346584624945,"own vol, recent windows",False
+30,2021-06,log_rv_30m,0.0015283969637555955,"own vol, recent windows",False
+30,2021-06,log_rv_60m,0.05329648089758277,"own vol, recent windows",False
+30,2021-06,log_rv5m_lag1d,0.0,multi-day vol memory,False
+30,2021-06,log_rv15m_lag1d,0.0,multi-day vol memory,False
+30,2021-06,log_rv30m_lag1d,0.0,multi-day vol memory,False
+30,2021-06,log_rv_day_rate,0.08347868822354658,"own vol, session to date",False
+30,2021-06,log_range_5m,0.0,"own vol, recent windows",False
+30,2021-06,log_range_15m,0.009646262627058904,"own vol, recent windows",False
+30,2021-06,log_range_30m,0.016156455269422453,"own vol, recent windows",False
+30,2021-06,log_rv_tod_ratio_5m,-0.0,vol vs time-of-day norm,False
+30,2021-06,log_rv_tod_ratio_15m,0.0,vol vs time-of-day norm,False
+30,2021-06,log_rv_tod_ratio_30m,0.0,vol vs time-of-day norm,False
+30,2021-06,xasset_logrv_mean_x_session,-0.0,market (other assets),False
+30,2021-06,log1p_ticks_sum_5m,0.011976742308033217,trading activity,False
+30,2021-06,log1p_ticks_sum_15m,0.012402205158698679,trading activity,False
+30,2021-06,log1p_ticks_sum_30m,0.03218903725842078,trading activity,False
+30,2021-06,log1p_volume_sum_5m,0.0,trading activity,False
+30,2021-06,log1p_volume_sum_15m,0.0,trading activity,False
+30,2021-06,log1p_volume_sum_30m,0.0,trading activity,False
+30,2021-06,log1p_value_sum_5m,-0.0,trading activity,False
+30,2021-06,log1p_value_sum_15m,0.0,trading activity,False
+30,2021-06,log1p_value_sum_30m,0.0,trading activity,False
+30,2021-06,log_volume_tod_ratio,0.001188607453775311,trading activity,False
+30,2021-06,log1p_avg_trade_size_mean_5m,0.0,trading activity,False
+30,2021-06,log1p_avg_trade_size_mean_15m,-0.0,trading activity,False
+30,2021-06,log1p_avg_trade_size_mean_30m,-0.0007612897788362365,trading activity,False
+30,2021-06,log_spread,0.0005036712107305932,liquidity / spread,False
+30,2021-06,log_spread_mean_5m,0.016750977539635042,liquidity / spread,False
+30,2021-06,log_spread_mean_15m,0.013372418063261188,liquidity / spread,False
+30,2021-06,log_spread_mean_30m,0.017063981702300748,liquidity / spread,False
+30,2021-06,log_spread_std_5m,-0.0,liquidity / spread,False
+30,2021-06,log_spread_std_15m,0.0,liquidity / spread,False
+30,2021-06,log_spread_std_30m,0.0,liquidity / spread,False
+30,2021-06,log_abs_ret_1m,0.0,"own vol, recent windows",False
+30,2021-06,log_abs_ret_5m,0.0,"own vol, recent windows",False
+30,2021-06,log_abs_ret_15m,0.0,"own vol, recent windows",False
+30,2021-06,log_abs_ret_30m,1.8262188404863537e-05,"own vol, recent windows",False
+30,2021-06,log_abs_overnight_gap,0.0009850666761003002,overnight gap,False
+30,2021-06,neg_ret_5m,-0.0,downside / upside variance,False
+30,2021-06,neg_ret_15m,-0.002434202195398707,downside / upside variance,False
+30,2021-06,neg_ret_30m,-0.01710948331475961,downside / upside variance,False
+30,2021-06,log_rs_pos_15m,-0.0,downside / upside variance,False
+30,2021-06,log_rs_neg_15m,0.0,downside / upside variance,False
+30,2021-06,signed_sv_ratio_15m,-0.0,downside / upside variance,False
+30,2021-06,log_bv_15m,-0.0,"own vol, recent windows",False
+30,2021-06,log_jump_ratio_15m,0.0,jumps,False
+30,2021-06,log_rq_15m,0.0,"own vol, recent windows",False
+30,2021-06,log_rs_pos_30m,0.0,downside / upside variance,False
+30,2021-06,log_rs_neg_30m,0.0030895805769885986,downside / upside variance,False
+30,2021-06,signed_sv_ratio_30m,-0.0,downside / upside variance,False
+30,2021-06,log_bv_30m,-0.0,"own vol, recent windows",False
+30,2021-06,log_jump_ratio_30m,0.0,jumps,False
+30,2021-06,log_rq_30m,0.0,"own vol, recent windows",False
+30,2021-06,log_mid_rv_5m,-0.0,"own vol, recent windows",False
+30,2021-06,log_mid_rv_15m,0.0,"own vol, recent windows",False
+30,2021-06,log_mid_rv_30m,0.021195795545457485,"own vol, recent windows",False
+30,2021-06,log_rv_prev_day,0.013946353590041873,multi-day vol memory,False
+30,2021-06,log_rv_5d_mean,0.014101165974185502,multi-day vol memory,False
+30,2021-06,log_rv_20d_mean,0.000824052608680846,multi-day vol memory,False
+30,2021-06,volume_accel_5m__nan,0.0038382873863190676,trading activity,True
+30,2021-06,qa_volume_imbalance__nan,0.0,order-flow imbalance,True
+30,2021-06,qa_volume_imbalance_mean_5m__nan,0.0,order-flow imbalance,True
+30,2021-06,ret1m_autocorr_15m__nan,0.0,higher moments,True
+30,2021-06,rskew_15m__nan,0.0,higher moments,True
+30,2021-06,spread_zscore_15m__nan,0.005741982514235323,liquidity / spread,True
+30,2021-06,xasset_ret_mean__nan,-0.0,market (other assets),True
+30,2021-06,log_rv_60m__nan,0.013543448288831113,"own vol, recent windows",True
+30,2021-06,log_rv5m_lag1d__nan,0.0,multi-day vol memory,True
+30,2021-06,log_rv15m_lag1d__nan,0.0,multi-day vol memory,True
+30,2021-06,log_rv30m_lag1d__nan,0.0,multi-day vol memory,True
+30,2021-06,log_rv_tod_ratio_5m__nan,0.0,vol vs time-of-day norm,True
+30,2021-06,log_rv_tod_ratio_15m__nan,0.0,vol vs time-of-day norm,True
+30,2021-06,log_rv_tod_ratio_30m__nan,0.0,vol vs time-of-day norm,True
+30,2021-06,log_volume_tod_ratio__nan,0.0,trading activity,True
+30,2021-06,log_abs_overnight_gap__nan,0.0,overnight gap,True
+30,2021-06,log_rv_5d_mean__nan,-0.0,multi-day vol memory,True
+30,2021-06,log_rv_20d_mean__nan,-0.004240685020335161,multi-day vol memory,True

@@ -1,0 +1,81 @@
+{
+  "v8_commit": "a4fc4661e91e0067e14a608c58295bcd3171294596538ae26b198794a729e69b",
+  "runner": "run_adaboost_v8.py",
+  "runner_sha256": "31b8256412d2d6880625cafec8654ed01ca546cf76e9969d7fa0211234cbc993",
+  "dataset": {
+    "release": "dataset-v4",
+    "bytes": 499689618,
+    "sha256": "6614b62020703c81fd4dfd2933a1270a12866a38405398527fa072cea9b68b0e",
+    "rows": 873103,
+    "columns": 184,
+    "lockbox_touched": false
+  },
+  "train_end_month": 2,
+  "validation_month": "2021-03",
+  "horizons": [
+    5,
+    15,
+    30
+  ],
+  "requested_assets": [
+    "ABR",
+    "AMZN",
+    "ASML",
+    "BA",
+    "COIN",
+    "GS",
+    "NET",
+    "NFLX",
+    "NIO",
+    "NKE",
+    "NVDA",
+    "TGP",
+    "TSLA",
+    "UAL",
+    "UBS",
+    "USX",
+    "ZNGA"
+  ],
+  "assets_in_pooled_output": 16,
+  "asset_threads": 4,
+  "parallel_backend": "concurrent.futures.ThreadPoolExecutor",
+  "model": {
+    "type": "AdaBoostClassifier",
+    "base_estimator": "DecisionTreeClassifier(max_depth=1)",
+    "n_estimators": 50,
+    "learning_rate": 0.05,
+    "random_state": 42
+  },
+  "results_rows": 192,
+  "pooled_rows": 317626,
+  "pooled_metrics": {
+    "5": {
+      "n": 106062,
+      "pr_auc": 0.4566316927851821,
+      "recall": 0.0,
+      "precision": 0.0,
+      "brier": 0.10385612014320185
+    },
+    "15": {
+      "n": 105902,
+      "pr_auc": 0.6334817648826638,
+      "recall": 0.17017532425210194,
+      "precision": 0.8455310880829016,
+      "brier": 0.09390402375109767
+    },
+    "30": {
+      "n": 105662,
+      "pr_auc": 0.6765823524761182,
+      "recall": 0.19036638483218038,
+      "precision": 0.8540229885057471,
+      "brier": 0.09203342078447743
+    }
+  },
+  "versions": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "pandas": "3.0.2",
+    "sklearn": "1.9.0"
+  },
+  "elapsed_seconds": 114.45855493913405,
+  "completed_at": "2026-12-09 00:46:12 EST"
+}

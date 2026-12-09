@@ -1,0 +1,2 @@
+STARTED 2026-12-08 23:03 EST: July 2021 scoring (tuning/july_eval.py), commit bb43bc3023789b9922ad69588f71f2c14b990ff0ae3c109ed388d2447f3b9943, pre-registration sha256 9f431903bd7a8211695153922b5509329058725745b3f72f86c7532c620a22b9. Without a COMPLETED line below, the scoring stopped after July may have been read: do not rerun it without a team decision.
+COMPLETED 2026-12-08 23:03 EST: tuning/results/final_eval_july_*.csv written.

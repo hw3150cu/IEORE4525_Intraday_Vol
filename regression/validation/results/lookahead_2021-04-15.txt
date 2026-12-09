@@ -1,0 +1,5 @@
+cut 2021-04-15 12:00:00: 17 assets
+  cleaned panels: 392,003 asset-minutes compared
+  intraday features: 392,003 asset-minutes compared
+  cross-asset features: 392,003 asset-minutes compared
+PASS: nothing at or before the cut changed; no look-ahead in cleaning or features

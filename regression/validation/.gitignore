@@ -1,0 +1,3 @@
+# Large, regenerable outputs (rerun validate_regression.py / feature_diagnostics.py)
+results/validation_predictions.parquet
+results/diagnostics_lasso/signal_map.csv

@@ -1,0 +1,8 @@
+feature_set,n_columns,n_clusters,n_multi_member_clusters,n_singleton_clusters,matrix_rank,matrix_rank_complete_rows,n_complete_rows,effective_spectral_rank
+raw_98,98,68,15,53,89,89,142014,33.64
+log_replaced_101,101,77,17,60,101,91,142014,32.28
+log_ols_basis_91,91,69,15,54,91,91,142014,31.76
+combined_151,151,88,29,59,142,132,142014,34.54
+log_plus_decomp_123,123,89,18,71,123,109,103559,32.87
+log_plus_decomp_ols_109,109,78,15,63,109,109,103559,30.92
+combined_all_173,173,100,30,70,164,150,103559,35.55

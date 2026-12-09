@@ -1,0 +1,95 @@
+{
+ "purpose": "Settings of the Section 9 July evaluation, fixed before July 2021 is opened.",
+ "blend_rule": "equal_avg_3",
+ "blend_weights": {
+  "w4": 0.3333333333333333,
+  "w3": 0.3333333333333333,
+  "lasso": 0.3333333333333333
+ },
+ "models": {
+  "baseline": "Historical baseline",
+  "lasso": "Lasso (linear-v0/v1)",
+  "w3": "Wave 3 XGBoost (models-v1)",
+  "w4": "Wave 4 XGBoost (models-v2)",
+  "blend3": "Equal-Weight Blend-3"
+ },
+ "dm_pairs": [
+  [
+   "blend3",
+   "lasso"
+  ],
+  [
+   "blend3",
+   "w4"
+  ],
+  [
+   "blend3",
+   "w3"
+  ],
+  [
+   "w4",
+   "lasso"
+  ],
+  [
+   "w3",
+   "lasso"
+  ],
+  [
+   "w4",
+   "w3"
+  ],
+  [
+   "lasso",
+   "baseline"
+  ],
+  [
+   "w3",
+   "baseline"
+  ],
+  [
+   "w4",
+   "baseline"
+  ],
+  [
+   "blend3",
+   "baseline"
+  ]
+ ],
+ "classification": {
+  "label": "rv_h{H} >= the asset's 90th percentile on the training months (target-valid rows, 30-minute embargo), as in Sections 4.2 and 5.3",
+  "baseline_score": "rv_{H}m / threshold, flagged at >= 1",
+  "model_probability": "P(y >= log(threshold + 1e-5)) under N(forecast, sigma^2), flagged at p >= 0.5",
+  "sigma_rule": "pooled RMSE of the model's published March-June forecasts, all 17 assets",
+  "sigma": {
+   "5": {
+    "lasso": 0.8281951598208726,
+    "w3": 0.832758751847969,
+    "w4": 0.8257699745480843,
+    "blend3": 0.8247438240116967
+   },
+   "15": {
+    "lasso": 0.38528336056019663,
+    "w3": 0.38694751326228116,
+    "w4": 0.38481639514519367,
+    "blend3": 0.3833677265234839
+   },
+   "30": {
+    "lasso": 0.26048373803619007,
+    "w3": 0.26118470574519465,
+    "w4": 0.2608260840899779,
+    "blend3": 0.25865326431648505
+   }
+  }
+ },
+ "source_forecasts_sha256": {
+  "lasso_v4_h5_val_mar_jun.parquet": "a1924e76c57fca070deee3960c2fbd701b48c2d6a493725e832a64dec816489b",
+  "xgb_v1_h5_val_mar_jun.parquet": "adb6c86e7d7b2b3e57933b2347ae73f5c0842efa23549740cb557759963154bb",
+  "xgb_v2_h5_val_mar_jun.parquet": "2f0ef4eea23326993eff7dc95b8821911e0efcdbcee99b393b49aa43c97ac2ac",
+  "lasso_v4_h15_val_mar_jun.parquet": "6f91cad6701e7ee1829addb20f4385571f23fe4ec04e34ade9ae1c76d3cca132",
+  "xgb_v1_h15_val_mar_jun.parquet": "5d21dbdadf56c69e08024f80857886619ad934c452cec4e48801fe6ca0b4073e",
+  "xgb_v2_h15_val_mar_jun.parquet": "f6a6fe23b297e3e9360a74b06a2b719e643b42a300200fecbb8d27b4ef2ea499",
+  "lasso_v4_h30_val_mar_jun.parquet": "be9b4fab4f81acb0bf47fc425da7ec02ef63fa62e3c9f54cf2e39bed1cd90b62",
+  "xgb_v1_h30_val_mar_jun.parquet": "f680a50c480fca6b07b8627c9ff9400f5324df7dd147f91a1d90bdc477f8f2b4",
+  "xgb_v2_h30_val_mar_jun.parquet": "8929aecd72ba096f5359342f106589915213b0420812c108732edeb9d2535b28"
+ }
+}

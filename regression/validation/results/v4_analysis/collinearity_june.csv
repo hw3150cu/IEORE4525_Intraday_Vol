@@ -1,0 +1,4 @@
+H,columns,features,flags,rank_all,rank_features,cond_features,pairs_09,pairs_099,vif_max,vif_gt10,vif_top
+5,146,109,37,145,109,53511.8222611629,17,0,866.9136121316008,47,"log1p_volume_sum_15m (867), log1p_volume_sum_5m (797), log1p_volume_sum_30m (683), log_rv_30m (529), log1p_value_sum_15m (498), log1p_value_sum_5m (457)"
+15,136,109,27,136,109,60833.07052531986,18,0,924.0971342501583,48,"log1p_volume_sum_5m (924), log1p_volume_sum_15m (923), log1p_volume_sum_30m (709), log1p_value_sum_15m (543), log1p_value_sum_5m (536), log_rv_30m (531)"
+30,127,109,18,127,109,113465.91062003915,26,0,1537.7940164151764,52,"log1p_volume_sum_15m (1538), log1p_volume_sum_30m (1303), log1p_value_sum_15m (1238), log1p_value_sum_30m (983), log1p_volume_sum_5m (860), log_rv_30m (617)"

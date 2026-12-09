@@ -1,0 +1,5 @@
+studies/
+predictions/
+*.db
+*.db-journal
+*.pkl

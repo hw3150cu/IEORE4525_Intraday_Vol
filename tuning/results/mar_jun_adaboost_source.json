@@ -1,0 +1,106 @@
+{
+ "script": "tuning/score_adaboost.py",
+ "commit": "9d6a8f204c2540bad90f6d691dbdd7358f908a1ccc960323ffef3ea388242bb9",
+ "tracked_changes": [],
+ "clean": true,
+ "lockbox_touched": false,
+ "adaboost": {
+  "file": "adaboost_mar_jun.parquet",
+  "bytes": 1866264,
+  "sha256": "2f771f5d844a238d61e2995d741379d9ba8fb3cef32dfac67335d929ab8bc674"
+ },
+ "dataset": {
+  "file": "feature_dataset_all.parquet",
+  "bytes": 499689618,
+  "sha256": "6614b62020703c81fd4dfd2933a1270a12866a38405398527fa072cea9b68b0e",
+  "rows_by_month": {
+   "2021-01": 69989,
+   "2021-02": 118864,
+   "2021-03": 143888,
+   "2021-04": 136459,
+   "2021-05": 132940,
+   "2021-06": 143888
+  },
+  "assets": 17
+ },
+ "prereg": {
+  "file": "tuning/results/july_eval_prereg.json",
+  "sha256": "9f431903bd7a8211695153922b5509329058725745b3f72f86c7532c620a22b9"
+ },
+ "forecasts_sha256": {
+  "lasso_v4_h5_val_mar_jun.parquet": "a1924e76c57fca070deee3960c2fbd701b48c2d6a493725e832a64dec816489b",
+  "xgb_v1_h5_val_mar_jun.parquet": "adb6c86e7d7b2b3e57933b2347ae73f5c0842efa23549740cb557759963154bb",
+  "xgb_v2_h5_val_mar_jun.parquet": "2f0ef4eea23326993eff7dc95b8821911e0efcdbcee99b393b49aa43c97ac2ac",
+  "lasso_v4_h15_val_mar_jun.parquet": "6f91cad6701e7ee1829addb20f4385571f23fe4ec04e34ade9ae1c76d3cca132",
+  "xgb_v1_h15_val_mar_jun.parquet": "5d21dbdadf56c69e08024f80857886619ad934c452cec4e48801fe6ca0b4073e",
+  "xgb_v2_h15_val_mar_jun.parquet": "f6a6fe23b297e3e9360a74b06a2b719e643b42a300200fecbb8d27b4ef2ea499",
+  "lasso_v4_h30_val_mar_jun.parquet": "be9b4fab4f81acb0bf47fc425da7ec02ef63fa62e3c9f54cf2e39bed1cd90b62",
+  "xgb_v1_h30_val_mar_jun.parquet": "f680a50c480fca6b07b8627c9ff9400f5324df7dd147f91a1d90bdc477f8f2b4",
+  "xgb_v2_h30_val_mar_jun.parquet": "8929aecd72ba096f5359342f106589915213b0420812c108732edeb9d2535b28"
+ },
+ "coverage": {
+  "5": {
+   "months": [
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06"
+   ],
+   "months_present": [
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06"
+   ],
+   "missing_months": [],
+   "adaboost_input_rows": 402938,
+   "canonical_labelled_rows": 537972,
+   "matched_rows": 402938,
+   "unmatched_adaboost_rows": 0,
+   "coverage_frac": 0.7489943714542764,
+   "matched_rows_scope": "adaboost_matched_subset"
+  },
+  "15": {
+   "months": [
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06"
+   ],
+   "months_present": [
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06"
+   ],
+   "missing_months": [],
+   "adaboost_input_rows": 402278,
+   "canonical_labelled_rows": 509732,
+   "matched_rows": 402278,
+   "unmatched_adaboost_rows": 0,
+   "coverage_frac": 0.7891951064480943,
+   "matched_rows_scope": "adaboost_matched_subset"
+  },
+  "30": {
+   "months": [
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06"
+   ],
+   "months_present": [
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06"
+   ],
+   "missing_months": [],
+   "adaboost_input_rows": 401288,
+   "canonical_labelled_rows": 467372,
+   "matched_rows": 401288,
+   "unmatched_adaboost_rows": 0,
+   "coverage_frac": 0.8586051368075109,
+   "matched_rows_scope": "adaboost_matched_subset"
+  }
+ }
+}

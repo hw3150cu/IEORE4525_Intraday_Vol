@@ -1,0 +1,2 @@
+STARTED 2026-12-08 22:35 EST on worker-2: Wave 3 XGBoost H=15, July 2021 pass, commit bb43bc3023789b9922ad69588f71f2c14b990ff0ae3c109ed388d2447f3b9943, seeds [42, 137, 2026, 777, 9999], settings chosen for 2021-06. Without a COMPLETED line below, the pass stopped after July may have been read: do not rerun it without a team decision.
+COMPLETED 2026-12-08 23:01 EST: xgb_v1_h15_july.parquet written.

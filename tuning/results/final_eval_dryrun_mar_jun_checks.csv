@@ -1,0 +1,28 @@
+check,H,ours,committed,ok
+Blend-3 Eq-17 R2,5,0.4502394002363818,0.4502393932448276,True
+Blend-3 pooled R2,5,0.46523123722496373,0.4652312138590267,True
+Blend-3 Eq-17 RMSE,5,0.6349699834468014,0.6349699834468014,True
+Blend-3 vs Lasso Eq-17 DM t,5,6.66,6.66,True
+Blend-3 vs Wave 4 Eq-17 DM t,5,0.63,0.63,True
+baseline classification n,5,537972.0,537972.0,True
+baseline classification pr_auc,5,0.398619230348494,0.398619230348494,True
+baseline classification recall,5,0.45357271310394437,0.4535727131039443,True
+baseline classification precision,5,0.40584102124007726,0.4058410212400772,True
+Blend-3 Eq-17 R2,15,0.40335081513575943,0.403350811945119,True
+Blend-3 pooled R2,15,0.43175603180739086,0.4317560198733547,True
+Blend-3 Eq-17 RMSE,15,0.33256993481183117,0.3325699348118311,True
+Blend-3 vs Lasso Eq-17 DM t,15,5.3,5.3,True
+Blend-3 vs Wave 4 Eq-17 DM t,15,3.6,3.6,True
+baseline classification n,15,509732.0,509732.0,True
+baseline classification pr_auc,15,0.5387332661826877,0.5387332661826878,True
+baseline classification recall,15,0.6343518632143004,0.6343518632143004,True
+baseline classification precision,15,0.454993545358526,0.454993545358526,True
+Blend-3 Eq-17 R2,30,0.4124933457754164,0.4124933462665783,True
+Blend-3 pooled R2,30,0.42054486726416285,0.4205448671138971,True
+Blend-3 Eq-17 RMSE,30,0.24859136558209247,0.2485913655820924,True
+Blend-3 vs Lasso Eq-17 DM t,30,3.81,3.81,True
+Blend-3 vs Wave 4 Eq-17 DM t,30,4.87,4.87,True
+baseline classification n,30,467372.0,467372.0,True
+baseline classification pr_auc,30,0.5813184653542707,0.5813184653542706,True
+baseline classification recall,30,0.7247916783177675,0.7247916783177675,True
+baseline classification precision,30,0.4084462653640088,0.4084462653640088,True

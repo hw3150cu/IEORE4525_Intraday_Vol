@@ -1,0 +1,4 @@
+H,columns,unstable (0.1-0.9),stable in (>=0.9),stable out (<=0.1),unstable that sit in a |rho|>0.9 cluster
+5,109,38,25,10,3
+15,98,23,50,0,6
+30,87,8,65,0,6

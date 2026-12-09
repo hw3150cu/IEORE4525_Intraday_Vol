@@ -1,0 +1,32 @@
+{
+  "release": "dataset-v4",
+  "rows": 746028,
+  "first_month": "2021-01",
+  "last_month": "2021-06",
+  "feature_list_check": null,
+  "solver": "sklearn gram CD",
+  "rows_and_targets_identical_to_v3": true,
+  "grid_edges_attempt_0": {
+    "pooled/lasso": "lower"
+  },
+  "grid_edges_attempt_1": {},
+  "chosen": "within/lasso",
+  "minutes": 35.9,
+  "lasso_convergence": {
+    "per_asset": {
+      "fits": 8547,
+      "hit_sweep_cap": 1249,
+      "largest_lambda_hitting_cap": 0.0003162277660168
+    },
+    "pooled": {
+      "fits": 675,
+      "hit_sweep_cap": 74,
+      "largest_lambda_hitting_cap": 6.8129206905796085e-06
+    },
+    "within": {
+      "fits": 555,
+      "hit_sweep_cap": 4,
+      "largest_lambda_hitting_cap": 4.641588833612782e-06
+    }
+  }
+}

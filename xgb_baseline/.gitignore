@@ -1,0 +1,4 @@
+.idea/
+models/
+results/*_predictions.parquet
+results/**/holdout_2021-07_*

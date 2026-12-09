@@ -1,0 +1,5 @@
+compiled_report.md
+*.pdf
+!IEOR4525_Final_Report.pdf
+*.docx
+!archive/*.docx

@@ -1,0 +1,9 @@
+H,kept,duplicate,r
+5,l_ticks_30m__nan,qa_volume_imbalance_mean_30m__nan,1.0000000000187181
+5,lrv_15m__nan,ret_15m__nan,1.0000000000146465
+5,lrv_30m__nan,l_absret_30m__nan,1.0000000000164708
+5,lrange_15m__nan,dist_from_high_15m__nan,1.0000000000054627
+5,lrange_30m__nan,dist_from_high_30m__nan,1.000000000010979
+15,l_ticks_30m__nan,qa_volume_imbalance_mean_30m__nan,1.0000000000036913
+15,lrv_30m__nan,l_absret_30m__nan,1.0000000000138767
+15,lrange_30m__nan,dist_from_high_30m__nan,0.999999999990978

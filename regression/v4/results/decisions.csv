@@ -1,0 +1,5 @@
+decision,challenger,incumbent,gain,months_better,replaces
+D1,within/lasso,within/ols,0.0026460489283659516,3,True
+D1,within/ridge,within/lasso,-0.006171025698413768,1,False
+D2,per_asset/lasso,within/lasso,-0.015810950256349876,0,False
+D2,pooled/lasso,within/lasso,-0.005852321023836093,1,False

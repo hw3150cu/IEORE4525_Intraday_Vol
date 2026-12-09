@@ -1,0 +1,415 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,enumitem,caption,float}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\RV}{\mathrm{RV}}
+\emergencystretch=3em
+
+\title{\vspace{-1.2cm}Validation, Feature Importance and Signal Decay of the \texttt{dataset-v4} Lasso\\[2pt]\large IEOR 4525 Final Project --- Forecasting Intraday Volatility}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.4cm}
+
+\section{Objective and summary}
+This note studies the regression model the team chose on \texttt{dataset-v4} (Section 5 of the report). That model is the Lasso in pipeline (iii): pooled over assets with asset effects, on the team's 109-column \texttt{LINEAR\_BASIS}. The note asks three questions.
+\begin{enumerate}
+\item Is the design fit for a linear model, and are its forecasts well behaved?
+\item Which feature families carry the forecast?
+\item How fast does the information go stale, and where in the day does it matter?
+\end{enumerate}
+It replaces the earlier \texttt{dataset-v3} version of this note, which is kept in the git history (commit \texttt{774810a}). Section 5.4 of the team report is a shorter version of the same analysis.
+
+\textbf{Summary.}
+\begin{itemize}
+\item \textbf{Eligibility.}
+\begin{itemize}
+\item There is no look-ahead.
+\item The 109 features are linearly independent, but strongly collinear (VIF up to 1{,}538).
+\item The forecasts are well calibrated and stable across months.
+\item The one systematic error is the daily level: the model under-predicts on turbulent days and over-predicts on calm ones.
+\end{itemize}
+\item \textbf{Importance.}
+\begin{itemize}
+\item Seven of 14 economic families carry all the unique information, and their value grows with the horizon.
+\item Five families add nothing.
+\item Of the 28 columns that \texttt{dataset-v4} constructed, only two add measurable value.
+\end{itemize}
+\item \textbf{Signal decay.}
+\begin{itemize}
+\item Single features keep 71--87\% of their rank IC after an hour.
+\item The model's edge over the baseline decays much faster: at $H=15$ it keeps 55\% of its $R^2$ with 30-minute-old inputs.
+\end{itemize}
+\end{itemize}
+
+\section{Data, model and checks}
+\textbf{Data.}
+\begin{itemize}
+\item Release \texttt{dataset-v4}: the \texttt{dataset-v3} rows and columns, plus 75 constructed columns. 17 assets, one-minute bars, regular hours, January--June 2021.
+\item July is the lockbox and is never loaded.
+\item The target is $y_{t,H}=\log(\RV_{t,H}+10^{-5})$ for $H\in\{5,15,30\}$.
+\end{itemize}
+
+\textbf{Model.} We do not re-tune anything. Each monthly fold of the expanding walk-forward (March--June, 30-minute embargo) is rebuilt with the run's own \texttt{v4\_lib.fit\_design}, which does, on the fold's training rows only:
+\begin{enumerate}
+\item winsorizing at the 0.5\% and 99.5\% quantiles;
+\item a missing-value indicator for each distinct missing pattern, de-duplicated across all columns;
+\item demeaning by asset;
+\item standardizing.
+\end{enumerate}
+The Lasso is then solved at the nested penalty the run chose for that month, read from \texttt{regression/v4/results/experiment\_log.csv}:
+\begin{itemize}
+\item $H=5$: $3.2\times10^{-2}$ in March, then $1.5\times10^{-2}$;
+\item $H=15$: $1.5\times10^{-2}$, then $3.2\times10^{-3}$;
+\item $H=30$: $3.2\times10^{-3}$ in every month.
+\end{itemize}
+
+\textbf{Checks on the starting point.}
+\begin{itemize}
+\item The rebuilt forecasts reproduce the committed nested $R^2$ against the baseline (0.4423, 0.3825, 0.3990) to within $5\times10^{-7}$.
+\item All 12 fold fits and all 1{,}476 refits in Section~\ref{sec:importance} converged to the duality-gap tolerance.
+\end{itemize}
+
+\textbf{Scoring.}
+\begin{itemize}
+\item Results are pooled over the 15 liquid names (TGP and USX are excluded).
+\item Every comparison first averages row losses within each of the 86 sessions.
+\item Its $t$-statistic is clustered by session (85 degrees of freedom), because consecutive targets overlap and assets move together.
+\end{itemize}
+
+\section{Is the design fit for a linear model?}
+
+\subsection{Look-ahead}
+\begin{itemize}
+\item \textbf{The 75 columns \texttt{dataset-v4} adds.} We rebuilt them for all 17 assets from \texttt{dataset-v3} truncated at 2021-04-15 12:00 and at 2021-06-01 09:45. All 74{,}581{,}125 cells before the cuts are identical to the release.
+\item \textbf{The \texttt{dataset-v3} features.} They passed the same test from the raw files, with cleaning included (\texttt{check\_lookahead.py}).
+\item \textbf{One caveat: forward fill across the open.} It is causal, not look-ahead.
+\begin{itemize}
+\item In 11 asset-sessions, the cleaning forward-fills the previous session's last price across the open: 4 for trades (NET) and 7 for quotes (ABR, USX). There the overnight gap is zero, and the first fresh return absorbs the gap.
+\item Within sessions, carried prices give zero returns in 62\% of TGP's minutes and 46\% of USX's.
+\end{itemize}
+\end{itemize}
+
+\subsection{Rank and multicollinearity}
+Table~\ref{tab:coll} reports the June training design; the other folds are alike. VIF is the diagonal of the inverse correlation matrix of the 109 features.
+
+\begin{table}[H]\centering\small
+\caption{Collinearity of the June design (training rows).}\label{tab:coll}
+\begin{tabular}{lrrr}
+\toprule
+ & $H=5$ & $H=15$ & $H=30$ \\
+\midrule
+columns (of which missing indicators) & 146 (37) & 136 (27) & 127 (18) \\
+rank, all columns & 145 & 136 & 127 \\
+rank of the 109 features & 109 & 109 & 109 \\
+condition number, features & $5.4\times10^{4}$ & $6.1\times10^{4}$ & $1.1\times10^{5}$ \\
+pairs with $|r|>0.9$ / $|r|>0.99$ & 17 / 0 & 18 / 0 & 26 / 0 \\
+features with VIF $>10$ / largest VIF & 47 / 867 & 48 / 924 & 52 / 1{,}538 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{What changed from \texttt{dataset-v3}.}
+\begin{itemize}
+\item The run now de-duplicates missing indicators across all columns, which removes the cross-group duplicate indicators that made the \texttt{dataset-v3} design rank deficient. One exact relation remains at $H=5$, among four warm-up indicators. It does not affect the Lasso.
+\item The basis contains none of the 15 exact difference identities we found in the full \texttt{dataset-v4} pool (for example $\log\RV-\log$ midquote RV).
+\end{itemize}
+
+\textbf{Where the remaining collinearity comes from.}
+\begin{itemize}
+\item \textbf{Share and dollar volume over the same window.} The within-asset Spearman correlation is 0.998, which gives the largest VIFs (500--1{,}500).
+\item \textbf{The RV windows and their variants.} Bipower, quarticity and midquote RV correlate 0.92--0.98 with $\log\RV$ over the same window.
+\end{itemize}
+
+\textbf{Consequence.} Single coefficients and their signs cannot be read; the day-level bootstrap in Section 5.2 of the report shows the same. We therefore judge importance by family and by refitting (Section~\ref{sec:importance}).
+
+\subsection{Residual diagnostics}
+Table~\ref{tab:resid} uses the out-of-sample residuals, realized minus forecast.
+
+\begin{table}[H]\centering\small
+\caption{Out-of-sample residuals, liquid 15, March--June.}\label{tab:resid}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrr}
+\toprule
+ & $H=5$ & $H=15$ & $H=30$ \\
+\midrule
+mean / s.d. & 0.011 / 0.462 & 0.013 / 0.270 & 0.008 / 0.225 \\
+skew / excess kurtosis & $-1.89$ / 15.6 & 0.19 / 1.6 & 0.62 / 2.9 \\
+largest gap between forecast and outcome decile means & 0.055 & 0.046 & 0.033 \\
+Mincer--Zarnowitz slope by asset, min--max & 0.96--1.08 & 0.93--1.09 & 0.92--1.09 \\
+variance ratio max/min: across assets & 2.8 & 2.0 & 2.1 \\
+variance ratio max/min: across 30-min buckets & 1.6 & 1.6 & 2.0 \\
+variance ratio max/min: across forecast deciles & 2.1 & 1.2 & 1.3 \\
+autocorrelation at lag 1 / lag $H$ / lag 60 & 0.75 / 0.01 / 0.02 & 0.93 / $-0.01$ / 0.04 & 0.97 / 0.01 / 0.05 \\
+\midrule
+mean residual on calm / middle / turbulent days & $-0.024$ / 0.002 / 0.058 & $-0.016$ / 0.007 / 0.050 & $-0.024$ / 0.007 / 0.042 \\
+same for the baseline & $-0.014$ / $-0.012$ / $-0.012$ & $-0.036$ / $-0.033$ / $-0.032$ & $-0.071$ / $-0.063$ / $-0.062$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Calibration is good.} Forecast deciles match realized deciles to within 0.03--0.06, and the per-asset slopes are close to 1.
+\item \textbf{The left tail at $H=5$} comes from near-zero realized volatility inside the log.
+\item \textbf{Heteroskedasticity is moderate,} mostly across assets.
+\item \textbf{Autocorrelation is the overlap of consecutive targets.} It vanishes at lag $H$, which is why all tests use session means.
+\item \textbf{The day-level bias.} We sort the sessions into terciles by their mean market volatility.
+\begin{itemize}
+\item The model over-predicts on calm days and under-predicts on turbulent days, by up to 0.06 log points.
+\item The baseline's bias does not depend on the tercile.
+\item The model shrinks toward the asset's usual level and reacts too little to a day-level shift in volatility. Section~\ref{sec:left} points the same way.
+\end{itemize}
+\end{itemize}
+
+\subsection{Stability}
+\begin{itemize}
+\item \textbf{By month (March, April, May, June),} nested $R^2$ against the baseline is:
+\begin{itemize}
+\item $H=5$: 0.431, 0.442, 0.451, 0.444;
+\item $H=15$: 0.353, 0.384, 0.401, 0.390;
+\item $H=30$: 0.366, 0.398, 0.429, 0.401.
+\end{itemize}
+March, the shortest training window, is the weakest month at every horizon.
+\item \textbf{Signs.} Every feature kept in all four folds keeps the same sign in all four, except one at $H=30$ (20/20, 19/19 and 29/30).
+\item \textbf{Model size.} The Lasso keeps 30--42, 24--49 and 44--46 non-zero columns (of 124--146) at $H=5$, 15 and 30.
+\end{itemize}
+
+\subsection{Verdict}
+The design is \textbf{fit for penalized linear forecasting}, with three conditions:
+\begin{enumerate}
+\item interpret effects by family or by refit ablation, not by single coefficients;
+\item use session-clustered or HAC inference;
+\item treat the day-level bias as the model's main known weakness.
+\end{enumerate}
+
+\section{Feature importance}\label{sec:importance}
+
+\textbf{Families.} We group the 109 columns into 14 economic families, each one idea. Examples:
+\begin{itemize}
+\item \emph{recent own volatility}: RV, range, absolute return, bipower, quarticity and midquote RV over 5--60 minutes (18 columns);
+\item \emph{session to date}: \texttt{log\_rv\_day\_rate};
+\item \emph{market}: the other assets' mean and dispersion of returns and log RV.
+\end{itemize}
+A missing indicator goes with its column. An indicator shared by columns in several families is removed only when all of them are.
+
+\textbf{Three measures.}
+\begin{itemize}
+\item \textbf{Permutation, with the fitted model kept.}
+\begin{itemize}
+\item Each row receives the family's values from the same asset at the same minute on a random other session. This is the team's \texttt{conditional\_permutation\_index}, with 3 repeats.
+\item It measures how much the fitted model uses the family.
+\end{itemize}
+\item \textbf{Drop and refit.} Remove the family and refit the Lasso at the same penalty. This measures the family's unique value: what no other family can replace.
+\item \textbf{Leave one feature out.} The same refit, one column at a time (109 columns $\times$ 12 folds).
+\end{itemize}
+
+\subsection{By family}
+
+\begin{table}[H]\centering\small
+\caption{Increase in out-of-sample MSE (\%) by family. Values in parentheses have $|t|<2$; 0 means every coefficient in the family is zero. The last column is the family's mean share of $\sum|\hat\beta|$ over the four folds at $H=15$ (features only).}\label{tab:groups}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{permutation} & \multicolumn{3}{c}{drop and refit} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+family (columns) & $H=5$ & $H=15$ & $H=30$ & $H=5$ & $H=15$ & $H=30$ & $|\beta|$ share \\
+\midrule
+own vol, session to date (1) & 3.66 & 9.03 & 13.76 & 0.68 & 1.85 & 3.46 & 15\% \\
+own vol, recent windows (18) & 8.31 & 17.33 & 18.58 & 0.65 & 1.74 & 2.80 & 22\% \\
+market, other assets (5) & 1.27 & 4.75 & 6.84 & 0.50 & 1.62 & 2.35 & 13\% \\
+liquidity / spread (13) & 0.61 & 2.92 & 3.54 & 0.48 & 1.46 & 1.73 & 9\% \\
+trading activity (16) & 2.62 & 6.78 & 8.91 & 0.42 & 1.29 & 1.51 & 12\% \\
+multi-day vol memory (6) & (0.07) & (0.18) & (0.13) & 0.27 & 0.74 & 1.28 & 4\% \\
+signed returns / range position (13) & 0.41 & 1.80 & 1.64 & 0.14 & 0.57 & 0.54 & 10\% \\
+downside / upside variance (9) & 0.16 & 0.39 & 1.30 & ($-0.01$) & (0.00) & (0.07) & 3\% \\
+higher moments (6) & (0.04) & (0.04) & 0.02 & ($-0.02$) & (0.02) & 0.02 & 1\% \\
+overnight gap (1) & 0 & (0.00) & (0.00) & (0.00) & (0.00) & (0.02) & 0\% \\
+jumps (2) & 0 & (0.00) & (0.00) & (0.00) & (0.00) & (0.01) & 0\% \\
+order-flow imbalance (8) & (0.00) & (0.00) & (0.00) & (0.00) & (0.00) & (0.00) & 0\% \\
+vol vs time-of-day norm (3) & (0.05) & (0.02) & (0.10) & (0.01) & ($-0.02$) & $-0.09$ & 0\% \\
+calendar (8) & 0 & (0.00) & (0.09) & 0.19 & (0.20) & ($-0.34$) & 9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/reg_v4_family_importance.pdf}
+\caption{Family importance. Left: the family is permuted and the fitted model kept (bars beyond 12\% are cut and labelled). Right: the family is dropped and the Lasso refitted. Faded bars: $|t|<2$.}\label{fig:fam}
+\end{figure}
+
+\textbf{What Table~\ref{tab:groups} shows.}
+\begin{itemize}
+\item \textbf{Seven families carry unique information at every horizon:}
+\begin{itemize}
+\item session-to-date volatility;
+\item recent volatility;
+\item the market level;
+\item spreads;
+\item activity;
+\item multi-day memory;
+\item the position of the price in its recent range.
+\end{itemize}
+Each one's unique value rises with the horizon. For example, the market level is worth 0.5\% of MSE at $H=5$ and 2.4\% at $H=30$.
+\item \textbf{Five families add nothing:} downside/upside variance, higher moments, jumps, the overnight gap and order-flow imbalance. Dropping any of them changes MSE by at most 0.07\%.
+\item \textbf{Harmful or mixed.} Volatility relative to its time-of-day norm hurts slightly at $H=30$ ($-0.09\%$, $t=-2.7$). Calendar terms help at $H=5$ ($+0.19\%$, $t=4.2$); at $H=30$, dropping them lowers MSE by 0.34\% ($t=-2.0$).
+\item \textbf{Why permutation and refit disagree.}
+\begin{itemize}
+\item \emph{Collinearity.} The model leans on the recent windows (19\% when permuted). A refit recovers most of that from activity, spreads and the day rate, which also track recent volatility, so only 2.8\% is unique.
+\item \emph{Slow features.} The permutation swaps in the same asset's value from another session, and a multi-day average barely changes between sessions. Multi-day memory therefore looks idle when permuted (0.1\%) but is worth 1.3\% when removed. For calendar terms the swap changes nothing by construction. For slow features the refit is the measure to use.
+\end{itemize}
+\item \textbf{Coefficient size is not importance.}
+\begin{itemize}
+\item The calendar harmonics hold 6--11\% of $\sum|\hat\beta|$ but add almost nothing, because their coefficients offset one another.
+\item Missing indicators hold another 5--11\%.
+\item An importance chart built from normalized $|\hat\beta|$ would therefore mislead for this model.
+\end{itemize}
+\end{itemize}
+
+\subsection{Single features}
+Only 32 of the 109 columns are significant ($t>2$) at any horizon, and no single column costs more than 3.5\% of MSE. Table~\ref{tab:core} lists the eight that are significant at every horizon.
+
+\begin{table}[H]\centering\small
+\caption{Leave one feature out: features significant at every horizon (MSE increase, \%).}\label{tab:core}
+\begin{tabular}{llrrrr}
+\toprule
+feature & family & $H=5$ & $H=15$ & $H=30$ & smallest $t$ \\
+\midrule
+\texttt{log\_rv\_day\_rate} & session to date & 0.68 & 1.85 & 3.46 & 4.4 \\
+\texttt{xasset\_logrv\_mean} & market & 0.37 & 1.17 & 1.76 & 3.5 \\
+\texttt{log\_rv\_60m} & recent windows & 0.16 & 0.88 & 1.47 & 7.2 \\
+\texttt{log\_mid\_rv\_30m} & recent windows & 0.05 & 0.23 & 0.23 & 4.5 \\
+\texttt{dist\_from\_high\_15m} & range position & 0.02 & 0.12 & 0.04 & 2.8 \\
+\texttt{dist\_from\_low\_5m} & range position & 0.04 & 0.10 & 0.13 & 2.8 \\
+\texttt{dist\_from\_high\_5m} & range position & 0.05 & 0.09 & 0.08 & 3.6 \\
+\texttt{log1p\_ticks\_sum\_15m} & activity & 0.02 & 0.06 & 0.03 & 3.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\textwidth]{figures/reg_v4_lofo.pdf}
+\caption{Leave one feature out. Above the dotted line: the eight features significant at every horizon. Below: the three whose removal visibly lowers MSE.}\label{fig:lofo}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{The core is the same as on \texttt{dataset-v3}.} The day-so-far rate, the market level and the 60-minute RV were also the top three there.
+\item \textbf{The \texttt{dataset-v4} additions.} Of the 28 constructed columns added to the basis:
+\begin{itemize}
+\item two add measurable unique value: the 30-minute midquote RV (\texttt{log\_mid\_rv\_30m}, 0.23\% at $H=15$ and 30) and the 5-day mean of daily log RV (\texttt{log\_rv\_5d\_mean}, 0.26\% and 0.50\%);
+\item one hurts: the 20-day mean ($-0.24\%$ at $H=30$, $t=-2.2$);
+\item the rest are near copies of existing columns.
+\end{itemize}
+This is why the \texttt{dataset-v4} and \texttt{dataset-v3} models score the same within noise (Section 5.2 of the report).
+\item \textbf{Harmful near copies.} Removing the 30-minute tick count or the 15-minute share volume lowers MSE at $H=5$ ($t=-2.9$, $-3.9$). Each is a near copy of a stronger window.
+\end{itemize}
+
+\section{Signal decay}
+
+\subsection{By horizon}
+Features are more informative about longer horizons.
+\begin{itemize}
+\item For 80\% of the features, and for each of the 30 strongest, the within-asset rank IC with the target is larger at $H=30$ than at $H=5$.
+\item For example, \texttt{log\_mid\_rv\_30m} has 0.62, 0.74 and 0.77 at $H=5$, 15 and 30, and the day-so-far rate has 0.61, 0.72 and 0.74.
+\item The reason is that the 5-minute target is noisy, which caps every IC there. This matches the rise in unique family value with $H$ in Table~\ref{tab:groups}.
+\end{itemize}
+
+\subsection{Staleness}
+We ask how much is lost when the inputs are $k$ minutes old. Both measures below use rows after 10:30, so every lag up to 60 minutes exists within the session.
+\begin{itemize}
+\item \textbf{Single features.} The rank IC of the lagged feature with the $H=15$ target, after removing the asset-by-minute mean from the target.
+\item \textbf{The whole model.} The fitted model is fed every feature as it stood $k$ minutes earlier; calendar features stay current. It is scored against the fresh baseline.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Out-of-sample $R^2$ against the fresh baseline when every feature is $k$ minutes old (liquid 15, rows after 10:30). The share of the $k=0$ value is in brackets.}\label{tab:stale}
+\begin{tabular}{lrrrrrr}
+\toprule
+$k$ (minutes) & 0 & 1 & 5 & 15 & 30 & 60 \\
+\midrule
+$H=5$ & 0.445 & 0.442 & 0.432 (97\%) & 0.412 (93\%) & 0.380 (85\%) & 0.278 (62\%) \\
+$H=15$ & 0.373 & 0.367 & 0.345 (93\%) & 0.294 (79\%) & 0.206 (55\%) & $-0.063$ \\
+$H=30$ & 0.353 & 0.346 & 0.320 (91\%) & 0.253 (72\%) & 0.127 (36\%) & $-0.201$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/reg_v4_signal_decay.pdf}
+\caption{Signal decay. Left: $R^2$ of the fitted model fed $k$-minute-old features. Right: share of single-feature rank IC kept after 60 minutes ($H=15$; features that change within a session, with $|\mathrm{IC}|\ge0.1$, among the twelve with the largest leave-one-out value).}\label{fig:decay}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Single features decay slowly.} After 60 minutes, the strongest ones keep 71--87\% of their IC. Level-type features decay least: \texttt{log\_rv\_60m} 0.87, the 15-minute spread level 0.86, the day rate 0.83. Activity and the market level decay most (0.71 and 0.75).
+\item \textbf{The model's edge decays fast.} With 30-minute-old inputs it keeps 85\%, 55\% and 36\% of its $R^2$. After an hour it is worse than the fresh baseline at $H=15$ and $H=30$.
+\item \textbf{Reading.}
+\begin{itemize}
+\item The slow-moving volatility level that single features keep is also known to the fresh baseline. The model's edge over the baseline is the fresh part of the information.
+\item A one-minute delay costs under 0.01 in $R^2$; a 15-minute delay costs 0.03--0.10.
+\end{itemize}
+\end{itemize}
+
+\subsection{Time of day}
+Figure~\ref{fig:tod} repeats the family permutation within each 30-minute bucket at $H=15$.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{figures/reg_v4_tod_importance.pdf}
+\caption{Permutation importance by 30-minute bucket, $H=15$, liquid 15, March--June, top eight families.}\label{fig:tod}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{At the open (9:30--10:00),} the recent windows hold little same-day history and matter least (2.5\%). The day-so-far rate (14.5\%) and the position in the recent range (4.5\%) matter most.
+\item \textbf{From 10:30 on,} the recent windows dominate. Their weight rises into the afternoon and peaks at 27--29\% between 14:00 and 15:00, when the market level also peaks (9.7\%).
+\item \textbf{In the last bucket (15:30),} every family matters less.
+\end{itemize}
+A single linear model must average over these regimes, which is an opening for trees.
+
+\subsection{What the model leaves behind}\label{sec:left}
+We compute the within-asset rank IC of each feature with the out-of-sample residual. All values are at most 0.054, so the model uses the features' linear information well. The largest point to specific gaps:
+\begin{itemize}
+\item \textbf{The daily volatility level:} \texttt{log\_rv\_prev\_day} and \texttt{log\_rv\_5d\_mean} (0.05 at every $H$), \texttt{log\_rv\_20d\_mean} (0.04) and \texttt{log\_rv\_60m} (0.05 at $H=15$);
+\item \textbf{the spread level at $H=5$:} 0.045;
+\item \textbf{time of day at $H=15$ and $H=30$:} \texttt{minutes\_since\_open}, 0.04.
+\end{itemize}
+These features already enter the model linearly. A residual IC therefore means their true effect is nonlinear or depends on the regime. This is consistent with the day-level bias in Table~\ref{tab:resid}.
+
+\section{Implications for the XGBoost model}
+\begin{enumerate}
+\item \textbf{The benchmark is strong and close to linear in its main features.} Report XGBoost against this Lasso on the same rows, folds and metrics, with a Diebold--Mariano test on session means. Expect gains of a few percent of MSE, not tens.
+\item \textbf{Where to look for nonlinearity:}
+\begin{itemize}
+\item the day-level regime: the turbulent-day bias and the residual IC of the multi-day level;
+\item the first 30--60 minutes, where the useful mix of features differs most;
+\item the market level in the early afternoon;
+\item the spread level at short horizons.
+\end{itemize}
+\item \textbf{Feature set.}
+\begin{itemize}
+\item Collinearity does not hurt trees, but near copies split importance.
+\item Downside/upside variance, higher moments, jumps, the overnight gap and order-flow imbalance add nothing linearly. Check them for interactions before keeping them.
+\item Do not drop features by IC or by coefficient size: neither predicts unique value here.
+\end{itemize}
+\item \textbf{Report importance by family with refit or permutation ablation,} not by gain. For slow features, use the refit.
+\item \textbf{Latency.} If the forecast is used with delayed data, the edge over the baseline decays within 15--30 minutes. The signal is in fresh information, so data latency should be measured and reported.
+\end{enumerate}
+
+\section{Limitations}
+\begin{itemize}
+\item The ablation uses one fitted model, the chosen Lasso at fixed penalties. A different penalty would move weight among near copies, but not between families.
+\item The conditional permutation understates slow features. The refit column of Table~\ref{tab:groups} is the measure to rely on.
+\item Rank IC is a marginal, monotone measure; it can understate nonlinear signals.
+\item The forward fill across the open (Section 3.1) affects the overnight gap and the first return of 11 asset-sessions.
+\item Six months of 2021, one market regime.
+\end{itemize}
+
+\textbf{Reproduction.}
+\begin{itemize}
+\item Run \texttt{python regression/validation/v4\_feature\_analysis.py}, then \texttt{make\_v4\_figures.py}. The run takes about 4 minutes, needs \texttt{dataset-v4} in the team cache, and never loads July.
+\item Results are in \texttt{regression/validation/results/v4\_analysis/}.
+\end{itemize}
+
+\textbf{AI use.} The analysis scripts and this note were drafted with Claude Code (Anthropic) under Cheryl's direction. Every number comes from the scripts above and was checked against the committed regression results.
+
+\end{document}

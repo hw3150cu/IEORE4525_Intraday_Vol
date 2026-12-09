@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+build/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+
+# Course data is licensed and never committed: see raw_data/README.md
+raw_data/*.csv
+# Locally rebuilt data and run outputs
+build/
+*.part

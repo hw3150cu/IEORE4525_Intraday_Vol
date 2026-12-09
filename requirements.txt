@@ -1,0 +1,25 @@
+# Python 3.12 — install into a fresh virtual environment:
+#
+#   python3.12 -m venv .venv && source .venv/bin/activate
+#   python -m pip install -r requirements.txt
+#
+# Exact versions, verified together on 2026-12-09 in a clean environment:
+# `pip check` clean, the full test suite passes with warnings as errors
+# (`python -m pytest -W error`), the raw-CSV rebuild matches the published data
+# bit for bit (`scripts/verify_data.py`), and every July lockbox table is
+# reproduced (`scripts/replicate_july_scores.py`).
+#
+# Please keep these pins. Mixing an older pandas with a newer numpy (e.g. pandas
+# 2.2 with numpy 2.5) still gives the same numbers but floods the tests with
+# NumPy deprecation warnings.
+
+pandas==3.0.2
+numpy==2.2.6
+pyarrow==24.0.0
+scipy==1.17.1
+scikit-learn==1.9.0
+xgboost==3.4.1
+optuna==5.0.0
+matplotlib==3.10.8
+tqdm==4.67.3
+pytest==9.0.3

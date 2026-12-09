@@ -1,0 +1,31 @@
+{
+ "H": 15,
+ "month": "2021-06",
+ "booster": "xgb_v1_h15_fold4_jun.ubj",
+ "repeats": 3,
+ "sessions": 22,
+ "families": {
+  "own vol, recent windows": 37,
+  "own vol, session to date": 3,
+  "multi-day vol memory": 9,
+  "vol vs time-of-day norm": 6,
+  "market (other assets)": 9,
+  "trading activity": 38,
+  "liquidity / spread": 23,
+  "order-flow imbalance": 8,
+  "signed returns / range position": 13,
+  "downside / upside variance": 9,
+  "higher moments": 6,
+  "jumps": 2,
+  "overnight gap": 2,
+  "calendar": 8
+ },
+ "sanity": {
+  "rows": 132848,
+  "matched_published": 132848,
+  "corr_with_published_bag": 0.9993999137438463,
+  "max_abs_diff_vs_bag": 0.19750204086303746
+ },
+ "elapsed_s": 31.6,
+ "lockbox_touched": false
+}

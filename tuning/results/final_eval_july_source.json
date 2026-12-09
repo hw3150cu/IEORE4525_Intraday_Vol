@@ -1,0 +1,36 @@
+{
+ "script": "tuning/july_eval.py",
+ "commit": "bb43bc3023789b9922ad69588f71f2c14b990ff0ae3c109ed388d2447f3b9943",
+ "tracked_changes": [],
+ "clean": true,
+ "prereg": {
+  "file": "tuning/results/july_eval_prereg.json",
+  "sha256": "9f431903bd7a8211695153922b5509329058725745b3f72f86c7532c620a22b9"
+ },
+ "dataset": {
+  "file": "dataset_v4_full.parquet",
+  "bytes": 499689618,
+  "sha256": "6614b62020703c81fd4dfd2933a1270a12866a38405398527fa072cea9b68b0e",
+  "rows_by_month": {
+   "2021-01": 69989,
+   "2021-02": 118864,
+   "2021-03": 143888,
+   "2021-04": 136459,
+   "2021-05": 132940,
+   "2021-06": 143888,
+   "2021-07": 103615
+  },
+  "assets": 17
+ },
+ "forecasts_sha256": {
+  "lasso_v4_h5_july.parquet": "df3794b3165ffefc362103c2e9035292c90b27abd1b9f7b0c4bd3b67e0be37ab",
+  "xgb_v1_h5_july.parquet": "a8d2827f1be2bbbf56ad029017a5e1a6d86699fb9bd75ebad94b395793f5025c",
+  "xgb_v2_h5_july.parquet": "2bf550b549da2082110a7a7b2521bfeab2fc53be8e4d5ae8a936fe7bc19c22b8",
+  "lasso_v4_h15_july.parquet": "a587ec02b802d5a5b81114ae069d8cfb9fd065c1b4202d59a4186d2f2265123c",
+  "xgb_v1_h15_july.parquet": "32550cc5d7e04fb39db3013b09338d633dd63db30f1d47ba554321bace28ccac",
+  "xgb_v2_h15_july.parquet": "e9202c535771ef2510bcacbb7d21e72641b52100ef155fa367f31912c93fca9e",
+  "lasso_v4_h30_july.parquet": "db6c43770c88b4e748d7756c1b90ec1392ad199862e2ce97dd1f775d5cf8182e",
+  "xgb_v1_h30_july.parquet": "6ddb7bd2cace4781cbd2ecf94d42f7af4c62d43d678f24b143d61e1c8b069e24",
+  "xgb_v2_h30_july.parquet": "28edb3c2b996bd37e2cec0897cea2539c2d9dbbd20876b5887dfe11aea53485c"
+ }
+}

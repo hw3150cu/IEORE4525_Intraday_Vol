@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,enumitem,caption,float}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\RV}{\mathrm{RV}}
+
+\title{\vspace{-1.2cm}Regression Models: OLS, Ridge and Lasso\\[2pt]\large IEOR 4525 Final Project --- Forecasting Intraday Volatility}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.4cm}
+
+\section{Objective}
+We forecast $y_{t,H}=\log(\RV_{t,H}+10^{-5})$, the log realized volatility of the next $H\in\{5,15,30\}$ minutes, with linear models, and compare them with the historical-volatility baseline (the log RV of the previous $H$ minutes). The aim is a model that beats the baseline out of sample, chosen in a way that does not flatter it: no look-ahead, few researcher choices, and every choice fixed before results were seen.
+
+\section{Data and protocol}
+\textbf{Data.} The team dataset (release \texttt{dataset-v3}): 17 assets, one-minute bars, regular hours, January--July 2021. We score exactly the baseline's rows (a valid forward window and an available backward RV), so every comparison is on identical rows.
+
+\textbf{Validation.} The folds are expanding monthly walk-forward with a 30-minute embargo. Selection and tuning use the validation months March--June; each month's model is trained on all earlier months. July 2021 was a lockbox: it was not loaded until the final model was recorded, and it was then scored once (6 December 2026). That was the \texttt{dataset-v3} model's only July pass. No regression model has been tuned on July, and every later check (Section~\ref{sec:interactions}) uses March--June only. For parity in the team's final comparison, the chosen \texttt{dataset-v4} model (Section~\ref{sec:v4}) will be scored on July once, in the team's final pass. That second linear pass was fixed in advance in the addendum of \texttt{v4/PROTOCOL\_v4.md}. The July numbers were produced before the other tracks were frozen, so they should not inform those tracks' modelling choices.
+
+\textbf{Scope.} Sections~2--6 cover one of the assignment's three training pipelines on \texttt{dataset-v3}: a single pooled model with asset effects and normalized features (pipeline iii), estimated as the within estimator. Section~\ref{sec:v4} reruns the track on the team's frozen \texttt{dataset-v4} basis. It compares all three pipelines and adds the leave-one-asset-out experiment and the top-decile classification task.
+
+\textbf{Pre-registration.} Two protocols (\texttt{OLS/PROTOCOL.md} and \texttt{PROTOCOL\_ridge\_lasso.md}) fixed the preprocessing, candidate features, selection rules, metrics and the final model-choice rule before the corresponding models were fitted. Every evaluated configuration is logged.
+
+\textbf{Preprocessing.} Every statistic is estimated on the training months of each fold only:
+\begin{itemize}
+\item fixed row-wise logs of skewed features;
+\item winsorizing at the training 0.5\% and 99.5\% quantiles;
+\item demeaning the target and features by asset (the within estimator, equivalent to asset fixed effects);
+\item for missing values (warm-up windows), the training asset mean plus a 0/1 indicator;
+\item standardization.
+\end{itemize}
+
+\textbf{Feature groups.} The 73 candidate features are organised into 8 pre-declared groups, each one economic hypothesis (Table~\ref{tab:groups}). A fixed anchor, the baseline's own $\log\RV$ over the last $H$ minutes, is always included.
+
+\begin{table}[H]\centering\small
+\caption{Feature groups (73 features; 96--109 design columns including missing-value indicators).}\label{tab:groups}
+\begin{tabular}{lp{11.5cm}}\toprule
+group & content \\\midrule
+memory & log RV over 5/15/30/60 minutes; day-so-far volatility rate, $\log\RV_{\text{day}}-\tfrac12\log(\text{minutes since open})$ \\
+seasonal & time-of-day harmonics (3), weekday dummies \\
+market & other assets' mean and dispersion of log RV, return dispersion, $|$market return$|$, market log RV $\times$ session progress \\
+daily\_lag & log RV at the same minute yesterday; RV relative to its time-of-day average \\
+range & log high--low range over 5/15/30 minutes \\
+activity & log ticks and volume, average trade size, volume acceleration and time-of-day ratio \\
+liquidity & log spread level, mean and std; spread $z$-scores; quote imbalances; stale flags \\
+return\_shape & signed and absolute returns, realized skew and kurtosis, autocorrelation, volatility ratios, distance from high/low, overnight gap \\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Models and how each was chosen}
+\textbf{OLS with group-wise forward selection.} Starting from the anchor, a group is added only if it raises the out-of-sample $R^2$ against the baseline (liquid assets, averaged over the three horizons) by at least 0.002, \emph{and} improves the per-month score in at least 3 of the 4 months. Selecting groups rather than single features limits the search to $2^8=256$ models. The procedure added memory ($+0.167$), market ($+0.035$), return shape ($+0.015$) and yesterday's level ($+0.004$), then stopped: range was the best remaining group at $+0.0019$.
+
+\textbf{Ridge and Lasso} use all 8 groups. With $Q=Z^\top Z/n$ and $c=Z^\top\tilde y/n$ on the standardized, asset-demeaned training design:
+\begin{itemize}
+\item Ridge: $\hat\beta=(Q+\lambda I)^{-1}c$.
+\item Lasso: cyclic coordinate descent on $\tfrac1{2n}\|\tilde y-Z\beta\|^2+\lambda\|\beta\|_1$.
+\end{itemize}
+$\lambda$ is chosen per horizon from a fixed log grid by pooled validation error over March--June. The chosen values were well inside the grids:
+\begin{itemize}
+\item Lasso: $3.2\times10^{-3}$, $1.5\times10^{-4}$ and $4.6\times10^{-5}$ for $H=5,15,30$, keeping about 50 of 109 columns at $H=5$ and 75--83 at the longer horizons;
+\item Ridge: $1.8\times10^{-2}$, $3.2\times10^{-4}$ and $3.2\times10^{-4}$, with 79--91 effective degrees of freedom.
+\end{itemize}
+
+\textbf{Honest scores (nested walk-forward).} Choosing features or $\lambda$ on the validation months flatters the result. We therefore reran each selection using only the months before each validation month (from February), scored the result on that month, and used these nested scores for the model choice. The optimism was at most 0.005 in $R^2$ for every model.
+
+\textbf{Model choice rule.} The candidates are ranked by simplicity: OLS, then Lasso, then Ridge. A more complex model replaces the current one only if its nested score is higher by at least 0.002 and higher in at least 3 of 4 months.
+
+\section{Results}
+\begin{table}[H]\centering\small
+\caption{Validation, March--June 2021, liquid 15 assets. Nested (honest) $R^2$ against the baseline on identical rows.}\label{tab:val}
+\begin{tabular}{lrrrrl}\toprule
+model & $H=5$ & $H=15$ & $H=30$ & score (mean) & decision \\\midrule
+OLS (4 selected groups) & 0.439 & 0.373 & 0.378 & 0.396 & starting point \\
+Lasso & \textbf{0.441} & 0.383 & \textbf{0.395} & \textbf{0.407} & \textbf{chosen} ($+0.010$; 4/4 months) \\
+Ridge & 0.439 & \textbf{0.386} & 0.393 & 0.406 & not chosen ($-0.0006$; 0/4) \\\bottomrule
+\end{tabular}
+\end{table}
+
+Mean absolute error ranks the models the same way: $0.336$, $0.208$ and $0.171$ for the Lasso at $H=5,15,30$, against $0.337$, $0.210$, $0.173$ for the selected OLS, $0.336$, $0.208$, $0.171$ for Ridge and $0.450$, $0.269$, $0.226$ for the baseline. Diebold--Mariano tests on daily mean squared errors (Newey--West, 5 lags; 86 days) give Lasso over OLS $t=3.4$, 3.5 and 5.5 for $H=5,15,30$. Against Ridge, the Lasso is better at $H=5$ ($t=2.5$, $p=0.01$) and statistically tied at $H=15$ and $30$ ($t=-1.5$, $1.5$).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\textwidth]{OLS/figures/ladder.pdf}
+\includegraphics[width=0.98\textwidth]{lasso/figures/lambda_curve.pdf}
+\caption{Top: cumulative OLS ladder in the pre-declared group order (validation $R^2$). Memory carries most of the gain, and every later group adds a little. Bottom: Lasso validation $R^2$ along the penalty path. Light shrinkage matches or slightly beats the all-groups OLS (dashed); both beat the selected OLS (dotted).}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{One-time July test (liquid 15; train January--June, frozen settings). MAE, RMSE and median QLIKE on the log-RV scale. The MAE column was computed after the review from the same frozen forecasts, which reproduce every other column exactly (\texttt{july\_test/july\_addendum.ipynb}).}\label{tab:july}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrrrrrr}\toprule
+$H$ & model & $R^2$ vs base & MAE & RMSE & QLIKE med. & Spearman & MZ slope & bias \\\midrule
+5 & baseline & 0 & 0.463 & 0.645 & 0.261 & 0.626 & 0.58 & $+0.016$ \\
+  & OLS & 0.426 & 0.347 & 0.488 & 0.157 & 0.751 & 0.99 & $-0.008$ \\
+  & \textbf{Lasso} & 0.435 & 0.343 & 0.485 & 0.152 & 0.756 & 0.99 & $+0.003$ \\
+  & Ridge & 0.434 & 0.344 & 0.485 & 0.153 & 0.755 & 0.99 & $-0.002$ \\\midrule
+15 & baseline & 0 & 0.273 & 0.352 & 0.098 & 0.804 & 0.77 & $+0.040$ \\
+  & OLS & 0.381 & 0.214 & 0.277 & 0.062 & 0.862 & 1.01 & $+0.006$ \\
+  & \textbf{Lasso} & 0.404 & 0.209 & 0.271 & 0.059 & 0.868 & 1.00 & $+0.007$ \\
+  & Ridge & 0.405 & 0.209 & 0.271 & 0.059 & 0.868 & 1.01 & $+0.006$ \\\midrule
+30 & baseline & 0 & 0.226 & 0.286 & 0.069 & 0.858 & 0.80 & $+0.079$ \\
+  & OLS & 0.378 & 0.175 & 0.226 & 0.041 & 0.891 & 1.02 & $+0.017$ \\
+  & \textbf{Lasso} & 0.410 & 0.170 & 0.220 & 0.039 & 0.897 & 1.02 & $+0.016$ \\
+  & Ridge & 0.410 & 0.170 & 0.220 & 0.039 & 0.897 & 1.02 & $+0.016$ \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.52\textwidth]{july_test/figures/july_vs_validation.pdf}\\
+\includegraphics[width=0.98\textwidth]{july_test/figures/july_bias_by_time_of_day.pdf}
+\caption{Top: July $R^2$ (bars) against the nested validation score (dots). Bottom: July bias by 30-minute bucket (liquid assets). The baseline's large over-prediction after the open and under-prediction into the close are largely removed.}
+\end{figure}
+
+\section{Stability of the Lasso under correlated features}
+Correlated features (for example 15-minute ticks and volume, $\rho=0.95$) let the Lasso keep one and drop the other almost arbitrarily. We refitted Lasso and Ridge on 200 bootstrap resamples of whole trading days (January--May training data, June forecasts).
+\begin{itemize}
+\item \textbf{The feature list is unstable.} 38, 23 and 8 of 73 features at $H=5,15,30$ are kept in between 10\% and 90\% of resamples. Within correlated pairs, the larger member changes in 24--33\% of resamples.
+\item \textbf{Individual signs are unreliable,} for about a third of the features, and Ridge is no better.
+\item \textbf{The forecasts are stable.} June $R^2$ has a standard deviation of 0.001--0.003 across resamples, and all 200 resampled forecasts correlate at least 0.998 with the full-sample forecast. Every feature group stays active in all resamples.
+\end{itemize}
+The Lasso is therefore a reliable forecaster but not a reliable feature selector, and we interpret it by feature group only.
+
+\section{Post-hoc checks of the team's later additions}\label{sec:interactions}
+\subsection{Interaction terms}
+After the July test, the team added a shared layer of four interaction terms for linear models: recent RV $\times$ session progress, $|$overnight gap$|$ $\times$ first 30 minutes, centred recent RV $\times$ market log-RV, and abnormal volume $\times$ spread z-score. We tested whether they would have helped, under a short protocol written before the check was run. Variant A adds the four terms exactly as defined; variant B builds the same four ideas from our log features. Centres are fitted on each fold's training rows only, everything else is unchanged, and July was not used again.
+\begin{table}[H]\centering\small
+\begin{tabular}{llcccccc}
+\toprule
+Model & Variant & $H=5$ & $H=15$ & $H=30$ & Score & Gain & Months better\\
+\midrule
+Lasso & base (chosen) & 0.4413 & 0.3831 & 0.3951 & 0.4065 & -- & -- \\
+Lasso & A: team's terms & 0.4403 & 0.3839 & 0.3948 & 0.4064 & $-0.0001$ & 2 of 4\\
+Lasso & B: log-scale terms & 0.4414 & 0.3821 & 0.3949 & 0.4061 & $-0.0004$ & 2 of 4\\
+Ridge & base & 0.4386 & 0.3859 & 0.3931 & 0.4059 & -- & -- \\
+Ridge & A: team's terms & 0.4380 & 0.3859 & 0.3936 & 0.4058 & $-0.00002$ & 2 of 4\\
+Ridge & B: log-scale terms & 0.4386 & 0.3854 & 0.3933 & 0.4058 & $-0.0001$ & 2 of 4\\
+\bottomrule
+\end{tabular}
+\caption{Nested walk-forward $R^2$ against the baseline, March--June, liquid assets. ``Gain'' is the change in score from adding the terms to the same model.}
+\end{table}
+Neither variant comes close to the replacement rule (+0.002 and 3 of 4 months), and Diebold--Mariano tests against the chosen Lasso give $|t|\le1.95$ at every horizon. The design already carries this information: the market-volatility $\times$ session term and the day-volatility rate capture the intraday shape, and within-asset demeaning lets persistence differ by asset. At $H=5$ the team's terms cut the first-half-hour bias (from $+0.04$ to $+0.01$) but push the last half hour from $+0.01$ to $-0.02$; at $H=15$ and $30$ the bias by time of day is unchanged. The chosen model and its July result stand. Details: \texttt{lasso/interactions\_check.ipynb}.
+
+\subsection{Log and normalized features}
+The team then added 53 row-wise log and ratio features. Our design already applies the same transforms: 32 of the 53 are numerically identical to our columns and 8 are exact linear combinations of them. The 13 new ones are log dollar value, realized Amihud illiquidity, trade size at 5 and 30 minutes, log $|$1-minute return$|$, log $|$overnight gap$|$ and the negative part of recent returns (a leverage effect). We tested them the same way, under a protocol written before the check was run: variant A adds all 21 non-identical columns, variant B only the three leverage terms.
+\begin{table}[H]\centering\small
+\begin{tabular}{llcccccc}
+\toprule
+Model & Variant & $H=5$ & $H=15$ & $H=30$ & Score & Gain & Months better\\
+\midrule
+Lasso & base (chosen) & 0.4413 & 0.3831 & 0.3951 & 0.4065 & -- & -- \\
+Lasso & A: all 21 new columns & 0.4413 & 0.3841 & 0.3939 & 0.4065 & $-0.00004$ & 2 of 4\\
+Lasso & B: leverage terms & 0.4413 & 0.3831 & 0.3958 & 0.4067 & $+0.0002$ & 3 of 4\\
+Ridge & A: all 21 new columns & 0.4398 & 0.3822 & 0.3928 & 0.4049 & $-0.0010$ & 0 of 4\\
+Ridge & B: leverage terms & 0.4374 & 0.3858 & 0.3934 & 0.4055 & $-0.0004$ & 1 of 4\\
+\bottomrule
+\end{tabular}
+\caption{Nested walk-forward $R^2$ against the baseline, March--June, liquid assets, with the team's log features added. ``Gain'' is relative to the same model without them (base Ridge: 0.4059).}
+\end{table}
+The leverage terms carry a consistently negative coefficient, so a fall predicts more volatility than a rise of the same size, but our absolute- and signed-return features already explain most of their variation and the gain (+0.0002) is a tenth of the 0.002 rule. The team's January--February test showed a large gain because it compared raw columns with log ones; our design has used log features from the start. The chosen model and its July result stand. Details: \texttt{lasso/log\_features\_check.ipynb}.
+
+\section{Companion run on \texttt{dataset-v4}: three pipelines, leave-one-asset-out and the high-volatility task}\label{sec:v4}
+After the review, the team froze \texttt{dataset-v4} and a 109-column full-rank feature basis for every later comparison. We reran the regression track on that basis under a new protocol (\texttt{v4/PROTOCOL\_v4.md}), written before any v4 model was fitted.
+\begin{itemize}
+\item \textbf{Features.} The team's 109 columns are used as published, with no groups and no extra transforms. Missing-value indicators are de-duplicated across all columns.
+\item \textbf{Method.} Penalty grids, nested walk-forward, scoring and decision rules are as in Sections~2--3.
+\item \textbf{July} is not loaded in this run. By a later team decision, the chosen v4 model will be scored on July once, in the team's final pass, as fixed in the protocol's addendum. The \texttt{dataset-v3} July test is not revisited.
+\item \textbf{Data check.} The local rebuild of \texttt{dataset-v4} matches the published release, and the scored rows and targets are identical to those above.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{\texttt{dataset-v4}, nested (honest) $R^2$ against the baseline, March--June, liquid 15. ``vs chosen'' gives the score difference and the months better.}\label{tab:v4}
+\begin{tabular}{llrrrrl}\toprule
+pipeline & model & $H=5$ & $H=15$ & $H=30$ & score & vs chosen \\\midrule
+(i) per-asset & OLS & 0.352 & 0.122 & $-0.008$ & 0.1553 & $-0.2527$; 0/4 \\
+ & Lasso & 0.442 & 0.369 & 0.366 & 0.3921 & $-0.0158$; 0/4 \\
+ & Ridge & 0.439 & 0.362 & 0.360 & 0.3870 & $-0.0209$; 0/4 \\\midrule
+(ii) pooled & OLS & 0.436 & 0.384 & 0.398 & 0.4059 & $-0.0020$; 1/4 \\
+ & Lasso & 0.434 & 0.380 & 0.392 & 0.4021 & $-0.0059$; 1/4 \\
+ & Ridge & 0.435 & 0.383 & 0.395 & 0.4044 & $-0.0036$; 1/4 \\\midrule
+(iii) pooled + asset effects & OLS & 0.441 & 0.384 & 0.391 & 0.4053 & $-0.0026$; 1/4 \\
+ & Lasso & \textbf{0.442} & \textbf{0.383} & \textbf{0.399} & \textbf{0.4079} & \textbf{chosen} \\
+ & Ridge & 0.433 & 0.385 & 0.387 & 0.4018 & $-0.0062$; 1/4 \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{v4/figures/pipelines.pdf}
+\caption{Nested $R^2$ by pipeline and model (\texttt{dataset-v4}). Values below the axis are marked with $\blacktriangledown$.}
+\end{figure}
+
+\textbf{Decisions (fixed in advance).}
+\begin{itemize}
+\item \textbf{Model.} Within pipeline (iii), the Lasso replaces OLS ($+0.0026$, 3 of 4 months), and Ridge does not replace the Lasso. The Lasso's margin over OLS on the full basis is within noise (Diebold--Mariano $t=0.6$, $-0.4$, $1.4$).
+\item \textbf{Pipeline.} Neither other pipeline replaces (iii). The chosen Lasso beats:
+  \begin{itemize}
+  \item the pooled Lasso at $H=5$ and $30$ ($t=3.7$, $3.3$);
+  \item the per-asset Lasso at $H=15$ and $30$ ($t=2.7$, $4.8$).
+  \end{itemize}
+  Per-asset OLS breaks down ($R^2\approx0$ at $H=30$): roughly 120--145 columns fitted on one asset's history overfit, and only the penalty keeps the per-asset pipeline competitive.
+\item \textbf{Against PR \#23.} On identical rows the v4 model scores 0.442, 0.383 and 0.399, against 0.441, 0.383 and 0.395 for the \texttt{dataset-v3} Lasso ($t=0.5$, $-0.4$, $1.3$). The team's basis matches our hand-built features: no loss, and no gain beyond noise. The v4 model's MAE is 0.336, 0.209 and 0.170, and its Mincer--Zarnowitz slope 1.02--1.03.
+\end{itemize}
+
+\textbf{Duplicate indicators and convergence.}
+\begin{itemize}
+\item Global de-duplication drops 10--51 identical indicators per design, and the $H=15$ and $30$ designs are full rank.
+\item At $H=5$, one exact relation remains among four warm-up indicators. The difference of two flags equals the difference of two others, so they are not duplicates; the relation does not affect the Lasso.
+\item Coordinate descent hit its sweep cap in 4 of 555 path fits in pipeline (iii), all at $\lambda\le5\times10^{-6}$. None of the fits behind the reported forecasts did.
+\end{itemize}
+
+\textbf{Leave-one-asset-out.}
+\begin{itemize}
+\item \textbf{Setup.} Each asset is held out in turn: the model is trained on the other 16 assets in the months before $k$ and tested on the held-out asset in month $k$, at the penalty the nested run chose.
+\item \textbf{Every held-out asset beats the baseline} in both variants at every horizon.
+\item \textbf{The cost of not seeing the asset is small} (Table~\ref{tab:loao}): 0.007--0.013 in $R^2$ with no asset information, and 0.002--0.005 when the held-out asset's own past means are used.
+\item \textbf{Interpretation.} The dynamics transfer across assets, and the asset's level is the main asset-specific information.
+\item \textbf{Largest gaps:} NIO (0.04--0.05 at $H=15$ and 30) and, without asset information, ASML.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Leave-one-asset-out, chosen Lasso, liquid 15, pooled $R^2$ against the baseline. In brackets: the same pipeline trained with the asset, on identical rows.}\label{tab:loao}
+\begin{tabular}{lrrr}\toprule
+held-out asset gets & $H=5$ & $H=15$ & $H=30$ \\\midrule
+(ii) no asset information & 0.427 (0.434) & 0.370 (0.380) & 0.379 (0.392) \\
+(iii) own past means & 0.441 (0.442) & 0.379 (0.383) & 0.394 (0.399) \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{v4/figures/loao.pdf}
+\caption{Leave-one-asset-out $R^2$ by held-out asset, chosen Lasso. Each held-out asset is compared with the pipeline-(iii) model trained with it (blue).}
+\end{figure}
+
+\textbf{High-volatility (top-decile) task.}
+\begin{itemize}
+\item \textbf{Label.} RV in the top decile of the asset's own training distribution, exactly as in the team's baseline notebook. Our baseline numbers reproduce the team's table exactly.
+\item \textbf{Score.} The forecast becomes a probability $p=P(y\ge\log\text{threshold})$ under a Gaussian error with the training RMSE.
+\item \textbf{Ranking.} The Lasso raises PR-AUC by 0.10--0.12 (Table~\ref{tab:cls}).
+\item \textbf{Flagging at $p\ge0.5$.} The pre-registered rule is conservative: it flags 1.7--2.4\% of intervals, with precision 0.75--0.79.
+\item \textbf{At the baseline's own flag rate} (a post-hoc comparison), the Lasso has both higher recall and higher precision.
+\item \textbf{Calibration} is S-shaped, because a constant error variance makes the probabilities too moderate, most visibly at $H=5$. Even so, Brier scores beat always predicting the base rate. A recalibration fitted on training months is the obvious next step; it was not pre-registered and is not done here.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Top-decile classification, March--June, all 17 assets (baseline / chosen Lasso). Recall and precision are shown at the baseline's own flag rate of about 7\% (post-hoc) and, for the Lasso, at $p\ge0.5$. Brier: Lasso (always predicting the base rate).}\label{tab:cls}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrcccc c}\toprule
+$H$ & base rate & PR-AUC & recall @7\% & precision @7\% & Lasso @ $p\ge0.5$: rec.\,/\,prec. (flags) & Brier \\\midrule
+5 & 0.062 & 0.399 / 0.508 & 0.45 / 0.54 & 0.41 / 0.49 & 0.20 / 0.75 (1.7\%) & 0.050 (0.058) \\
+15 & 0.048 & 0.539 / 0.642 & 0.63 / 0.69 & 0.45 / 0.49 & 0.40 / 0.78 (2.4\%) & 0.028 (0.046) \\
+30 & 0.038 & 0.581 / 0.698 & 0.72 / 0.78 & 0.41 / 0.44 & 0.50 / 0.79 (2.4\%) & 0.019 (0.037) \\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\begin{enumerate}
+\item \textbf{Large, robust gains over the baseline.} The chosen Lasso cuts squared error by 40--44\% in July ($R^2$ 0.40--0.44) and absolute error by 23--26\%. Forecasts are calibrated (Mincer--Zarnowitz slope 0.99--1.02, against 0.58--0.80 for the baseline) and improve in every asset at every horizon. The baseline's main flaws, over-reaction and an unmodelled intraday pattern, are what the regressions fix.
+\item \textbf{The features matter far more than the estimator.} Recalibrating the baseline alone gives $R^2\approx0.18$, and adding volatility memory, the HAR idea, raises it to 0.34. OLS, Ridge and Lasso then differ by about 0.01.
+\item \textbf{Why shrinkage helps here.} With 175k--600k training rows and about 100 columns, OLS variance is small. Ridge's chosen penalty is therefore light, and the all-groups OLS is nearly as good. The OLS selection rule's 0.002 threshold rejected groups that each add a little but together add about 0.01. Penalised regression captures that without hand-picking. Heavier shrinkage was chosen only where data was scarce (early folds) or the target noisiest ($H=5$).
+\item \textbf{The selection was honest.} Nested scores sit within 0.005 of the in-sample-selected ones, and July lands close to validation: $-0.007$, $+0.021$ and $+0.015$ for Lasso. There is no sign of overfitting to the validation months.
+\item \textbf{Inference must respect overlap.} Consecutive targets share up to $H-1$ minutes, and assets move together. Standard errors clustered by trading day are about 3.8 times the classical OLS ones, so naive $t$-statistics would overstate significance. We select by out-of-sample error, not by $p$-values.
+\item \textbf{The remaining errors are short-horizon noise and the late afternoon.} At $H=5$ much of the error is sampling noise in RV itself, which no forecast can remove. In July all models over-predict by about 0.05--0.10 between roughly 14:00 and 15:30, which is a candidate for richer time-of-day modelling.
+\end{enumerate}
+
+\section{Limitations and disclosure}
+\begin{itemize}
+\item \textbf{July sample.} July has 21 trading days with uneven coverage: AMZN, NET, TSLA and USX have 8 days and NVDA 10. Per-asset July results and the 21-day Diebold--Mariano tests are therefore noisy. With Student-$t$ $p$-values on 20 degrees of freedom (Harvey, Leybourne and Newbold), the Lasso still beats the baseline and the selected OLS at $p<0.001$ at every horizon; Lasso against Ridge at $H=5$ moves from $p=0.060$ to $0.075$ and was not significant under either.
+\item \textbf{COIN} listed in mid-April, so it has the shortest history; with no training history in April, it falls back to pooled means.
+\item \textbf{Configurations evaluated:} OLS, 54 feature sets; Ridge, 34 penalty values; Lasso, 38 penalty values, across 5 months and 3 horizons. After the July test, 2 interaction variants and 2 log-feature variants were checked for each penalised model on March--June only (Section~\ref{sec:interactions}). All are logged. MAE, the small-sample $p$-values and the duplicate-indicator check were added after the PR review and use the same forecasts.
+\item \textbf{An earlier exploratory profile printed July's median target} before the protocols were written; no modelling choice used it.
+\item \textbf{The Lasso solver} hit its sweep limit (20{,}000 sweeps) in 56 of 570 path fits, all at penalties at least ten times below the chosen one for that horizon (none at $H=30$). At the chosen penalties its forecasts match fully converged \texttt{scikit-learn} fits to within $10^{-5}$.
+\item \textbf{Duplicate missing-value indicators.} Indicators are de-duplicated within each feature group but not across groups, so 0--9 identical indicator columns per fold (for example, the 30-minute warm-up flag appears in both memory and return shape) make the design rank-deficient. After the review we refitted every fold without them (\texttt{lasso/duplicate\_flags\_check.py}). Lasso forecasts at the chosen penalties move by at most $10^{-6}$. Sweep-limit fits fall only from 56 to 55: they come from near-collinear features at tiny penalties, not from the duplicates, and coordinate descent needs 37{,}000--80{,}000 sweeps there with or without them. In the all-groups OLS reference ($\lambda=0$), forecasts move only on validation rows where two indicators that are identical in training differ (for example 210 rows in April, $H=30$), and $R^2$ moves by at most 0.0005. No reported result changes. The \texttt{dataset-v4} run (Section~\ref{sec:v4}) de-duplicates indicators across all columns.
+\item \textbf{Unit tests} (\texttt{tests/test\_regression\_lib.py}, 14 tests on synthetic data) check the solvers against \texttt{numpy} and \texttt{scikit-learn}, training-only preprocessing, indicator de-duplication, the metrics and the July guard in both loaders.
+\item \textbf{An independent audit} recomputed every penalty choice, nested score and the model choice from the raw logs, and refitted all nested models with \texttt{scikit-learn}. It also confirmed that data truncated at a month's end gives identical forecasts, and that shuffled targets give no skill.
+\end{itemize}
+
+\end{document}
