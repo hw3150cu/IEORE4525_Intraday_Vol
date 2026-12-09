@@ -154,7 +154,7 @@ Large row-level outputs go to `build/`, which Git ignores.
 | Per-asset pipeline (i) (§6.4) | `python -m tuning.per_asset_xgb --horizon 15 --summary-json tuning/results/optuna_summary_h15_wave3_173_c8020.json` (and H = 5, 30) | 5–11 min per horizon | `tuning/results/per_asset_summary_*.json` |
 | AdaBoost top decile (§7) | four folds as in `classification/README.md`, with `--dataset "$DS" --accept-rebuilt` | 1.5–5 min per fold | compare `build/…/adaboost_results_m{3..6}.csv` with `classification/results/folds/` |
 | Feature screening (§3) | `python scripts/run_feature_screening.py "$DS"` and the other `scripts/screen_*.py` | minutes | `analysis/*.csv` |
-| Final ensemble: Blend-3 + 5% Chronos (added after the lockbox pass) | `experiments/chronos/README.md`, with `--accept-rebuilt` | GPU | `experiments/chronos/results/` |
+| Final Blend-4: Lasso, XGBoost Wave 3, Wave 4 + 5% zero-shot Chronos-3 small (added after the lockbox pass) | `experiments/chronos/README.md`, with `--accept-rebuilt` | GPU | `experiments/chronos/results/` |
 
 **About the July lockbox.** July 2021 was scored exactly once, after the team froze every choice. The
 `--final-pass` modes of `regression/v4/july_v4.py`, `tuning/july_trees.py` and `tuning/july_eval.py`

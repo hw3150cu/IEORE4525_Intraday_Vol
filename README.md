@@ -27,32 +27,50 @@ Out-of-sample R² is measured against the historical-volatility baseline.
 
 These are the official lockbox numbers: the pre-registered lineup, scored once, before Chronos was added.
 
-### Final ensemble: Blend-3 + 5% Chronos
+### Final ensemble: Blend-4 (Lasso, XGBoost Wave 3, XGBoost Wave 4, Chronos-3 small)
 
-Our final ensemble adds a zero-shot Chronos-3 small forecast to Blend-3 at 5% weight:
-`0.95 × (Lasso + Wave 3 + Wave 4) / 3 + 0.05 × Chronos`. It beats Blend-3 at every horizon, in every
-March–June month and in July, and every 95% interval of the gain is above zero. Chronos forecasts on a
+Our final ensemble, **Blend-4**, is a fixed-weight average of four forecasts of `log(RV + ε)`:
+
+| Component | Weight | Model | Source |
+|---|---:|---|---|
+| Lasso | 31.67% | Pooled Lasso with asset ids and per-asset normalized features, 109-column basis | `linear-v0` / `linear-v1` |
+| XGBoost Wave 3 | 31.67% | Optuna-tuned XGBoost, 173 features, 5-seed bag | `models-v1` / `models-final` (`xgb_v1`) |
+| XGBoost Wave 4 | 31.67% | Optuna-tuned XGBoost, 173 features, equal-17 training weights, 5-seed bag | `models-v2` / `models-final` (`xgb_v2`) |
+| Chronos-3 small | 5% | `amazon/chronos-3-small` (156M parameters, `chronos-forecasting` 3.0.0), **zero-shot**: never trained or fine-tuned on our data | `experiments/chronos/results/` |
+
+That is `Blend-4 = 0.95 × (Lasso + Wave 3 + Wave 4) / 3 + 0.05 × Chronos-3`, i.e. 95% Blend-3 plus 5%
+Chronos-3 (not equal 25% weights). For each asset, Chronos-3 reads its own log trailing-RV series on a
+clock grid (up to 385 past points, through each day's 16:00 close, ending at the forecast time) plus six of
+our features as covariates (`minutes_since_open`, `xasset_logrv_mean`, `log_rv_tod_ratio_{H}m`,
+`log_volume_tod_ratio`, `log_spread_mean_{H}m`, and `log_jump_ratio_30m` at H = 30 or `log_jump_ratio_15m`
+otherwise). All assets at the same minute
+are forecast in one call (`cross_learning=True`, no asset id), and the median of its forecast distribution
+is the point forecast. It ran in bfloat16 on a GPU, with weights SHA-256
+`db823149…f6d4` (full hash in `experiments/chronos/results/grid_runs.json`).
+
+Blend-4 beats Blend-3 at every horizon, in every March–June month and in July, and every 95% interval of
+the gain is above zero. Chronos-3 forecasts on a
 clock grid (one forecast every `H` minutes per asset), so both blends are scored on those rows, not on the
 every-minute rows of the table above. Rows scored: 109,648 / 35,579 / 17,064 (March–June) and
 20,405 / 6,625 / 3,180 (July) at H = 5 / 15 / 30; the intervals resample whole trading days.
 
-| H | Mar–Jun Blend-3 R² | Mar–Jun final R² | Gain (95% CI) | July Blend-3 R² | July final R² | July gain (95% CI) |
+| H | Mar–Jun Blend-3 R² | Mar–Jun **Blend-4** R² | Gain (95% CI) | July Blend-3 R² | July **Blend-4** R² | July gain (95% CI) |
 |---|---:|---:|---|---:|---:|---|
 | 5 | 0.4506 | **0.4512** | +6.0 bps (+4.3 to +8.1) | 0.4172 | **0.4194** | +21.9 bps (+2.5 to +46.1) |
 | 15 | 0.4174 | **0.4196** | +22.7 bps (+18.9 to +27.3) | 0.4191 | **0.4203** | +11.8 bps (+2.7 to +23.2) |
 | 30 | 0.4732 | **0.4761** | +29.4 bps (+23.8 to +35.8) | 0.4900 | **0.4919** | +18.6 bps (+8.0 to +30.7) |
 
 What a reader should know about these numbers:
-- **July is post-hoc.** The 5% weight was fixed before any Chronos result, but the other Chronos settings
+- **July is post-hoc.** The 5% weight was fixed before any Chronos result, but the other Chronos-3 settings
   (features, context length, batching) were screened on March–June, and July was scored after the
   official single pass above. The official lockbox numbers stay those of Blend-3.
-- **The gain is small.** Chronos alone is a little weaker than our models and its errors are highly
+- **The gain is small.** Chronos-3 alone is a little weaker than our models and its errors are highly
   correlated with Blend-3's (0.93–0.97), so it adds modest diversification; pooled RMSE barely moves.
-- **Pretraining overlap.** Chronos is not trained on our data, but its public pretraining corpus may
+- **Pretraining overlap.** Chronos-3 is not trained on our data, but its public pretraining corpus may
   include 2021 market data.
 
 Code and results: [`experiments/chronos/`](experiments/chronos/README.md) (`run_grid.py` makes the
-forecasts on a GPU, `score_grid.py` scores the blend; every forecast is in `results/`). Report §8.3 has
+forecasts on a GPU, `score_grid.py` scores Blend-4; every forecast is in `results/`). Report §8.3 has
 the full discussion and `report/figures/eval_chronos_blend_gain.png` the gains by month.
 
 The March–June validation comparison that fixed these choices (all candidate models, Diebold–Mariano
@@ -142,7 +160,7 @@ dataset-v4  (184 columns)  ── scripts/build_dataset_v4.py
     │  intraday_vol/modeling/{support,normalization,preprocessing}.py   fold-local scaling, asset ids, decile labels
     ▼
 baseline/ (hist-vol) · regression/ (OLS/Ridge/Lasso, 3 pipelines) · xgb_baseline/ (untuned XGBoost factorial)
-tuning/ (Optuna Waves 1–4, blends, July lockbox) · classification/ (AdaBoost top decile) · experiments/chronos/ (final 5% blend)
+tuning/ (Optuna Waves 1–4, blends, July lockbox) · classification/ (AdaBoost top decile) · experiments/chronos/ (Chronos-3, final Blend-4)
     ▼
 intraday_vol/evaluation/metrics.py, tuning/metrics.py   MAE, RMSE, OOS R², QLIKE, Spearman, PR-AUC, recall, calibration
 ```
@@ -159,7 +177,7 @@ Module contracts and invariants: [`docs/dataset.md`](docs/dataset.md), [`docs/fe
 | `xgb_baseline/` | Controlled untuned XGBoost factorial: quotes × representation × 3 pipelines (report §6.1) | `xgb_baseline/README.md` |
 | `tuning/` | Optuna tuning Waves 1–4, per-asset pipeline, blends, July lockbox scripts and records (report §6, §8) | `tuning/PROTOCOL_tuning.md` |
 | `classification/` | AdaBoost top-decile classifier: Matthew's V8 notebook and its scripted version (report §7) | `classification/README.md` |
-| `experiments/chronos/` | Zero-shot Chronos-3 forecasts and the final Blend-3 + 5% Chronos ensemble (added after the lockbox pass) | `experiments/chronos/README.md` |
+| `experiments/chronos/` | Zero-shot Chronos-3 small forecasts and the final Blend-4 ensemble (added after the lockbox pass) | `experiments/chronos/README.md` |
 | `scripts/` | Data rebuild/verification, dataset builders, feature screening | `docs/REPRODUCING.md` |
 | `analysis/` | Feature-screening outputs on January–February (report §3) | — |
 | `notebooks/` | Data-cleaning development notebooks (report §2) | — |
@@ -186,7 +204,7 @@ Module contracts and invariants: [`docs/dataset.md`](docs/dataset.md), [`docs/fe
 | | Report: first Word drafts and section structure, §1 Introduction, §2 Data cleaning, §7 Classification. | `report/archive/`, `report/sections/01_*`, `02_*`, `07_*` |
 | **Hao** | Shared pipeline package and dataset builds: targets, features, cross-asset and volatility-decomposition features, transforms, walk-forward folds, metrics, data loader. | `intraday_vol/`, `scripts/` |
 | | XGBoost tuning (Optuna Waves 1–4), per-asset pipeline, linear–tree blends, the July tree pass and the final-evaluation scoring. | `tuning/` (`optuna_xgb.py`, `per_asset_xgb.py`, `blend.py`, `july_trees.py`, `july_eval.py`) |
-| | Zero-shot Chronos-3 experiment and the final Blend-3 + 5% Chronos ensemble. | `experiments/chronos/` |
+| | Zero-shot Chronos-3 small experiment and the final Blend-4 ensemble (Lasso, XGBoost Wave 3, XGBoost Wave 4, Chronos-3). | `experiments/chronos/` |
 | | Scripted port of Matthew's V8 AdaBoost and its matched-row scoring against the regression models. | `classification/run_adaboost.py`, `tuning/score_adaboost.py` |
 | | Code administration and review: maintained `main`, the model releases and the test suite; reviewed teammates' pull requests (baseline, linear models, regression validation, XGBoost baseline, classification); prepared the submission (data rebuild, verification and replication scripts). | `tests/`, `scripts/rebuild_data.py`, `scripts/verify_data.py`, `scripts/replicate_july_scores.py` |
 | | Report: §3 Feature engineering, §6.2–6.4, §8, Appendix A, PDF build. | `report/sections/03_*`, `06_*`, `08_*`, `09_*`; `report/build_pdf.py` |

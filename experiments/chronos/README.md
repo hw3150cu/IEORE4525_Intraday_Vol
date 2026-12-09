@@ -1,6 +1,7 @@
-# Zero-shot Chronos-3 as a fourth blend component: our final ensemble
+# Zero-shot Chronos-3 small: the fourth component of our final Blend-4
 
-Our final ensemble is **95% Equal-Weight Blend-3 (Lasso + Wave 3 + Wave 4) + 5% zero-shot Chronos-3 small**.
+Our final ensemble is **Blend-4**: Lasso, XGBoost Wave 3 and XGBoost Wave 4 at 31.67% each, plus zero-shot
+`amazon/chronos-3-small` at 5% (that is, 95% Equal-Weight Blend-3 + 5% Chronos-3).
 Chronos was added after the official single July pass, so Section 8's official lockbox results stay those
 of the pre-registered Blend-3; the primary test of the Chronos blend is on March–June 2021, and its July
 scores are post-hoc. Chronos is not trained on our data at all (zero-shot), so nothing in it was fitted to
