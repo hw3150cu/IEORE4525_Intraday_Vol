@@ -25,6 +25,36 @@ Out-of-sample R² is measured against the historical-volatility baseline.
 | Wave 4 tuned XGBoost, 5-seed bag (`models-final`, `xgb_v2`) | 0.4251 | 0.4099 | 0.4170 | 0.2378 |
 | **Equal-Weight Blend-3** = (Wave 4 + Wave 3 + Lasso) / 3 | **0.4259** | **0.4130** | **0.4195** | **0.2372** |
 
+These are the official lockbox numbers: the pre-registered lineup, scored once, before Chronos was added.
+
+### Final ensemble: Blend-3 + 5% Chronos
+
+Our final ensemble adds a zero-shot Chronos-3 small forecast to Blend-3 at 5% weight:
+`0.95 × (Lasso + Wave 3 + Wave 4) / 3 + 0.05 × Chronos`. It beats Blend-3 at every horizon, in every
+March–June month and in July, and every 95% interval of the gain is above zero. Chronos forecasts on a
+clock grid (one forecast every `H` minutes per asset), so both blends are scored on those rows, not on the
+every-minute rows of the table above. Rows scored: 109,648 / 35,579 / 17,064 (March–June) and
+20,405 / 6,625 / 3,180 (July) at H = 5 / 15 / 30; the intervals resample whole trading days.
+
+| H | Mar–Jun Blend-3 R² | Mar–Jun final R² | Gain (95% CI) | July Blend-3 R² | July final R² | July gain (95% CI) |
+|---|---:|---:|---|---:|---:|---|
+| 5 | 0.4506 | **0.4512** | +6.0 bps (+4.3 to +8.1) | 0.4172 | **0.4194** | +21.9 bps (+2.5 to +46.1) |
+| 15 | 0.4174 | **0.4196** | +22.7 bps (+18.9 to +27.3) | 0.4191 | **0.4203** | +11.8 bps (+2.7 to +23.2) |
+| 30 | 0.4732 | **0.4761** | +29.4 bps (+23.8 to +35.8) | 0.4900 | **0.4919** | +18.6 bps (+8.0 to +30.7) |
+
+What a reader should know about these numbers:
+- **July is post-hoc.** The 5% weight was fixed before any Chronos result, but the other Chronos settings
+  (features, context length, batching) were screened on March–June, and July was scored after the
+  official single pass above. The official lockbox numbers stay those of Blend-3.
+- **The gain is small.** Chronos alone is a little weaker than our models and its errors are highly
+  correlated with Blend-3's (0.93–0.97), so it adds modest diversification; pooled RMSE barely moves.
+- **Pretraining overlap.** Chronos is not trained on our data, but its public pretraining corpus may
+  include 2021 market data.
+
+Code and results: [`experiments/chronos/`](experiments/chronos/README.md) (`run_grid.py` makes the
+forecasts on a GPU, `score_grid.py` scores the blend; every forecast is in `results/`). Report §8.3 has
+the full discussion and `report/figures/eval_chronos_blend_gain.png` the gains by month.
+
 The March–June validation comparison that fixed these choices (all candidate models, Diebold–Mariano
 tests) is in [`docs/results_mar_jun.md`](docs/results_mar_jun.md).
 
@@ -112,7 +142,7 @@ dataset-v4  (184 columns)  ── scripts/build_dataset_v4.py
     │  intraday_vol/modeling/{support,normalization,preprocessing}.py   fold-local scaling, asset ids, decile labels
     ▼
 baseline/ (hist-vol) · regression/ (OLS/Ridge/Lasso, 3 pipelines) · xgb_baseline/ (untuned XGBoost factorial)
-tuning/ (Optuna Waves 1–4, blends, July lockbox) · classification/ (AdaBoost top decile) · experiments/chronos/ (exploratory)
+tuning/ (Optuna Waves 1–4, blends, July lockbox) · classification/ (AdaBoost top decile) · experiments/chronos/ (final 5% blend)
     ▼
 intraday_vol/evaluation/metrics.py, tuning/metrics.py   MAE, RMSE, OOS R², QLIKE, Spearman, PR-AUC, recall, calibration
 ```
@@ -128,8 +158,8 @@ Module contracts and invariants: [`docs/dataset.md`](docs/dataset.md), [`docs/fe
 | `regression/` | OLS, Ridge, Lasso: early studies (`OLS/`, `ridge/`, `lasso/`), the final `dataset-v4` run (`v4/`), July test (`july_test/`), feature validation (`validation/`) | `regression/v4/PROTOCOL_v4.md` |
 | `xgb_baseline/` | Controlled untuned XGBoost factorial: quotes × representation × 3 pipelines (report §6.1) | `xgb_baseline/README.md` |
 | `tuning/` | Optuna tuning Waves 1–4, per-asset pipeline, blends, July lockbox scripts and records (report §6, §8) | `tuning/PROTOCOL_tuning.md` |
-| `classification/` | AdaBoost top-decile classifier (report §7) | `classification/README.md` |
-| `experiments/chronos/` | Exploratory zero-shot Chronos blend component (not part of the frozen lineup) | `experiments/chronos/README.md` |
+| `classification/` | AdaBoost top-decile classifier: Matthew's V8 notebook and its scripted version (report §7) | `classification/README.md` |
+| `experiments/chronos/` | Zero-shot Chronos-3 forecasts and the final Blend-3 + 5% Chronos ensemble (added after the lockbox pass) | `experiments/chronos/README.md` |
 | `scripts/` | Data rebuild/verification, dataset builders, feature screening | `docs/REPRODUCING.md` |
 | `analysis/` | Feature-screening outputs on January–February (report §3) | — |
 | `notebooks/` | Data-cleaning development notebooks (report §2) | — |
@@ -148,13 +178,29 @@ Module contracts and invariants: [`docs/dataset.md`](docs/dataset.md), [`docs/fe
 
 ## Team and contributions
 
-| Area | Members | Main locations |
+| Member | What they did | Where it is |
 |---|---|---|
-| Data cleaning, classification, report assembly | Matthew | `intraday_vol/data/cleaning.py`, `notebooks/`, `classification/`, report §1, §2, §7, §8 |
-| Pipeline infrastructure, feature engineering, tuning, blends, July tree pass | Hao | `intraday_vol/`, `scripts/`, `tuning/`, report §3, §6.2–6.4, Appendix A |
-| Feature diagnostics, linear models | Cheryl | `regression/validation/`, `analysis/`, report §3.3, §5 |
-| Historical-volatility baseline, linear models, linear July pass | Myron | `baseline/`, `regression/`, report §4, §5 |
-| XGBoost baseline factorial | Adam | `xgb_baseline/`, report §6.1 |
+| **Matthew** | Data cleaning: developed the cleaning procedure (trade, bid and ask blocks parsed separately and merged on timestamp, regular session only, staleness indicators), now used by the pipeline as `intraday_vol/data/cleaning.py`. | `notebooks/IEOR 4525 Phase 1, Data Cleaning*.ipynb` (V1–V4) |
+| | AdaBoost top-decile classifier: training-fold decile labels, depth-1 stumps per asset and horizon, March–June folds, PR-AUC / recall / calibration by asset, horizon, fold and regime. | `classification/IEOR 4525 Classification SubTask, V8.ipynb`; scripted as `classification/run_adaboost.py` |
+| | Raised the checks that forward targets stay within one session and the questions that fixed the output format and the final-evaluation method. | GitHub issues |
+| | Report: first Word drafts and section structure, §1 Introduction, §2 Data cleaning, §7 Classification. | `report/archive/`, `report/sections/01_*`, `02_*`, `07_*` |
+| **Hao** | Shared pipeline package and dataset builds: targets, features, cross-asset and volatility-decomposition features, transforms, walk-forward folds, metrics, data loader. | `intraday_vol/`, `scripts/` |
+| | XGBoost tuning (Optuna Waves 1–4), per-asset pipeline, linear–tree blends, the July tree pass and the final-evaluation scoring. | `tuning/` (`optuna_xgb.py`, `per_asset_xgb.py`, `blend.py`, `july_trees.py`, `july_eval.py`) |
+| | Zero-shot Chronos-3 experiment and the final Blend-3 + 5% Chronos ensemble. | `experiments/chronos/` |
+| | Scripted port of Matthew's V8 AdaBoost and its matched-row scoring against the regression models. | `classification/run_adaboost.py`, `tuning/score_adaboost.py` |
+| | Code administration and review: maintained `main`, the model releases and the test suite; reviewed teammates' pull requests (baseline, linear models, regression validation, XGBoost baseline, classification); prepared the submission (data rebuild, verification and replication scripts). | `tests/`, `scripts/rebuild_data.py`, `scripts/verify_data.py`, `scripts/replicate_july_scores.py` |
+| | Report: §3 Feature engineering, §6.2–6.4, §8, Appendix A, PDF build. | `report/sections/03_*`, `06_*`, `08_*`, `09_*`; `report/build_pdf.py` |
+| **Cheryl** | Linear models, diagnostics side: feature ablation and signal-decay tools. | `intraday_vol/evaluation/ablation.py`, `intraday_vol/evaluation/signal_decay.py`, `scripts/run_feature_diagnostics.py` |
+| | Validation of the final Lasso on `dataset-v4`: look-ahead and design-matrix checks, leave-one-family-out and permutation importance, time-of-day importance, signal decay, residual and staleness diagnostics. | `regression/validation/` (write-up: `feature_ablation_signal_decay_report.pdf`) |
+| | Why the linear models use the 109-column basis rather than the trees' 173, with a post-hoc 173-column check kept out of July. | `regression/v4/posthoc_all173.py`, `regression/v4/results/all173_structure_POSTHOC.csv` |
+| | Report: §3.3 ablation summary, §5.4 validation and feature importance, the 109-column rationale in §5. | `report/sections/03_*`, `05_*` |
+| **Myron** | Historical-volatility baseline. | `baseline/` (`historical_vol_baseline.ipynb`, `baseline_report.pdf`) |
+| | Linear models, modelling side: first OLS, Ridge and Lasso studies with Diebold–Mariano model choice, and post-hoc checks of the interaction terms and log features. | `regression/OLS/`, `regression/ridge/`, `regression/lasso/`, `regression/penalized_lib.py`, `regression/model_choice.ipynb`, `regression/regression_report.pdf` |
+| | Final linear run on `dataset-v4` across the three training pipelines and evaluation slices, the March–June forecast export (`linear-v0`) and the single July Lasso pass (`linear-v1`). | `regression/v4/` (`run_v4.py`, `v4_lib.py`, `eval_slices.py`, `export_forecasts.py`, `july_v4.py`, `PROTOCOL_v4.md`) |
+| | Report: §4.2 baseline, §5.1–5.3 and §5.5 linear models. | `report/sections/04_*`, `05_*` |
+| **Adam** | Controlled untuned XGBoost comparison: 18 configurations per horizon (with or without quote features × raw, per-ticker z-score or both × pooled, pooled with ticker IDs or per-ticker), four March–June folds, scored on matched rows against the baseline, with unit tests and comparison figures. | `xgb_baseline/` (`inputs.py`, `representations.py`, `training.py`, `per_ticker.py`, `evaluation.py`, `graphic_tables.py`, `test_*.py`) |
+| | Refit of each horizon's validation winner and its July holdout check (preliminary, disclosed in §6.1). | `xgb_baseline/final_holdout.py`, `xgb_baseline/results/` |
+| | Report: §6.1 controlled XGBoost baseline. | `report/sections/06_*` |
 
 AI assistance is disclosed per member in report §10.3 (`report/sections/10_references_and_ai_disclosure.md`).
 

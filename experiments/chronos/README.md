@@ -1,10 +1,10 @@
-# Zero-shot Chronos-3 as a fourth blend component (exploratory)
+# Zero-shot Chronos-3 as a fourth blend component: our final ensemble
 
-An exploratory check of whether a pretrained time-series foundation model adds information to our frozen
-Equal-Weight Blend-3 (Lasso + Wave 3 + Wave 4). It is **not** part of the frozen lineup and does not change
-Section 8's official July results; the primary test is on March–June 2021, followed by a post-hoc July
-check run after the official single pass. Chronos is not trained on our data at all (zero-shot), so nothing
-in it was fitted to the months it is scored on.
+Our final ensemble is **95% Equal-Weight Blend-3 (Lasso + Wave 3 + Wave 4) + 5% zero-shot Chronos-3 small**.
+Chronos was added after the official single July pass, so Section 8's official lockbox results stay those
+of the pre-registered Blend-3; the primary test of the Chronos blend is on March–June 2021, and its July
+scores are post-hoc. Chronos is not trained on our data at all (zero-shot), so nothing in it was fitted to
+the months it is scored on.
 
 ## Result
 

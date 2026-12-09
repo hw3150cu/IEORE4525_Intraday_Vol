@@ -1,6 +1,14 @@
 # AdaBoost top-decile classification (March–June)
 
-`run_adaboost.py` is the standalone Python implementation of Matthew Klein's V8 classifier (`a4fc466`). It preserves the V8 row filtering, training-fold 90th-percentile labels, depth-1 AdaBoost stumps, seed, and slice metrics while adding:
+Matthew's original classifier is the notebook
+[`IEOR 4525 Classification SubTask, V8.ipynb`](IEOR%204525%20Classification%20SubTask%2C%20V8.ipynb),
+kept with its saved outputs. It builds training-fold 90th-percentile labels per asset and horizon, fits
+depth-1 AdaBoost stumps on each expanding March–June fold, and reports PR-AUC, recall, accuracy and Brier
+calibration by asset, horizon, fold and volatility regime, plus pooled metrics. It reads
+`features/feature_dataset_all.parquet` (the rebuilt `dataset-v4` file, see `docs/REPRODUCING.md`) relative
+to the folder it is run from. V8 is the last of Matthew's versions; earlier ones are not kept.
+
+`run_adaboost.py` is the standalone Python implementation of that V8 classifier (`a4fc466`). It preserves the V8 row filtering, training-fold 90th-percentile labels, depth-1 AdaBoost stumps, seed, and slice metrics while adding:
 
 - a byte-for-byte official **dataset-v4** guard;
 - an explicit January–June filter before any labels/folds are built;
