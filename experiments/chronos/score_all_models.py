@@ -4,8 +4,8 @@ Chronos-3 forecasts once every H minutes per asset (the clock grid), so Blend-4 
 script scores the benchmark, Lasso, Wave 3, Wave 4, Chronos-3 alone, Blend-3 and Blend-4 on exactly those rows,
 from the published forecasts. Nothing is refitted.
 
-    python experiments/chronos/score_all_models.py --forecasts build/linear-v0 build/linear-v1 \
-        build/models-v1 build/models-v2 build/models-final
+    gh release download final -D build/final
+    python experiments/chronos/score_all_models.py --forecasts build/final
 
 Writes experiments/chronos/results/grid_all_models.csv (Equal-17 OOS R^2 and pooled RMSE per period, horizon, model).
 """

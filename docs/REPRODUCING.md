@@ -39,27 +39,25 @@ python -m unittest xgb_baseline.test_inputs -v
 `requirements.txt` pins the exact versions we verified together. Optional tools, needed only for
 some extras and not installed by it: `jupyter` to rerun the notebooks (`pip install notebook`),
 `pandoc` ≥ 3 and Chrome/Chromium to rebuild the report PDF, and `torch` + `chronos-forecasting`
-(GPU) for the exploratory Chronos experiment.
+(GPU) to regenerate the Chronos-3 forecasts of Blend-4 (re-scoring needs only the committed forecasts).
 
-The trained models and their forecasts are attached to this repository's **GitHub Releases**
-(the repository is private, so use your invitation: run `gh auth login` once, or download the files
-from the Releases page in the browser):
+The trained models and their forecasts are attached to this repository's GitHub release **`final`**
+(download them with the GitHub CLI, or from the Releases page in the browser). The artifact names used
+below and in the report (`models-v0/v1/v2`, `models-final`, `linear-v0/v1`) each have a manifest in it:
 
 ```sh
-for t in models-v0 models-v1 models-v2 models-final linear-v0 linear-v1; do
-  gh release download "$t" -D "build/$t"
-  (cd "build/$t" && sha256sum -c SHA256SUMS.txt)          # macOS: shasum -a 256 -c
-done
+gh release download final -D build/final
+(cd build/final && sha256sum -c SHA256SUMS.txt)            # macOS: shasum -a 256 -c
 python - <<'EOF'
 import xgboost as xgb
 from intraday_vol.api import read_parquet_robust
-b = xgb.Booster(); b.load_model("build/models-v2/xgb_v2_h15_fold4_jun.ubj")
+b = xgb.Booster(); b.load_model("build/final/xgb_v2_h15_fold4_jun.ubj")
 print("Wave 4 H=15 booster:", b.num_boosted_rounds(), "trees,", len(b.feature_names or []), "features")
-print(read_parquet_robust("build/models-final/xgb_v2_h15_july.parquet").head())
+print(read_parquet_robust("build/final/xgb_v2_h15_july.parquet").head())
 EOF
 ```
 
-| Release | Files | Report |
+| Artifact (in release `final`) | Files | Report |
 |---|---|---|
 | `models-v0` | `xgb_v0_h{5,15,30}_fold4_jun.ubj`, `xgb_v0_h{H}_val_mar_jun.parquet` — untuned XGBoost | §6 |
 | `models-v1` | `xgb_v1_h{H}_fold4_jun.ubj`, `xgb_v1_h{H}_val_mar_jun.parquet` — Wave 3 tuned XGBoost | §6.2–6.4 |
@@ -69,7 +67,7 @@ EOF
 | `models-final` | `xgb_v{1,2}_h{H}_july.parquet` (+ per-seed files and per-pair records) — trees, July lockbox | §8 |
 
 `*_fold4_jun.ubj` is the booster trained on January–May that produced the June forecasts. Every
-release's JSON manifest lists features, hyperparameters, seeds and row counts.
+artifact's JSON manifest lists features, hyperparameters, seeds and row counts.
 
 ## Level 1 — rebuild and verify the data
 
@@ -113,12 +111,12 @@ df = load_dataset()                                    # dataset-v4, 873,103 × 
 ## Level 2 — re-score the reported tables from the released forecasts
 
 Below, `DS=~/.cache/intraday_vol/dataset-v4/feature_dataset_all.parquet`, and level 0 has put the
-releases under `build/`.
+release files in `build/final/`.
 
 **July 2021 lockbox (report §8, the headline table).**
 
 ```sh
-python scripts/replicate_july_scores.py --forecasts build/linear-v1 build/models-final
+python scripts/replicate_july_scores.py --forecasts build/final
 ```
 
 This script recomputes all seven July tables with the team's scoring function
@@ -129,12 +127,12 @@ It writes them to `build/replication/` and compares every cell with
 **March–June, all models (report §5–§6, `docs/results_mar_jun.md`).**
 
 ```sh
-python -m tuning.july_eval dryrun --forecasts build/linear-v0 build/models-v1 build/models-v2 --dataset "$DS"
+python -m tuning.july_eval dryrun --forecasts build/final --dataset "$DS"
 #   → "dry run passed: the committed March-June numbers are reproduced"
-python -m tuning.blend --lasso-dir build/linear-v0 --wave3-dir build/models-v1 --wave4-dir build/models-v2
+python -m tuning.blend --lasso-dir build/final --wave3-dir build/final --wave4-dir build/final
 #   → rewrites tuning/results/blend_*
 python -m tuning.score_adaboost --adaboost classification/results/adaboost_mar_jun.parquet \
-  --dataset "$DS" --forecasts build/linear-v0 build/models-v1 build/models-v2
+  --dataset "$DS" --forecasts build/final
 #   → rewrites tuning/results/mar_jun_*_with_adaboost.csv (report §7 comparison table)
 python scripts/compare_results.py tuning/results      # → "OK: all regenerated numbers match the committed results"
 ```
@@ -147,9 +145,9 @@ Large row-level outputs go to `build/`, which Git ignores.
 | Stage (report §) | Command | Time | Check |
 |---|---|---|---|
 | Historical-vol baseline (§4) | run `baseline/historical_vol_baseline.ipynb` | minutes | `compare_results.py baseline/results` |
-| Linear models, 3 pipelines + LOAO + classification (§5) | `python regression/v4/run_v4.py main`; `… loao 5` / `loao 15` / `loao 30`; `… loao_score`; `… classify`; then `python regression/v4/export_forecasts.py` → `build/linear-v0/` | see `regression/v4/PROTOCOL_v4.md` | `compare_results.py regression/v4/results`; exported forecasts match release `linear-v0` |
+| Linear models, 3 pipelines + LOAO + classification (§5) | `python regression/v4/run_v4.py main`; `… loao 5` / `loao 15` / `loao 30`; `… loao_score`; `… classify`; then `python regression/v4/export_forecasts.py` → `build/linear-v0/` | see `regression/v4/PROTOCOL_v4.md` | `compare_results.py regression/v4/results`; exported forecasts match the `linear-v0` files in release `final` |
 | XGBoost baseline factorial (§6.1) | `python -m xgb_baseline.main --horizon 5` (then 15, 30) | per `xgb_baseline/README.md` | `compare_results.py xgb_baseline/results` |
-| **Tuned trees, refit check (§6, §8)** | `mkdir -p build/published && cp build/models-v1/*_val_mar_jun.parquet build/models-v2/xgb_v2_*_val_mar_jun.parquet build/published/` then `python -m tuning.july_trees dryrun --parquet "$DS" --published build/published --n-jobs 6` (`--pairs w3h5 w4h30 …` splits the six wave/horizon pairs across machines; then `python -m tuning.july_trees assemble --month 2021-06`) | 9–26 min per pair | refits January–May with the frozen settings and 5 seeds, predicts June, compares with the released forecasts; `tuning/results/july_trees_dryrun.csv` reports `reproduced=True` for all six pairs |
+| **Tuned trees, refit check (§6, §8)** | `mkdir -p build/published && cp build/final/xgb_v1_*_val_mar_jun.parquet build/final/xgb_v2_*_val_mar_jun.parquet build/published/` then `python -m tuning.july_trees dryrun --parquet "$DS" --published build/published --n-jobs 6` (`--pairs w3h5 w4h30 …` splits the six wave/horizon pairs across machines; then `python -m tuning.july_trees assemble --month 2021-06`) | 9–26 min per pair | refits January–May with the frozen settings and 5 seeds, predicts June, compares with the released forecasts; `tuning/results/july_trees_dryrun.csv` reports `reproduced=True` for all six pairs |
 | Tuned trees, full searches (§6.2) | Wave 3 / Wave 4 commands in `tuning/PROTOCOL_tuning.md` §5 | 0.5–6 h per horizon at 6 threads | `tuning/results/optuna_summary_h{H}_{tag}.json` |
 | Per-asset pipeline (i) (§6.4) | `python -m tuning.per_asset_xgb --horizon 15 --summary-json tuning/results/optuna_summary_h15_wave3_173_c8020.json` (and H = 5, 30) | 5–11 min per horizon | `tuning/results/per_asset_summary_*.json` |
 | AdaBoost top decile (§7) | four folds as in `classification/README.md`, with `--dataset "$DS" --accept-rebuilt` | 1.5–5 min per fold | compare `build/…/adaboost_results_m{3..6}.csv` with `classification/results/folds/` |

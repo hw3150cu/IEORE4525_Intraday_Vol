@@ -85,8 +85,8 @@ python experiments/chronos/run_grid.py --horizon 15 --context 385 \
     --dataset /path/to/feature_dataset_all.parquet \
     --model /path/to/chronos-3-small:db823149c223b1c164acac77a93ad1878589a5ba95d89d74ca56c6f2e97dd6d4 \
     --shard 0/3 --out build/chronos_grid
-# score against the published linear-v0 / models-v1 / models-v2 March–June forecasts
-python experiments/chronos/score_grid.py --forecasts build/linear-v0 build/models-v1 build/models-v2
+# score against the published linear-v0 / models-v1 / models-v2 March–June forecasts (release `final`)
+python experiments/chronos/score_grid.py --forecasts build/final
 ```
 
 ## Files

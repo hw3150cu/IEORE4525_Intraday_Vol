@@ -91,7 +91,7 @@ tests) is in [`docs/results_mar_jun.md`](docs/results_mar_jun.md).
 | Kept | Where |
 |---|---|
 | All code: cleaning, features, targets, validation, models, tuning, evaluation | `intraday_vol/`, `baseline/`, `regression/`, `xgb_baseline/`, `tuning/`, `classification/`, `experiments/`, `scripts/` |
-| Trained models and their forecasts | [GitHub Releases](../../releases) — see *Models* below |
+| Trained models and their forecasts | [GitHub release `final`](../../releases/tag/final) — see *Models* below |
 | Result tables, logs, figures, run-once lockbox records | `*/results/`, `*/figures/`, `report/figures/` |
 | Report, protocols, documentation | `report/`, `docs/`, `*/PROTOCOL*.md`, `*/README.md` |
 | Unit tests | `tests/`, `xgb_baseline/test_inputs.py` |
@@ -103,13 +103,16 @@ tests) is in [`docs/results_mar_jun.md`](docs/results_mar_jun.md).
 | Literature PDFs | Publisher copyright | Citations in report §10; annotated list in [`papers/README.md`](papers/README.md) |
 | Assignment handout | Course material | Course site; its requirements are summarized below |
 
-## Models (GitHub Releases)
+## Models (GitHub release `final`)
 
-Each release has a JSON manifest (inputs, settings, seeds, row counts) and a `SHA256SUMS.txt`.
+All trained models and forecasts are in one GitHub release, **`final`**, with one `SHA256SUMS.txt` and one JSON
+manifest per artifact below (inputs, settings, seeds, row counts). The artifact names (`models-v0` … `linear-v1`)
+are used throughout the report and code; during development each was its own release.
+Every reported number is re-scored from these forecast files: nothing needs to be refitted.
 Forecast parquets hold `timestamp, asset, y_true, y_base, y_pred` (log-RV target, baseline and forecast),
 with no prices or volumes.
 
-| Release | Contents | Produced by |
+| Artifact (manifest) | Contents | Produced by |
 |---|---|---|
 | `models-v0` | Untuned XGBoost (123 candidate features, fixed parameters): June-fold boosters `xgb_v0_h{H}_fold4_jun.ubj` + March–June forecasts | pre-Optuna probe; exact parameters in `models_v0_manifest.json` |
 | `models-v1` | **Wave 3** tuned XGBoost (173 features, 5-seed bag): boosters + March–June forecasts | `python -m tuning.optuna_xgb … --tag wave3_173_c8020` |
@@ -119,8 +122,9 @@ with no prices or volumes.
 | `models-final` | Wave 3 & Wave 4 July 2021 lockbox forecasts (ensemble + per-seed) | `python -m tuning.july_trees july --final-pass` |
 
 ```sh
-gh release download models-v2 -D build/models-v2      # or download from the Releases page
-python -c "import xgboost as xgb; b = xgb.Booster(); b.load_model('build/models-v2/xgb_v2_h15_fold4_jun.ubj'); print(b.num_boosted_rounds())"
+gh release download final -D build/final            # or download from the Releases page (251 MB)
+(cd build/final && sha256sum -c SHA256SUMS.txt)       # macOS: shasum -a 256 -c
+python -c "import xgboost as xgb; b = xgb.Booster(); b.load_model('build/final/xgb_v2_h15_fold4_jun.ubj'); print(b.num_boosted_rounds())"
 ```
 
 ## Replicating our results (short version)
@@ -133,9 +137,8 @@ python -m pytest -q -W error                              # 397 unit tests, no d
 # copy the 17 course CSVs into raw_data/   (see raw_data/README.md)
 python scripts/rebuild_data.py                            # panels-v1, dataset-v3, dataset-v4 → ~/.cache/intraday_vol
 python scripts/verify_data.py                             # must print "OK: every file matches the published data"
-gh release download linear-v1    -D build/linear-v1    -p '*.parquet'
-gh release download models-final -D build/models-final -p '*.parquet'
-python scripts/replicate_july_scores.py --forecasts build/linear-v1 build/models-final   # re-scores the July lockbox
+gh release download final -D build/final
+python scripts/replicate_july_scores.py --forecasts build/final   # re-scores the July lockbox
 ```
 
 Every step above was run from a clean checkout of this commit before submission: the rebuild matched

@@ -14,7 +14,7 @@ Inputs:
 
 * ``--forecasts``: folders holding the July forecast files of the
   ``linear-v1`` (``lasso_v4_h{5,15,30}_july.parquet``) and ``models-final``
-  (``xgb_v{1,2}_h{5,15,30}_july.parquet``) GitHub releases;
+  (``xgb_v{1,2}_h{5,15,30}_july.parquet``) artifacts, all in the ``final`` GitHub release;
 * ``--dataset``: the rebuilt ``dataset-v4`` combined file (default
   ``~/.cache/intraday_vol/dataset-v4/feature_dataset_all.parquet``, written by
   ``scripts/rebuild_data.py``); only its targets and backward RV are read, for
@@ -22,9 +22,8 @@ Inputs:
 
 Usage (from the repository root)::
 
-    gh release download linear-v1    -D build/linear-v1    -p '*.parquet' -p SHA256SUMS.txt
-    gh release download models-final -D build/models-final -p '*.parquet' -p SHA256SUMS.txt
-    python scripts/replicate_july_scores.py --forecasts build/linear-v1 build/models-final
+    gh release download final -D build/final
+    python scripts/replicate_july_scores.py --forecasts build/final
 
 Exit status 0 means every committed July number was reproduced.
 """

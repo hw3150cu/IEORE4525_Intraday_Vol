@@ -504,7 +504,7 @@ simple equal average is at or near the top.</p>
 
 ### 6.4 Model freeze
 
-All March–June forecasts and the June models are published as GitHub releases. Before July we froze five entries:
+All March–June forecasts and the June models are published in the GitHub release `final`. Before July we froze five entries:
 the benchmark, the Lasso, Wave 3, Wave 4 and Blend-3 (equal one-third weights at every horizon). A post-hoc check of
 ElasticNet in place of the Lasso was significantly worse and changed nothing.
 
