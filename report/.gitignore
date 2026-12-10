@@ -1,5 +1,7 @@
 compiled_report.md
 *.pdf
 !IEOR4525_Final_Report.pdf
+!IEOR4525_Final_Report_Simplified.pdf
+.~lock.*
 *.docx
 !archive/*.docx

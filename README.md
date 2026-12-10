@@ -8,7 +8,9 @@ for, plus a top-decile high-volatility classifier. Validation is an expanding mo
 over March–June with an embargo of at least `H` minutes, and July 2021 was scored exactly once as
 an untouched lockbox.
 
-**Read first:** the compiled report [`report/IEOR4525_Final_Report.pdf`](report/IEOR4525_Final_Report.pdf)
+**Read first:** the short version [`report/IEOR4525_Final_Report_Simplified.pdf`](report/IEOR4525_Final_Report_Simplified.pdf)
+(editable slides: [`report/IEOR4525_Final_Report_Simplified.pptx`](report/IEOR4525_Final_Report_Simplified.pptx)), the full
+compiled report [`report/IEOR4525_Final_Report.pdf`](report/IEOR4525_Final_Report.pdf)
 (Markdown sources in [`report/sections/`](report/sections/)), then
 [`docs/REPRODUCING.md`](docs/REPRODUCING.md) to replicate it.
 
@@ -26,6 +28,12 @@ Out-of-sample R² is measured against the historical-volatility baseline.
 | **Equal-Weight Blend-3** = (Wave 4 + Wave 3 + Lasso) / 3 | **0.4259** | **0.4130** | **0.4195** | **0.2372** |
 
 These are the official lockbox numbers: the pre-registered lineup, scored once, before Chronos was added.
+
+Untuned XGBoost was not part of that pass. Adam's untuned model (Section 6.1 of the report) was scored on July
+once before any tuning, on the same July rows but the earlier `dataset-v3` features, and only its pooled R² was
+recorded: 0.470 / 0.437 / 0.399 at H = 5 / 15 / 30, against 0.470 / 0.449 / 0.426 for tuned Wave 3 and
+0.473 / 0.452 / 0.429 for Blend-3 on the same pooled metric (untuned: `xgb_baseline/results/preliminary_july_dataset_v3/`; others:
+`tuning/results/final_eval_july_regression.csv`, slice `all_17`). Tuning adds little at 5 minutes and about +0.01 to +0.03 at 15 and 30 minutes.
 
 ### Final ensemble: Blend-4 (Lasso, XGBoost Wave 3, XGBoost Wave 4, Chronos-3 small)
 
@@ -49,7 +57,9 @@ is the point forecast. It ran in bfloat16 on a GPU, with weights SHA-256
 `db823149…f6d4` (full hash in `experiments/chronos/results/grid_runs.json`).
 
 Blend-4 beats Blend-3 at every horizon, in every March–June month and in July, and every 95% interval of
-the gain is above zero. Chronos-3 forecasts on a
+the gain is above zero. `experiments/chronos/score_all_models.py` scores every model (Lasso, Wave 3, Wave 4, Chronos-3 alone,
+Blend-3, Blend-4) on these same rows (`results/grid_all_models.csv`); Blend-4 is the best of them at every horizon in
+both periods. Chronos-3 forecasts on a
 clock grid (one forecast every `H` minutes per asset), so both blends are scored on those rows, not on the
 every-minute rows of the table above. Rows scored: 109,648 / 35,579 / 17,064 (March–June) and
 20,405 / 6,625 / 3,180 (July) at H = 5 / 15 / 30; the intervals resample whole trading days.

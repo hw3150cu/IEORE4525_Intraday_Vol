@@ -1,0 +1,43 @@
+period,H,rows,model,eq17_r2,rmse
+Mar-Jun,5,109648,Historical benchmark,0.0,1.1336
+Mar-Jun,5,109648,Lasso,0.4394,0.8316
+Mar-Jun,5,109648,Wave 3 XGBoost,0.4481,0.8366
+Mar-Jun,5,109648,Wave 4 XGBoost,0.4499,0.83
+Mar-Jun,5,109648,Chronos-3 alone,0.4275,0.8781
+Mar-Jun,5,109648,Blend-3,0.4506,0.8286
+Mar-Jun,5,109648,Blend-4,0.4512,0.8293
+Mar-Jun,15,35579,Historical benchmark,0.0,0.5114
+Mar-Jun,15,35579,Lasso,0.3992,0.3857
+Mar-Jun,15,35579,Wave 3 XGBoost,0.4105,0.3862
+Mar-Jun,15,35579,Wave 4 XGBoost,0.4134,0.3844
+Mar-Jun,15,35579,Chronos-3 alone,0.3986,0.3881
+Mar-Jun,15,35579,Blend-3,0.4174,0.383
+Mar-Jun,15,35579,Blend-4,0.4196,0.3825
+Mar-Jun,30,17064,Historical benchmark,0.0,0.3432
+Mar-Jun,30,17064,Lasso,0.4572,0.2532
+Mar-Jun,30,17064,Wave 3 XGBoost,0.4642,0.2522
+Mar-Jun,30,17064,Wave 4 XGBoost,0.4648,0.2516
+Mar-Jun,30,17064,Chronos-3 alone,0.45,0.2541
+Mar-Jun,30,17064,Blend-3,0.4732,0.2498
+Mar-Jun,30,17064,Blend-4,0.4761,0.2492
+July (post-hoc),5,20405,Historical benchmark,0.0,1.1359
+July (post-hoc),5,20405,Lasso,0.4121,0.8383
+July (post-hoc),5,20405,Wave 3 XGBoost,0.4129,0.8353
+July (post-hoc),5,20405,Wave 4 XGBoost,0.4163,0.8329
+July (post-hoc),5,20405,Chronos-3 alone,0.4123,0.8886
+July (post-hoc),5,20405,Blend-3,0.4172,0.8325
+July (post-hoc),5,20405,Blend-4,0.4194,0.8329
+July (post-hoc),15,6625,Historical benchmark,0.0,0.5425
+July (post-hoc),15,6625,Lasso,0.4032,0.4078
+July (post-hoc),15,6625,Wave 3 XGBoost,0.4187,0.4067
+July (post-hoc),15,6625,Wave 4 XGBoost,0.4174,0.4058
+July (post-hoc),15,6625,Chronos-3 alone,0.3829,0.4139
+July (post-hoc),15,6625,Blend-3,0.4191,0.4052
+July (post-hoc),15,6625,Blend-4,0.4203,0.405
+July (post-hoc),30,3180,Historical benchmark,0.0,0.3795
+July (post-hoc),30,3180,Lasso,0.4641,0.2768
+July (post-hoc),30,3180,Wave 3 XGBoost,0.4896,0.2703
+July (post-hoc),30,3180,Wave 4 XGBoost,0.4908,0.2711
+July (post-hoc),30,3180,Chronos-3 alone,0.4556,0.2763
+July (post-hoc),30,3180,Blend-3,0.49,0.2708
+July (post-hoc),30,3180,Blend-4,0.4919,0.2704
