@@ -236,6 +236,17 @@ AI assistance is disclosed per member in report §10.3 (`report/sections/10_refe
 
 For submission the development history (feature branches, pull requests, data releases) was squashed
 into a single commit so that no licensed data or personal information remains in Git. Commit hashes and
-pull-request numbers (`#NN`) recorded in result manifests, lockbox markers, protocols and release notes
-refer to that earlier development history, and the compute machines appear only as `worker-1/2/3`;
-the result files and numbers themselves are unchanged.
+pull-request numbers (`#NN`) in lockbox markers, protocols and older notes refer to that earlier
+development history, and the compute machines appear only as `worker-1/2/3`; the result files and numbers
+themselves are unchanged. The release manifests and the `tuning/results/*_source.json` run records now
+cite `655653f` as `commit`, keep the original ID as `pre_squash_commit`, and say in `commit_note` that the
+producing script and the modules it imports are byte-identical at both commits (apart from docstrings and
+one error message in `intraday_vol/api.py`). On 2026-12-10 the history was rewritten once more to drop one
+printed output of `notebooks/IEOR 4525 Phase 1, Data Cleaning V2.ipynb` that listed licensed minute bars;
+no code, result or other file changed. The run-once lockbox markers (`*_SCORED_ONCE*.txt`) are left
+exactly as written at run time.
+
+## License
+
+Our code, documentation, report and figures are released under the [MIT License](LICENSE). The license
+grants no rights to the Bloomberg-sourced course data, which this repository and its releases do not contain.
