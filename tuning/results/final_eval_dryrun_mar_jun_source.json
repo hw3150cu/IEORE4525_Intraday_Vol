@@ -1,8 +1,8 @@
 {
  "script": "tuning/july_eval.py",
- "commit": "655653f8b99270077684e1c7bdcc4c43aa5c4a52",
+ "commit": "d97bec35d31f33f0ae134c59d4e58e56d9db3978",
  "pre_squash_commit": "39f1dc3c5f45a0486906edcf502756af78ba283184aa4582111c9a3e383cb118",
- "commit_note": "Repository history was squashed into 655653f on 2026-12-09. The script named here and the repository modules it imports are byte-identical at 655653f and at the pre-squash commit, apart from docstrings and one error message in intraday_vol/api.py.",
+ "commit_note": "Repository history was squashed into d97bec3 on 2026-12-09. The script named here and the repository modules it imports are byte-identical at d97bec3 and at the pre-squash commit, apart from docstrings and one error message in intraday_vol/api.py.",
  "tracked_changes": [],
  "clean": true,
  "prereg": {

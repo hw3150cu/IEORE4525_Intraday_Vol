@@ -8,7 +8,7 @@
 
 **Provenance.** The pass is auditable from three artifacts:
 - `tuning/results/JULY_EVAL_SCORED_ONCE.txt` records both a `STARTED` and a `COMPLETED` line at 2026-12-08 23:03 EST, so scoring did not stop after July was read.
-- `tuning/results/final_eval_july_source.json` records script `tuning/july_eval.py` at commit `655653f` (identical code to the pre-squash commit `bb43bc30…` that ran the pass), `"clean": true`, `"tracked_changes": []`, the dataset `dataset_v4_full.parquet` (sha256 `6614b620…`; 103,615 July rows across 17 assets) and the sha256 of all nine forecast files.
+- `tuning/results/final_eval_july_source.json` records script `tuning/july_eval.py` at commit `d97bec3` (identical code to the pre-squash commit `bb43bc30…` that ran the pass), `"clean": true`, `"tracked_changes": []`, the dataset `dataset_v4_full.parquet` (sha256 `6614b620…`; 103,615 July rows across 17 assets) and the sha256 of all nine forecast files.
 - `tuning/results/july_eval_prereg.json` (sha256 `9f431903…`) fixed the blend rule, its $1/3$ weights, the top-decile label and the ten Diebold–Mariano pairs before the official five-model evaluation began.
 
 Scored rows are 100,965, 95,665 and 87,715 at $H=5,15,30$, on 21 July sessions.

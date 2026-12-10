@@ -242,12 +242,14 @@ into a single commit so that no licensed data or personal information remains in
 pull-request numbers (`#NN`) in lockbox markers, protocols and older notes refer to that earlier
 development history, and the compute machines appear only as `worker-1/2/3`; the result files and numbers
 themselves are unchanged. The release manifests and the `tuning/results/*_source.json` run records now
-cite `655653f` as `commit`, keep the original ID as `pre_squash_commit`, and say in `commit_note` that the
+cite `d97bec3` as `commit`, keep the original ID as `pre_squash_commit`, and say in `commit_note` that the
 producing script and the modules it imports are byte-identical at both commits (apart from docstrings and
 one error message in `intraday_vol/api.py`). On 2026-12-10 the history was rewritten once more to drop one
 printed output of `notebooks/IEOR 4525 Phase 1, Data Cleaning V2.ipynb` that listed licensed minute bars;
-no code, result or other file changed. The run-once lockbox markers (`*_SCORED_ONCE*.txt`) are left
-exactly as written at run time.
+no code, result or other file changed. The commit messages were then rewritten once more to drop the
+assistant co-author trailer, and the run records were repointed at the resulting squashed commit; again
+no code, result or number changed. The run-once lockbox markers (`*_SCORED_ONCE*.txt`) are left exactly
+as written at run time.
 
 ## License
 
